@@ -1,6 +1,6 @@
-// Auto-generated verified snapshot for Anime Radar v2.1 (Nordic + Western/Yixuan Edition, 2026-12-28)
+// Anime Radar v4 (Miku Edition) — audited data snapshot 2026-12-28
 window.ANIME_RADAR_DATA = {
-  "generatedAt": "2026-12-28T13:05:00+08:00",
+  "generatedAt": "2026-12-28T13:30:00+08:00",
   "seasonLabel": "2026 秋末 → 2027 1 月冬番交接期",
   "platforms": [
     {
@@ -68,7 +68,7 @@ window.ANIME_RADAR_DATA = {
     },
     {
       "key": "theater",
-      "name": "台灣戲院",
+      "name": "院線上映",
       "short": "院線",
       "color": "#0f766e",
       "type": "cinema"
@@ -137,23 +137,33 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "baha",
-          "note": "台灣同步全集"
+          "note": "台灣同步全集",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "netflix",
-          "note": "台灣上架"
+          "note": "台灣上架",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "prime",
-          "note": "日本／區域同步"
+          "note": "日本／區域同步",
+          "region": "jp",
+          "tentative": false
         },
         {
           "key": "crunchyroll",
-          "note": "海外同步"
+          "note": "國際同步（台灣依授權）",
+          "region": "intl",
+          "tentative": false
         },
         {
           "key": "bilibili",
-          "note": "港澳台同步"
+          "note": "港澳台同步",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -207,7 +217,9 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "prime",
-          "note": "全球獨家跟播"
+          "note": "全球獨家跟播",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -229,10 +241,10 @@ window.ANIME_RADAR_DATA = {
       "bahaViews": "Prime Video 獨佔",
       "ranks": {
         "baha": null,
-        "bili": 14,
-        "ptt": 11,
-        "dcard": 13,
-        "jp": 9
+        "bili": 17,
+        "ptt": 14,
+        "dcard": 17,
+        "jp": 12
       },
       "heat": 52.0,
       "hero": false,
@@ -262,7 +274,9 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "disney",
-          "note": "全球獨家熱播"
+          "note": "全球獨家熱播",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -283,10 +297,10 @@ window.ANIME_RADAR_DATA = {
       "bahaViews": "Disney+ 獨佔",
       "ranks": {
         "baha": null,
-        "bili": 15,
-        "ptt": 16,
-        "dcard": 6,
-        "jp": 11
+        "bili": 20,
+        "ptt": 21,
+        "dcard": 7,
+        "jp": 15
       },
       "heat": 55.4,
       "hero": false,
@@ -316,15 +330,21 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "baha",
-          "note": "每週二更新"
+          "note": "每週二更新",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "iqiyi",
-          "note": "同步跟播"
+          "note": "同步跟播",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "crunchyroll",
-          "note": "海外同步"
+          "note": "國際同步（台灣依授權）",
+          "region": "intl",
+          "tentative": false
         }
       ],
       "genres": [
@@ -347,8 +367,8 @@ window.ANIME_RADAR_DATA = {
         "baha": 4,
         "bili": 9,
         "ptt": 6,
-        "dcard": 8,
-        "jp": 6
+        "dcard": 9,
+        "jp": 7
       },
       "heat": 78.2,
       "hero": false,
@@ -378,19 +398,27 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "baha",
-          "note": "每週日更新"
+          "note": "每週日更新",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "crunchyroll",
-          "note": "海外同步"
+          "note": "國際同步（台灣依授權）",
+          "region": "intl",
+          "tentative": false
         },
         {
           "key": "iqiyi",
-          "note": "同步跟播"
+          "note": "同步跟播",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "prime",
-          "note": "日本同步"
+          "note": "日本同步",
+          "region": "jp",
+          "tentative": false
         }
       ],
       "genres": [
@@ -413,8 +441,8 @@ window.ANIME_RADAR_DATA = {
       "ranks": {
         "baha": 8,
         "bili": 6,
-        "ptt": 7,
-        "dcard": 11,
+        "ptt": 8,
+        "dcard": 13,
         "jp": 2
       },
       "heat": 79.3,
@@ -445,7 +473,9 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "netflix",
-          "note": "全球獨家全集"
+          "note": "全球獨家全集",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -500,19 +530,27 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "baha",
-          "note": "全集上架"
+          "note": "全集上架",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "netflix",
-          "note": "台灣上架"
+          "note": "台灣上架",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "crunchyroll",
-          "note": "海外同步"
+          "note": "國際同步（台灣依授權）",
+          "region": "intl",
+          "tentative": false
         },
         {
           "key": "bilibili",
-          "note": "港澳台同步"
+          "note": "港澳台同步",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -534,8 +572,8 @@ window.ANIME_RADAR_DATA = {
       "ranks": {
         "baha": 6,
         "bili": 5,
-        "ptt": 8,
-        "dcard": 9,
+        "ptt": 9,
+        "dcard": 11,
         "jp": 4
       },
       "heat": 94.7,
@@ -566,15 +604,21 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "baha",
-          "note": "巴哈人氣王"
+          "note": "巴哈人氣王",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "iqiyi",
-          "note": "全集上架"
+          "note": "全集上架",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "crunchyroll",
-          "note": "海外同步"
+          "note": "國際同步（台灣依授權）",
+          "region": "intl",
+          "tentative": false
         }
       ],
       "genres": [
@@ -599,8 +643,8 @@ window.ANIME_RADAR_DATA = {
         "baha": 2,
         "bili": 8,
         "ptt": 5,
-        "dcard": 10,
-        "jp": 9
+        "dcard": 12,
+        "jp": 11
       },
       "heat": 81.4,
       "hero": false,
@@ -630,15 +674,21 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "baha",
-          "note": "台灣全集"
+          "note": "台灣全集",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "bilibili",
-          "note": "港澳台同步"
+          "note": "港澳台同步",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "crunchyroll",
-          "note": "海外同步"
+          "note": "國際同步（台灣依授權）",
+          "region": "intl",
+          "tentative": false
         }
       ],
       "genres": [
@@ -662,7 +712,7 @@ window.ANIME_RADAR_DATA = {
         "bili": 7,
         "ptt": 3,
         "dcard": 4,
-        "jp": 10
+        "jp": 13
       },
       "heat": 78.1,
       "hero": false,
@@ -692,7 +742,9 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "netflix",
-          "note": "全球優先上線"
+          "note": "全球優先上線",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -748,7 +800,9 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "prime",
-          "note": "全球獨家全集"
+          "note": "全球獨家全集",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -771,10 +825,10 @@ window.ANIME_RADAR_DATA = {
       "bahaViews": "Prime Video 獨佔",
       "ranks": {
         "baha": null,
-        "bili": 10,
-        "ptt": 6,
-        "dcard": 12,
-        "jp": 7
+        "bili": 11,
+        "ptt": 7,
+        "dcard": 15,
+        "jp": 8
       },
       "heat": 75.4,
       "hero": false,
@@ -804,7 +858,9 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "max",
-          "note": "HBO Max / Adult Swim 獨家"
+          "note": "HBO Max / Adult Swim 獨家",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -826,10 +882,10 @@ window.ANIME_RADAR_DATA = {
       "bahaViews": "HBO Max 獨佔",
       "ranks": {
         "baha": null,
-        "bili": 13,
-        "ptt": 10,
-        "dcard": 14,
-        "jp": 12
+        "bili": 15,
+        "ptt": 12,
+        "dcard": 18,
+        "jp": 16
       },
       "heat": 69.9,
       "hero": false,
@@ -859,11 +915,15 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "max",
-          "note": "HBO Max / Adult Swim 同步"
+          "note": "HBO Max / Adult Swim 同步",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "crunchyroll",
-          "note": "部分地區同步"
+          "note": "國際同步（台灣依授權）",
+          "region": "intl",
+          "tentative": false
         }
       ],
       "genres": [
@@ -886,10 +946,10 @@ window.ANIME_RADAR_DATA = {
       "bahaViews": "HBO Max 同步",
       "ranks": {
         "baha": null,
-        "bili": 17,
-        "ptt": 13,
-        "dcard": 16,
-        "jp": 15
+        "bili": 22,
+        "ptt": 17,
+        "dcard": 22,
+        "jp": 21
       },
       "heat": 46.9,
       "hero": false,
@@ -919,7 +979,9 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "disney",
-          "note": "全球獨家全集"
+          "note": "全球獨家全集",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -942,10 +1004,10 @@ window.ANIME_RADAR_DATA = {
       "bahaViews": "Disney+ 獨佔",
       "ranks": {
         "baha": null,
-        "bili": 11,
-        "ptt": 14,
-        "dcard": 7,
-        "jp": 8
+        "bili": 12,
+        "ptt": 18,
+        "dcard": 8,
+        "jp": 10
       },
       "heat": 69.4,
       "hero": false,
@@ -975,15 +1037,21 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "baha",
-          "note": "台灣全集"
+          "note": "台灣全集",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "disney",
-          "note": "Disney+ 同步上架"
+          "note": "Disney+ 同步上架",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "iqiyi",
-          "note": "全集上架"
+          "note": "全集上架",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -1005,10 +1073,10 @@ window.ANIME_RADAR_DATA = {
       "bahaViews": "113.4萬",
       "ranks": {
         "baha": 5,
-        "bili": 12,
-        "ptt": 12,
-        "dcard": 8,
-        "jp": 13
+        "bili": 14,
+        "ptt": 15,
+        "dcard": 10,
+        "jp": 17
       },
       "heat": 64.3,
       "hero": false,
@@ -1038,7 +1106,9 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "netflix",
-          "note": "全球獨家同步"
+          "note": "全球獨家同步",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -1061,7 +1131,7 @@ window.ANIME_RADAR_DATA = {
       "ranks": {
         "baha": null,
         "bili": 4,
-        "ptt": 9,
+        "ptt": 10,
         "dcard": 2,
         "jp": 6
       },
@@ -1093,19 +1163,27 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "iqiyi",
-          "note": "台灣同步更新"
+          "note": "台灣同步更新",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "netflix",
-          "note": "最新篇同步"
+          "note": "最新篇同步",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "baha",
-          "note": "正版收錄"
+          "note": "正版收錄",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "crunchyroll",
-          "note": "海外同步"
+          "note": "國際同步（台灣依授權）",
+          "region": "intl",
+          "tentative": false
         }
       ],
       "genres": [
@@ -1129,9 +1207,9 @@ window.ANIME_RADAR_DATA = {
       "ranks": {
         "baha": 10,
         "bili": 10,
-        "ptt": 10,
-        "dcard": 12,
-        "jp": 8
+        "ptt": 11,
+        "dcard": 14,
+        "jp": 9
       },
       "heat": 87.7,
       "hero": false,
@@ -1161,15 +1239,21 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "baha",
-          "note": "台灣全集"
+          "note": "台灣全集",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "crunchyroll",
-          "note": "海外同步"
+          "note": "國際同步（台灣依授權）",
+          "region": "intl",
+          "tentative": false
         },
         {
           "key": "bilibili",
-          "note": "港澳台同步"
+          "note": "港澳台同步",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -1192,10 +1276,10 @@ window.ANIME_RADAR_DATA = {
       "bahaViews": "64.2萬",
       "ranks": {
         "baha": 11,
-        "bili": 12,
-        "ptt": 11,
-        "dcard": 13,
-        "jp": 11
+        "bili": 13,
+        "ptt": 13,
+        "dcard": 16,
+        "jp": 14
       },
       "heat": 69.2,
       "hero": false,
@@ -1225,15 +1309,15 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "baha",
-          "note": "台灣全集"
-        },
-        {
-          "key": "disney",
-          "note": "Disney+ 上架"
+          "note": "台灣全集",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "crunchyroll",
-          "note": "海外同步"
+          "note": "國際同步（台灣依授權）",
+          "region": "intl",
+          "tentative": false
         }
       ],
       "genres": [
@@ -1253,10 +1337,10 @@ window.ANIME_RADAR_DATA = {
       "bahaViews": "68.5萬",
       "ranks": {
         "baha": 12,
-        "bili": 13,
-        "ptt": 13,
-        "dcard": 14,
-        "jp": 13
+        "bili": 16,
+        "ptt": 16,
+        "dcard": 19,
+        "jp": 18
       },
       "heat": 61.3,
       "hero": false,
@@ -1286,15 +1370,21 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "baha",
-          "note": "每週三更新"
+          "note": "每週三更新",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "prime",
-          "note": "日本／區域同步"
+          "note": "日本／區域同步",
+          "region": "jp",
+          "tentative": false
         },
         {
           "key": "crunchyroll",
-          "note": "海外同步"
+          "note": "國際同步（台灣依授權）",
+          "region": "intl",
+          "tentative": false
         }
       ],
       "genres": [
@@ -1317,10 +1407,10 @@ window.ANIME_RADAR_DATA = {
       "bahaViews": "59.4萬",
       "ranks": {
         "baha": 14,
-        "bili": 14,
-        "ptt": 14,
-        "dcard": 15,
-        "jp": 14
+        "bili": 18,
+        "ptt": 19,
+        "dcard": 20,
+        "jp": 19
       },
       "heat": 50.0,
       "hero": false,
@@ -1350,15 +1440,21 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "baha",
-          "note": "台灣全集"
+          "note": "台灣全集",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "bilibili",
-          "note": "港澳台同步"
+          "note": "港澳台同步",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "crunchyroll",
-          "note": "海外同步"
+          "note": "國際同步（台灣依授權）",
+          "region": "intl",
+          "tentative": false
         }
       ],
       "genres": [
@@ -1379,10 +1475,10 @@ window.ANIME_RADAR_DATA = {
       "bahaViews": "72.2萬",
       "ranks": {
         "baha": 9,
-        "bili": 15,
-        "ptt": 15,
+        "bili": 19,
+        "ptt": 20,
         "dcard": 6,
-        "jp": 15
+        "jp": 20
       },
       "heat": 60.8,
       "hero": false,
@@ -1412,11 +1508,15 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "baha",
-          "note": "近百萬觀看"
+          "note": "近百萬觀看",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "iqiyi",
-          "note": "全集上架"
+          "note": "全集上架",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -1438,10 +1538,10 @@ window.ANIME_RADAR_DATA = {
       "bahaViews": "99.6萬",
       "ranks": {
         "baha": 7,
-        "bili": 16,
-        "ptt": 16,
-        "dcard": 16,
-        "jp": 17
+        "bili": 21,
+        "ptt": 22,
+        "dcard": 21,
+        "jp": 23
       },
       "heat": 50.0,
       "hero": false,
@@ -1471,11 +1571,15 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "baha",
-          "note": "台灣全集"
+          "note": "台灣全集",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "iqiyi",
-          "note": "全集上架"
+          "note": "全集上架",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -1497,10 +1601,10 @@ window.ANIME_RADAR_DATA = {
       "bahaViews": "81.7萬",
       "ranks": {
         "baha": 13,
-        "bili": 17,
-        "ptt": 17,
-        "dcard": 17,
-        "jp": 18
+        "bili": 23,
+        "ptt": 23,
+        "dcard": 23,
+        "jp": 24
       },
       "heat": 46.2,
       "hero": false,
@@ -1530,11 +1634,15 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "baha",
-          "note": "每週六更新"
+          "note": "每週六更新",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "crunchyroll",
-          "note": "海外同步"
+          "note": "國際同步（台灣依授權）",
+          "region": "intl",
+          "tentative": false
         }
       ],
       "genres": [
@@ -1556,10 +1664,10 @@ window.ANIME_RADAR_DATA = {
       "bahaViews": "45.8萬",
       "ranks": {
         "baha": 15,
-        "bili": 18,
-        "ptt": 18,
-        "dcard": 18,
-        "jp": 16
+        "bili": 24,
+        "ptt": 24,
+        "dcard": 24,
+        "jp": 22
       },
       "heat": 41.8,
       "hero": false,
@@ -1589,19 +1697,27 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "baha",
-          "note": "台灣同步跟播"
+          "note": "台灣同步跟播",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "netflix",
-          "note": "預計跟播"
+          "note": "預計跟播",
+          "region": "tw",
+          "tentative": true
         },
         {
           "key": "crunchyroll",
-          "note": "海外同步"
+          "note": "國際同步（台灣依授權）",
+          "region": "intl",
+          "tentative": false
         },
         {
           "key": "bilibili",
-          "note": "港澳台同步"
+          "note": "港澳台同步",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -1622,11 +1738,11 @@ window.ANIME_RADAR_DATA = {
       "bahaSn": null,
       "bahaViews": "",
       "ranks": {
-        "baha": 1,
-        "bili": 2,
-        "ptt": 3,
-        "dcard": 2,
-        "jp": 2
+        "baha": 2,
+        "bili": 5,
+        "ptt": 6,
+        "dcard": 4,
+        "jp": 4
       },
       "heat": 95.2,
       "hero": true,
@@ -1656,15 +1772,21 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "baha",
-          "note": "台灣同步跟播"
+          "note": "台灣同步跟播",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "crunchyroll",
-          "note": "海外同步"
+          "note": "國際同步（台灣依授權）",
+          "region": "intl",
+          "tentative": false
         },
         {
           "key": "prime",
-          "note": "日本同步"
+          "note": "日本同步",
+          "region": "jp",
+          "tentative": false
         }
       ],
       "genres": [
@@ -1684,11 +1806,11 @@ window.ANIME_RADAR_DATA = {
       "bahaSn": null,
       "bahaViews": "",
       "ranks": {
-        "baha": 3,
-        "bili": 3,
-        "ptt": 4,
-        "dcard": 1,
-        "jp": 1
+        "baha": 5,
+        "bili": 6,
+        "ptt": 8,
+        "dcard": 2,
+        "jp": 2
       },
       "heat": 93.4,
       "hero": true,
@@ -1718,19 +1840,27 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "baha",
-          "note": "台灣同步跟播"
+          "note": "台灣同步跟播",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "netflix",
-          "note": "預計同步"
+          "note": "預計同步",
+          "region": "tw",
+          "tentative": true
         },
         {
           "key": "iqiyi",
-          "note": "同步跟播"
+          "note": "同步跟播",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "crunchyroll",
-          "note": "海外同步"
+          "note": "國際同步（台灣依授權）",
+          "region": "intl",
+          "tentative": false
         }
       ],
       "genres": [
@@ -1752,11 +1882,11 @@ window.ANIME_RADAR_DATA = {
       "bahaSn": null,
       "bahaViews": "",
       "ranks": {
-        "baha": 2,
-        "bili": 5,
-        "ptt": 5,
-        "dcard": 7,
-        "jp": 4
+        "baha": 4,
+        "bili": 10,
+        "ptt": 10,
+        "dcard": 13,
+        "jp": 8
       },
       "heat": 86.5,
       "hero": false,
@@ -1786,7 +1916,9 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "netflix",
-          "note": "全球獨家同步"
+          "note": "全球獨家同步",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -1806,11 +1938,11 @@ window.ANIME_RADAR_DATA = {
       "bahaSn": null,
       "bahaViews": "",
       "ranks": {
-        "baha": 5,
-        "bili": 4,
-        "ptt": 6,
-        "dcard": 3,
-        "jp": 3
+        "baha": 9,
+        "bili": 9,
+        "ptt": 12,
+        "dcard": 6,
+        "jp": 6
       },
       "heat": 86.5,
       "hero": false,
@@ -1840,11 +1972,15 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "crunchyroll",
-          "note": "全球主力同步"
+          "note": "國際同步（台灣依授權）",
+          "region": "intl",
+          "tentative": false
         },
         {
           "key": "prime",
-          "note": "日本／區域同步"
+          "note": "日本／區域同步",
+          "region": "jp",
+          "tentative": false
         }
       ],
       "genres": [
@@ -1866,11 +2002,11 @@ window.ANIME_RADAR_DATA = {
       "bahaSn": null,
       "bahaViews": "",
       "ranks": {
-        "baha": 7,
-        "bili": 6,
-        "ptt": 1,
-        "dcard": 6,
-        "jp": 5
+        "baha": 13,
+        "bili": 12,
+        "ptt": 3,
+        "dcard": 12,
+        "jp": 10
       },
       "heat": 82.8,
       "hero": false,
@@ -1900,15 +2036,21 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "baha",
-          "note": "台灣同步跟播"
+          "note": "台灣同步跟播",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "iqiyi",
-          "note": "同步跟播"
+          "note": "同步跟播",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "crunchyroll",
-          "note": "海外同步"
+          "note": "國際同步（台灣依授權）",
+          "region": "intl",
+          "tentative": false
         }
       ],
       "genres": [
@@ -1930,11 +2072,11 @@ window.ANIME_RADAR_DATA = {
       "bahaSn": null,
       "bahaViews": "",
       "ranks": {
-        "baha": 4,
-        "bili": 8,
-        "ptt": 9,
-        "dcard": 9,
-        "jp": 9
+        "baha": 8,
+        "bili": 16,
+        "ptt": 16,
+        "dcard": 16,
+        "jp": 17
       },
       "heat": 75.2,
       "hero": false,
@@ -1964,19 +2106,27 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "baha",
-          "note": "台灣同步跟播"
+          "note": "台灣同步跟播",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "netflix",
-          "note": "台灣跟播"
+          "note": "台灣跟播",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "iqiyi",
-          "note": "同步跟播"
+          "note": "同步跟播",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "crunchyroll",
-          "note": "海外同步"
+          "note": "國際同步（台灣依授權）",
+          "region": "intl",
+          "tentative": false
         }
       ],
       "genres": [
@@ -1998,11 +2148,11 @@ window.ANIME_RADAR_DATA = {
       "bahaSn": null,
       "bahaViews": "",
       "ranks": {
-        "baha": 6,
-        "bili": 7,
-        "ptt": 2,
-        "dcard": 5,
-        "jp": 7
+        "baha": 12,
+        "bili": 14,
+        "ptt": 5,
+        "dcard": 10,
+        "jp": 13
       },
       "heat": 81.0,
       "hero": false,
@@ -2032,15 +2182,21 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "baha",
-          "note": "台灣同步跟播"
+          "note": "台灣同步跟播",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "crunchyroll",
-          "note": "海外同步"
+          "note": "國際同步（台灣依授權）",
+          "region": "intl",
+          "tentative": false
         },
         {
           "key": "bilibili",
-          "note": "港澳台同步"
+          "note": "港澳台同步",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -2061,11 +2217,11 @@ window.ANIME_RADAR_DATA = {
       "bahaSn": null,
       "bahaViews": "",
       "ranks": {
-        "baha": 8,
-        "bili": 9,
-        "ptt": 7,
-        "dcard": 10,
-        "jp": 8
+        "baha": 15,
+        "bili": 17,
+        "ptt": 14,
+        "dcard": 17,
+        "jp": 15
       },
       "heat": 71.4,
       "hero": false,
@@ -2095,7 +2251,9 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "netflix",
-          "note": "全球獨家上線"
+          "note": "全球獨家上線",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -2115,10 +2273,10 @@ window.ANIME_RADAR_DATA = {
       "bahaViews": "",
       "ranks": {
         "baha": null,
-        "bili": 1,
-        "ptt": 8,
-        "dcard": 4,
-        "jp": 6
+        "bili": 2,
+        "ptt": 15,
+        "dcard": 7,
+        "jp": 11
       },
       "heat": 84.6,
       "hero": false,
@@ -2148,11 +2306,15 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "bilibili",
-          "note": "華語圈焦點"
+          "note": "華語圈焦點",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "crunchyroll",
-          "note": "海外同步"
+          "note": "國際同步（台灣依授權）",
+          "region": "intl",
+          "tentative": false
         }
       ],
       "genres": [
@@ -2175,10 +2337,10 @@ window.ANIME_RADAR_DATA = {
       "bahaViews": "",
       "ranks": {
         "baha": null,
-        "bili": 1,
-        "ptt": 12,
-        "dcard": 11,
-        "jp": 14
+        "bili": 3,
+        "ptt": 20,
+        "dcard": 18,
+        "jp": 21
       },
       "heat": 66.7,
       "hero": false,
@@ -2208,11 +2370,15 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "crunchyroll",
-          "note": "海外同步"
+          "note": "國際同步（台灣依授權）",
+          "region": "intl",
+          "tentative": false
         },
         {
           "key": "baha",
-          "note": "預計引進"
+          "note": "預計引進",
+          "region": "tw",
+          "tentative": true
         }
       ],
       "genres": [
@@ -2233,11 +2399,11 @@ window.ANIME_RADAR_DATA = {
       "bahaSn": null,
       "bahaViews": "",
       "ranks": {
-        "baha": 9,
-        "bili": 10,
-        "ptt": 10,
-        "dcard": 8,
-        "jp": 11
+        "baha": 16,
+        "bili": 18,
+        "ptt": 18,
+        "dcard": 15,
+        "jp": 19
       },
       "heat": 66.8,
       "hero": false,
@@ -2267,15 +2433,21 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "baha",
-          "note": "台灣同步跟播"
+          "note": "台灣同步跟播",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "bilibili",
-          "note": "港澳台同步"
+          "note": "港澳台同步",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "crunchyroll",
-          "note": "海外同步"
+          "note": "國際同步（台灣依授權）",
+          "region": "intl",
+          "tentative": false
         }
       ],
       "genres": [
@@ -2294,11 +2466,11 @@ window.ANIME_RADAR_DATA = {
       "bahaSn": null,
       "bahaViews": "",
       "ranks": {
-        "baha": 10,
-        "bili": 12,
-        "ptt": 13,
-        "dcard": 12,
-        "jp": 10
+        "baha": 17,
+        "bili": 21,
+        "ptt": 21,
+        "dcard": 19,
+        "jp": 18
       },
       "heat": 60.8,
       "hero": false,
@@ -2328,11 +2500,15 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "baha",
-          "note": "台灣同步跟播"
+          "note": "台灣同步跟播",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "crunchyroll",
-          "note": "海外同步"
+          "note": "國際同步（台灣依授權）",
+          "region": "intl",
+          "tentative": false
         }
       ],
       "genres": [
@@ -2351,11 +2527,11 @@ window.ANIME_RADAR_DATA = {
       "bahaSn": null,
       "bahaViews": "",
       "ranks": {
-        "baha": 11,
-        "bili": 11,
-        "ptt": 11,
-        "dcard": 13,
-        "jp": 12
+        "baha": 18,
+        "bili": 20,
+        "ptt": 19,
+        "dcard": 20,
+        "jp": 20
       },
       "heat": 60.0,
       "hero": false,
@@ -2385,15 +2561,21 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "baha",
-          "note": "預計同步"
+          "note": "預計同步",
+          "region": "tw",
+          "tentative": true
         },
         {
           "key": "netflix",
-          "note": "預計上架"
+          "note": "預計上架",
+          "region": "tw",
+          "tentative": true
         },
         {
           "key": "crunchyroll",
-          "note": "全球同步"
+          "note": "國際同步（台灣依授權）",
+          "region": "intl",
+          "tentative": false
         }
       ],
       "genres": [
@@ -2414,11 +2596,11 @@ window.ANIME_RADAR_DATA = {
       "bahaSn": null,
       "bahaViews": "",
       "ranks": {
-        "baha": 4,
-        "bili": 4,
-        "ptt": 3,
-        "dcard": 5,
-        "jp": 3
+        "baha": 7,
+        "bili": 8,
+        "ptt": 7,
+        "dcard": 9,
+        "jp": 5
       },
       "heat": 88.1,
       "hero": false,
@@ -2448,7 +2630,9 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "prime",
-          "note": "全球獨家播映"
+          "note": "全球獨家播映",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -2470,14 +2654,15 @@ window.ANIME_RADAR_DATA = {
       "bahaViews": "",
       "ranks": {
         "baha": null,
-        "bili": 11,
-        "ptt": 9,
-        "dcard": 14,
-        "jp": 8
+        "bili": 19,
+        "ptt": 17,
+        "dcard": 21,
+        "jp": 16
       },
       "heat": 62.3,
       "hero": false,
-      "heroBadge": ""
+      "heroBadge": "",
+      "dateApprox": true
     },
     {
       "id": 198966,
@@ -2503,19 +2688,27 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "baha",
-          "note": "台灣同步"
+          "note": "台灣同步",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "netflix",
-          "note": "全球同步"
+          "note": "全球同步",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "prime",
-          "note": "區域同步"
+          "note": "區域同步",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "crunchyroll",
-          "note": "海外同步"
+          "note": "國際同步（台灣依授權）",
+          "region": "intl",
+          "tentative": false
         }
       ],
       "genres": [
@@ -2545,7 +2738,8 @@ window.ANIME_RADAR_DATA = {
       },
       "heat": 99.3,
       "hero": false,
-      "heroBadge": ""
+      "heroBadge": "",
+      "dateApprox": true
     },
     {
       "id": 204429,
@@ -2571,19 +2765,27 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "baha",
-          "note": "預計同步"
+          "note": "預計同步",
+          "region": "tw",
+          "tentative": true
         },
         {
           "key": "netflix",
-          "note": "預計上架"
+          "note": "預計上架",
+          "region": "tw",
+          "tentative": true
         },
         {
           "key": "prime",
-          "note": "日本同步"
+          "note": "日本同步",
+          "region": "jp",
+          "tentative": false
         },
         {
           "key": "crunchyroll",
-          "note": "海外同步"
+          "note": "國際同步（台灣依授權）",
+          "region": "intl",
+          "tentative": false
         }
       ],
       "genres": [
@@ -2605,15 +2807,16 @@ window.ANIME_RADAR_DATA = {
       "bahaSn": null,
       "bahaViews": "",
       "ranks": {
-        "baha": 3,
-        "bili": 3,
-        "ptt": 2,
-        "dcard": 3,
-        "jp": 4
+        "baha": 6,
+        "bili": 7,
+        "ptt": 4,
+        "dcard": 5,
+        "jp": 7
       },
       "heat": 89.9,
       "hero": false,
-      "heroBadge": ""
+      "heroBadge": "",
+      "dateApprox": true
     },
     {
       "id": 209939,
@@ -2639,19 +2842,27 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "baha",
-          "note": "台灣同步"
+          "note": "台灣同步",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "netflix",
-          "note": "台灣上架"
+          "note": "台灣上架",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "prime",
-          "note": "日本／區域同步"
+          "note": "日本／區域同步",
+          "region": "jp",
+          "tentative": false
         },
         {
           "key": "crunchyroll",
-          "note": "海外同步"
+          "note": "國際同步（台灣依授權）",
+          "region": "intl",
+          "tentative": false
         }
       ],
       "genres": [
@@ -2672,15 +2883,16 @@ window.ANIME_RADAR_DATA = {
       "bahaSn": null,
       "bahaViews": "",
       "ranks": {
-        "baha": 2,
-        "bili": 2,
-        "ptt": 1,
-        "dcard": 2,
-        "jp": 2
+        "baha": 3,
+        "bili": 4,
+        "ptt": 2,
+        "dcard": 3,
+        "jp": 3
       },
       "heat": 95.9,
       "hero": false,
-      "heroBadge": ""
+      "heroBadge": "",
+      "dateApprox": true
     },
     {
       "id": 178031,
@@ -2706,7 +2918,9 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "netflix",
-          "note": "全球獨家同步"
+          "note": "全球獨家同步",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -2727,15 +2941,16 @@ window.ANIME_RADAR_DATA = {
       "bahaSn": null,
       "bahaViews": "",
       "ranks": {
-        "baha": 5,
-        "bili": 5,
-        "ptt": 4,
-        "dcard": 6,
-        "jp": 5
+        "baha": 10,
+        "bili": 11,
+        "ptt": 9,
+        "dcard": 11,
+        "jp": 9
       },
       "heat": 85.6,
       "hero": false,
-      "heroBadge": ""
+      "heroBadge": "",
+      "dateApprox": true
     },
     {
       "id": 209895,
@@ -2761,19 +2976,27 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "baha",
-          "note": "台灣同步"
+          "note": "台灣同步",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "netflix",
-          "note": "台灣上架"
+          "note": "台灣上架",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "prime",
-          "note": "日本同步"
+          "note": "日本同步",
+          "region": "jp",
+          "tentative": false
         },
         {
           "key": "crunchyroll",
-          "note": "海外同步"
+          "note": "國際同步（台灣依授權）",
+          "region": "intl",
+          "tentative": false
         }
       ],
       "genres": [
@@ -2794,15 +3017,16 @@ window.ANIME_RADAR_DATA = {
       "bahaSn": null,
       "bahaViews": "",
       "ranks": {
-        "baha": 6,
-        "bili": 6,
-        "ptt": 5,
-        "dcard": 4,
-        "jp": 6
+        "baha": 11,
+        "bili": 13,
+        "ptt": 11,
+        "dcard": 8,
+        "jp": 12
       },
       "heat": 82.0,
       "hero": false,
-      "heroBadge": ""
+      "heroBadge": "",
+      "dateApprox": true
     },
     {
       "id": 181641,
@@ -2828,15 +3052,21 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "baha",
-          "note": "台灣同步"
+          "note": "台灣同步",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "bilibili",
-          "note": "港澳台同步"
+          "note": "港澳台同步",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "crunchyroll",
-          "note": "海外同步"
+          "note": "國際同步（台灣依授權）",
+          "region": "intl",
+          "tentative": false
         }
       ],
       "genres": [
@@ -2857,15 +3087,16 @@ window.ANIME_RADAR_DATA = {
       "bahaSn": null,
       "bahaViews": "",
       "ranks": {
-        "baha": 7,
-        "bili": 7,
-        "ptt": 7,
-        "dcard": 7,
-        "jp": 7
+        "baha": 14,
+        "bili": 15,
+        "ptt": 13,
+        "dcard": 14,
+        "jp": 14
       },
       "heat": 80.0,
       "hero": false,
-      "heroBadge": ""
+      "heroBadge": "",
+      "dateApprox": true
     },
     {
       "id": 194116,
@@ -2891,7 +3122,9 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "theater",
-          "note": "台灣 1/8 院線上映"
+          "note": "台灣 1/8 院線上映",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -2912,11 +3145,11 @@ window.ANIME_RADAR_DATA = {
       "bahaSn": null,
       "bahaViews": "",
       "ranks": {
-        "baha": 2,
-        "bili": 6,
+        "baha": 3,
+        "bili": 9,
         "ptt": 2,
-        "dcard": 3,
-        "jp": 4
+        "dcard": 4,
+        "jp": 7
       },
       "heat": 84.7,
       "hero": true,
@@ -2946,15 +3179,21 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "theater",
-          "note": "1/15 Dolby Cinema 重映"
+          "note": "1/15 Dolby Cinema 重映",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "netflix",
-          "note": "串流收錄"
+          "note": "串流收錄",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "baha",
-          "note": "正版收錄"
+          "note": "正版收錄",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -2975,11 +3214,11 @@ window.ANIME_RADAR_DATA = {
       "bahaSn": null,
       "bahaViews": "",
       "ranks": {
-        "baha": 5,
-        "bili": 5,
-        "ptt": 5,
-        "dcard": 2,
-        "jp": 7
+        "baha": 6,
+        "bili": 7,
+        "ptt": 7,
+        "dcard": 3,
+        "jp": 11
       },
       "heat": 104.1,
       "hero": false,
@@ -3009,7 +3248,9 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "theater",
-          "note": "台灣現正熱映"
+          "note": "台灣現正熱映",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -3031,11 +3272,11 @@ window.ANIME_RADAR_DATA = {
       "bahaSn": null,
       "bahaViews": "",
       "ranks": {
-        "baha": 3,
-        "bili": 4,
+        "baha": 4,
+        "bili": 5,
         "ptt": 3,
-        "dcard": 5,
-        "jp": 3
+        "dcard": 7,
+        "jp": 5
       },
       "heat": 91.0,
       "hero": false,
@@ -3047,12 +3288,12 @@ window.ANIME_RADAR_DATA = {
       "titleNative": "劇場版「鬼滅の刃」無限城編 第一章 猗窩座再来",
       "titleRomaji": "Kimetsu no Yaiba: Mugenjou-hen Movie 1 - Akaza Sairai",
       "category": "movie",
-      "subStatus": "tw_now",
+      "subStatus": "stream_now",
       "weekday": 0,
-      "releaseDate": "2026-12-20",
+      "releaseDate": "2025-07-18",
       "releaseLabel": "",
-      "twRelease": "巴哈動畫瘋 / 串流已上線",
-      "jpRelease": "日本 票房冠軍神作",
+      "twRelease": "巴哈動畫瘋 已上線",
+      "jpRelease": "日本 2025/07/18 上映（票房冠軍）",
       "epText": "話數待公布",
       "episodes": null,
       "nextAiringAt": null,
@@ -3065,19 +3306,9 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "baha",
-          "note": "已上線開看"
-        },
-        {
-          "key": "netflix",
-          "note": "台灣串流上架"
-        },
-        {
-          "key": "iqiyi",
-          "note": "串流上架"
-        },
-        {
-          "key": "prime",
-          "note": "日本串流"
+          "note": "已上線開看",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -3091,7 +3322,7 @@ window.ANIME_RADAR_DATA = {
         "ufotable",
         "86分神作"
       ],
-      "buzz": "打破紀錄的無限城三部曲第一章正式登陸巴哈動畫瘋與主流串流！沒進戲院或想二刷現在立刻開看。",
+      "buzz": "打破紀錄的無限城三部曲第一章已登陸巴哈動畫瘋！沒進戲院或想二刷猗窩座之戰現在就能看。",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx178788-zm3gtpB9TpRt.jpg",
       "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/178788-tSHb5MiaNBNL.jpg",
       "accent": "#35bbe4",
@@ -3101,7 +3332,7 @@ window.ANIME_RADAR_DATA = {
       "ranks": {
         "baha": 1,
         "bili": 1,
-        "ptt": 4,
+        "ptt": 5,
         "dcard": 1,
         "jp": 1
       },
@@ -3115,12 +3346,12 @@ window.ANIME_RADAR_DATA = {
       "titleNative": "ニンジャバットマン対ヤクザリーグ",
       "titleRomaji": "Ninja Batman vs. Yakuza League",
       "category": "movie",
-      "subStatus": "tw_now",
+      "subStatus": "stream_now",
       "weekday": 0,
-      "releaseDate": "2026-03-21",
+      "releaseDate": "2025-03-21",
       "releaseLabel": "",
-      "twRelease": "HBO Max / Prime 串流熱播",
-      "jpRelease": "華納兄弟日本出品",
+      "twRelease": "HBO Max 串流中",
+      "jpRelease": "日本 2025/03/21 上映",
       "epText": "共 1 話",
       "episodes": 1,
       "nextAiringAt": null,
@@ -3133,11 +3364,9 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "max",
-          "note": "HBO Max 串流熱播"
-        },
-        {
-          "key": "prime",
-          "note": "數位租借／上架"
+          "note": "HBO Max 串流上架",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -3158,10 +3387,10 @@ window.ANIME_RADAR_DATA = {
       "bahaViews": "",
       "ranks": {
         "baha": null,
-        "bili": 13,
-        "ptt": 11,
-        "dcard": 13,
-        "jp": 13
+        "bili": 17,
+        "ptt": 16,
+        "dcard": 17,
+        "jp": 17
       },
       "heat": 53.9,
       "hero": false,
@@ -3191,7 +3420,9 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "theater",
-          "note": "日本熱映・台灣春季預定"
+          "note": "日本熱映・台灣春季預定",
+          "region": "tw",
+          "tentative": true
         }
       ],
       "genres": [
@@ -3211,11 +3442,11 @@ window.ANIME_RADAR_DATA = {
       "bahaSn": null,
       "bahaViews": "",
       "ranks": {
-        "baha": 4,
+        "baha": 5,
         "bili": 2,
-        "ptt": 6,
-        "dcard": 4,
-        "jp": 2
+        "ptt": 9,
+        "dcard": 5,
+        "jp": 3
       },
       "heat": 88.6,
       "hero": false,
@@ -3245,7 +3476,9 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "theater",
-          "note": "日本熱映・台灣引進期待"
+          "note": "日本熱映・台灣引進期待",
+          "region": "tw",
+          "tentative": true
         }
       ],
       "genres": [
@@ -3266,11 +3499,11 @@ window.ANIME_RADAR_DATA = {
       "bahaSn": null,
       "bahaViews": "",
       "ranks": {
-        "baha": 7,
-        "bili": 3,
+        "baha": 10,
+        "bili": 4,
         "ptt": 1,
-        "dcard": 8,
-        "jp": 5
+        "dcard": 12,
+        "jp": 8
       },
       "heat": 86.4,
       "hero": false,
@@ -3300,11 +3533,15 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "theater",
-          "note": "日本上映・台灣引進期待"
+          "note": "日本上映・台灣引進期待",
+          "region": "tw",
+          "tentative": true
         },
         {
           "key": "baha",
-          "note": "前作全集可補"
+          "note": "前作全集可補",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -3326,11 +3563,11 @@ window.ANIME_RADAR_DATA = {
       "bahaSn": null,
       "bahaViews": "",
       "ranks": {
-        "baha": 8,
-        "bili": 8,
-        "ptt": 8,
-        "dcard": 7,
-        "jp": 6
+        "baha": 12,
+        "bili": 13,
+        "ptt": 13,
+        "dcard": 11,
+        "jp": 9
       },
       "heat": 79.8,
       "hero": false,
@@ -3360,11 +3597,15 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "theater",
-          "note": "日本 2027/2/19 院線"
+          "note": "日本 2027/2/19 院線",
+          "region": "jp",
+          "tentative": false
         },
         {
           "key": "disney",
-          "note": "TV 本篇獨佔可先補"
+          "note": "TV 本篇獨佔可先補",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -3385,11 +3626,11 @@ window.ANIME_RADAR_DATA = {
       "bahaSn": null,
       "bahaViews": "",
       "ranks": {
-        "baha": 10,
-        "bili": 11,
-        "ptt": 9,
-        "dcard": 11,
-        "jp": 9
+        "baha": 15,
+        "bili": 16,
+        "ptt": 14,
+        "dcard": 15,
+        "jp": 14
       },
       "heat": 64.7,
       "hero": false,
@@ -3419,11 +3660,15 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "theater",
-          "note": "日本 2027/3/26 院線"
+          "note": "日本 2027/3/26 院線",
+          "region": "jp",
+          "tentative": false
         },
         {
           "key": "baha",
-          "note": "TV 前作可補"
+          "note": "TV 前作可補",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -3445,11 +3690,11 @@ window.ANIME_RADAR_DATA = {
       "bahaSn": null,
       "bahaViews": "",
       "ranks": {
-        "baha": 11,
-        "bili": 9,
-        "ptt": 12,
-        "dcard": 12,
-        "jp": 11
+        "baha": 16,
+        "bili": 15,
+        "ptt": 17,
+        "dcard": 16,
+        "jp": 16
       },
       "heat": 62.0,
       "hero": false,
@@ -3479,7 +3724,9 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "theater",
-          "note": "台灣預估 2027 暑假院線"
+          "note": "台灣預估 2027 暑假院線",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -3498,11 +3745,11 @@ window.ANIME_RADAR_DATA = {
       "bahaSn": null,
       "bahaViews": "",
       "ranks": {
-        "baha": 6,
-        "bili": 7,
-        "ptt": 7,
-        "dcard": 6,
-        "jp": 2
+        "baha": 9,
+        "bili": 12,
+        "ptt": 12,
+        "dcard": 10,
+        "jp": 4
       },
       "heat": 77.5,
       "hero": false,
@@ -3532,15 +3779,21 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "theater",
-          "note": "2027 院線預定"
+          "note": "2027 院線預定",
+          "region": "tw",
+          "tentative": true
         },
         {
           "key": "baha",
-          "note": "TV 1-2 季可補"
+          "note": "TV 1-2 季可補",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "netflix",
-          "note": "TV 本篇上架"
+          "note": "TV 本篇上架",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -3561,15 +3814,16 @@ window.ANIME_RADAR_DATA = {
       "bahaSn": null,
       "bahaViews": "",
       "ranks": {
-        "baha": 5,
-        "bili": 6,
-        "ptt": 6,
-        "dcard": 9,
-        "jp": 8
+        "baha": 7,
+        "bili": 10,
+        "ptt": 10,
+        "dcard": 13,
+        "jp": 13
       },
       "heat": 80.8,
       "hero": false,
-      "heroBadge": ""
+      "heroBadge": "",
+      "dateApprox": true
     },
     {
       "id": 199152,
@@ -3595,11 +3849,15 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "theater",
-          "note": "日本 2027/5/21 院線"
+          "note": "日本 2027/5/21 院線",
+          "region": "jp",
+          "tentative": false
         },
         {
           "key": "baha",
-          "note": "TV 本篇可補"
+          "note": "TV 本篇可補",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -3620,11 +3878,11 @@ window.ANIME_RADAR_DATA = {
       "bahaSn": null,
       "bahaViews": "",
       "ranks": {
-        "baha": 9,
-        "bili": 4,
-        "ptt": 5,
-        "dcard": 10,
-        "jp": 10
+        "baha": 14,
+        "bili": 6,
+        "ptt": 8,
+        "dcard": 14,
+        "jp": 15
       },
       "heat": 72.2,
       "hero": false,
@@ -3654,19 +3912,27 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "theater",
-          "note": "台灣 2027 暑假院線"
+          "note": "台灣 2027 暑假院線",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "netflix",
-          "note": "全系列可補"
+          "note": "全系列可補",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "disney",
-          "note": "全系列可補"
+          "note": "全系列可補",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "baha",
-          "note": "全系列可補"
+          "note": "全系列可補",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -3689,9 +3955,9 @@ window.ANIME_RADAR_DATA = {
       "ranks": {
         "baha": 2,
         "bili": 3,
-        "ptt": 4,
-        "dcard": 1,
-        "jp": 1
+        "ptt": 6,
+        "dcard": 2,
+        "jp": 2
       },
       "heat": 91.0,
       "hero": false,
@@ -3721,7 +3987,9 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "theater",
-          "note": "台灣 2027 暑假院線"
+          "note": "台灣 2027 暑假院線",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -3742,11 +4010,11 @@ window.ANIME_RADAR_DATA = {
       "bahaSn": null,
       "bahaViews": "",
       "ranks": {
-        "baha": 7,
-        "bili": 5,
-        "ptt": 3,
-        "dcard": 6,
-        "jp": 3
+        "baha": 11,
+        "bili": 8,
+        "ptt": 4,
+        "dcard": 9,
+        "jp": 6
       },
       "heat": 81.0,
       "hero": false,
@@ -3776,15 +4044,21 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "theater",
-          "note": "2027 院線預定"
+          "note": "2027 院線預定",
+          "region": "tw",
+          "tentative": true
         },
         {
           "key": "baha",
-          "note": "TV 本篇可補"
+          "note": "TV 本篇可補",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "netflix",
-          "note": "TV 本篇上架"
+          "note": "TV 本篇上架",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -3804,15 +4078,16 @@ window.ANIME_RADAR_DATA = {
       "bahaSn": null,
       "bahaViews": "",
       "ranks": {
-        "baha": 6,
-        "bili": 7,
-        "ptt": 6,
-        "dcard": 5,
-        "jp": 7
+        "baha": 8,
+        "bili": 11,
+        "ptt": 11,
+        "dcard": 8,
+        "jp": 12
       },
       "heat": 78.3,
       "hero": false,
-      "heroBadge": ""
+      "heroBadge": "",
+      "dateApprox": true
     },
     {
       "id": 221348,
@@ -3838,19 +4113,27 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "theater",
-          "note": "2027 院線預定"
+          "note": "2027 院線預定",
+          "region": "tw",
+          "tentative": true
         },
         {
           "key": "netflix",
-          "note": "TV 全季可補"
+          "note": "TV 全季可補",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "baha",
-          "note": "TV 全季可補"
+          "note": "TV 全季可補",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "prime",
-          "note": "日本串流同步"
+          "note": "日本串流同步",
+          "region": "jp",
+          "tentative": false
         }
       ],
       "genres": [
@@ -3872,15 +4155,16 @@ window.ANIME_RADAR_DATA = {
       "bahaSn": null,
       "bahaViews": "",
       "ranks": {
-        "baha": 8,
-        "bili": 8,
-        "ptt": 10,
-        "dcard": 4,
-        "jp": 6
+        "baha": 13,
+        "bili": 14,
+        "ptt": 15,
+        "dcard": 6,
+        "jp": 10
       },
       "heat": 73.7,
       "hero": false,
-      "heroBadge": ""
+      "heroBadge": "",
+      "dateApprox": true
     },
     {
       "id": 900001,
@@ -3906,11 +4190,15 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "prime",
-          "note": "S3 Part 1 搶先全集・Part 2 2027首播"
+          "note": "S3 Part 1 搶先全集・Part 2 2027首播",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "youtube",
-          "note": "Vivziepop 官方頻道每週免費更新"
+          "note": "Vivziepop 官方頻道每週免費更新",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -3931,10 +4219,10 @@ window.ANIME_RADAR_DATA = {
       "bahaViews": "YouTube 破億現象級",
       "ranks": {
         "baha": null,
-        "bili": 4,
-        "ptt": 6,
+        "bili": 3,
+        "ptt": 4,
         "dcard": 3,
-        "jp": 9
+        "jp": null
       },
       "heat": 96.5,
       "hero": false,
@@ -3964,7 +4252,9 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "prime",
-          "note": "全球獨家播映（S1–S2 熱播・S3 2027）"
+          "note": "全球獨家播映（S1–S2 熱播・S3 2027）",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -3985,14 +4275,15 @@ window.ANIME_RADAR_DATA = {
       "bahaViews": "Prime 全球動畫冠軍",
       "ranks": {
         "baha": null,
-        "bili": 3,
-        "ptt": 5,
+        "bili": 2,
+        "ptt": 3,
         "dcard": 2,
-        "jp": 7
+        "jp": null
       },
       "heat": 95.8,
       "hero": false,
-      "heroBadge": "★ 易軒最愛 · Prime Video 獨佔"
+      "heroBadge": "★ 易軒最愛 · Prime Video 獨佔",
+      "dateApprox": true
     },
     {
       "id": 900003,
@@ -4018,11 +4309,15 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "disney",
-          "note": "4K 隨時重溫（中文／原音雙配音）"
+          "note": "4K 隨時重溫（中文／原音雙配音）",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "theater",
-          "note": "《可可夜總會 2》官方定檔 2029/11/21"
+          "note": "《可可夜總會 2》官方定檔 2029/11/21",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -4043,10 +4338,10 @@ window.ANIME_RADAR_DATA = {
       "bahaViews": "IMDb 8.4 殿堂神作",
       "ranks": {
         "baha": null,
-        "bili": 2,
-        "ptt": 7,
+        "bili": 1,
+        "ptt": 5,
         "dcard": 1,
-        "jp": 6
+        "jp": null
       },
       "heat": 95.2,
       "hero": false,
@@ -4076,11 +4371,15 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "youtube",
-          "note": "GLITCH 官方頻道免費同步"
+          "note": "GLITCH 官方頻道免費同步",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "netflix",
-          "note": "繁中字幕同步上架"
+          "note": "繁中字幕同步上架",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -4101,10 +4400,10 @@ window.ANIME_RADAR_DATA = {
       "bahaViews": "YouTube 單集破 3 億",
       "ranks": {
         "baha": null,
-        "bili": 5,
-        "ptt": 9,
+        "bili": 4,
+        "ptt": 7,
         "dcard": 5,
-        "jp": 8
+        "jp": null
       },
       "heat": 89.4,
       "hero": false
@@ -4119,9 +4418,9 @@ window.ANIME_RADAR_DATA = {
       "category": "western",
       "subStatus": "pixar_family",
       "weekday": 0,
-      "releaseDate": "2027-06-25",
-      "releaseLabel": "2027/06/25 全球院線壓軸",
-      "twRelease": "台灣 2027 年 6 月院線大銀幕",
+      "releaseDate": "2027-06-18",
+      "releaseLabel": "2027/06/18 北美院線",
+      "twRelease": "台灣 2027 年 6 月院線（檔期待公布）",
       "jpRelease": "三部曲最終完結篇",
       "epText": "2027 年度最期待動畫電影",
       "episodes": 1,
@@ -4133,11 +4432,15 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "theater",
-          "note": "2027/06 全球院線最終章"
+          "note": "北美 2027/06/18 上映・台灣檔期待公布",
+          "region": "tw",
+          "tentative": true
         },
         {
           "key": "netflix",
-          "note": "前作《穿越新宇宙》可補"
+          "note": "前作《穿越新宇宙》可補",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -4158,10 +4461,10 @@ window.ANIME_RADAR_DATA = {
       "bahaViews": "全球期待度冠軍",
       "ranks": {
         "baha": null,
-        "bili": 6,
-        "ptt": 4,
+        "bili": 5,
+        "ptt": 2,
         "dcard": 4,
-        "jp": 10
+        "jp": null
       },
       "heat": 91.2,
       "hero": false
@@ -4190,7 +4493,9 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "prime",
-          "note": "全球獨家（S1–S3 全集・S4 2027）"
+          "note": "全球獨家（S1–S3 全集・S4 2027）",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -4211,10 +4516,10 @@ window.ANIME_RADAR_DATA = {
       "bahaViews": "IMDb 8.7 高分",
       "ranks": {
         "baha": null,
-        "bili": 9,
-        "ptt": 8,
+        "bili": 8,
+        "ptt": 6,
         "dcard": 9,
-        "jp": 13
+        "jp": null
       },
       "heat": 86.4,
       "hero": false
@@ -4243,7 +4548,9 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "netflix",
-          "note": "全球獨家全 2 季完結"
+          "note": "全球獨家全 2 季完結",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -4264,10 +4571,10 @@ window.ANIME_RADAR_DATA = {
       "bahaViews": "IMDb 9.0 封神",
       "ranks": {
         "baha": null,
-        "bili": 7,
-        "ptt": 3,
+        "bili": 6,
+        "ptt": 1,
         "dcard": 6,
-        "jp": 11
+        "jp": null
       },
       "heat": 90.8,
       "hero": false
@@ -4296,11 +4603,15 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "max",
-          "note": "HBO Max / Adult Swim 完整收錄"
+          "note": "HBO Max / Adult Swim 完整收錄",
+          "region": "tw",
+          "tentative": false
         },
         {
           "key": "netflix",
-          "note": "台灣多季上架"
+          "note": "台灣多季上架",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -4321,10 +4632,10 @@ window.ANIME_RADAR_DATA = {
       "bahaViews": "IMDb 9.1 經典",
       "ranks": {
         "baha": null,
-        "bili": 8,
-        "ptt": 10,
+        "bili": 7,
+        "ptt": 8,
         "dcard": 8,
-        "jp": 14
+        "jp": null
       },
       "heat": 87.6,
       "hero": false
@@ -4353,7 +4664,9 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "disney",
-          "note": "4K 串流熱播中"
+          "note": "4K 串流熱播中",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -4374,10 +4687,10 @@ window.ANIME_RADAR_DATA = {
       "bahaViews": "Disney+ 熱門榜前茅",
       "ranks": {
         "baha": null,
-        "bili": 10,
-        "ptt": 12,
+        "bili": 9,
+        "ptt": 9,
         "dcard": 7,
-        "jp": 12
+        "jp": null
       },
       "heat": 84.8,
       "hero": false
@@ -4406,7 +4719,9 @@ window.ANIME_RADAR_DATA = {
       "platforms": [
         {
           "key": "disney",
-          "note": "4K 串流上線"
+          "note": "4K 串流上線",
+          "region": "tw",
+          "tentative": false
         }
       ],
       "genres": [
@@ -4427,13 +4742,14 @@ window.ANIME_RADAR_DATA = {
       "bahaViews": "皮克斯話題新作",
       "ranks": {
         "baha": null,
-        "bili": 11,
-        "ptt": 13,
+        "bili": 10,
+        "ptt": 10,
         "dcard": 10,
-        "jp": 15
+        "jp": null
       },
       "heat": 82.0,
       "hero": false
     }
-  ]
+  ],
+  "dataNote": "各社群名次為編輯整理之熱度指標（非官方即時數據）；串流片庫依平台授權可能異動，請以平台頁面為準。"
 };

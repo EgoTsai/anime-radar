@@ -5,7 +5,10 @@
   if (!DATA || !Array.isArray(DATA.items)) return;
 
   const STORAGE_WATCHLIST = "anime_radar_watchlist_v1";
-  const STORAGE_LIVE_CACHE = "anime_radar_live_cache_v3";
+  const STORAGE_LIVE_CACHE = "anime_radar_live_cache_v4";
+  const STORAGE_THEME = "anime_radar_theme";
+  const STORAGE_INCLUDE_JP = "anime_radar_include_jp";
+  const REGION_LABEL = { tw: "台灣可看", intl: "依地區授權", jp: "日本限定" };
   const LIVE_CACHE_TTL_MS = 30 * 60 * 1000;
 
   const WEEKDAY_NAMES = ["", "週一", "週二", "週三", "週四", "週五", "週六", "週日"];
@@ -16,7 +19,7 @@
   });
 
   const SOURCE_META = {
-    all:   { name: "全網綜合熱度",     short: "綜合",   color: "#0f766e", desc: "綜合巴哈、B站、PTT、Dcard 與日本趨勢加權排序" },
+    all:   { name: "全網綜合熱度",     short: "綜合",   color: "#39c5bb", desc: "綜合巴哈、B站、PTT、Dcard 與日本趨勢加權排序" },
     baha:  { name: "巴哈姆特動畫瘋",   short: "巴哈",   color: "#0891b2", desc: "以台灣巴哈姆特動畫瘋人氣、彈幕熱度與觀看量為核心" },
     bili:  { name: "Bilibili 嗶哩嗶哩","short": "B站",  color: "#db2777", desc: "以 B 站追番數、討論熱度與熱門二創話題為主" },
     ptt:   { name: "PTT C_Chat",       short: "PTT",    color: "#6366f1", desc: "以批踢踢希洽版即時推爆文、迷因與深度討論為主" },
@@ -41,6 +44,7 @@
     westernSort: "yixuan_first",
     rankingSource: "all",
     rankingScope: "all",
+    includeJp: (() => { try { return localStorage.getItem(STORAGE_INCLUDE_JP) === "1"; } catch { return false; } })(),
     watchlist: loadWatchlist(),
     items: DATA.items.map((x) => ({
       ...x,
@@ -92,36 +96,44 @@
     return Math.round((target.getTime() - getTodayLocal().getTime()) / 86400000);
   }
 
+  // Curated (Taiwan streaming) weekday first; derive from AniList airing time only if missing
+  function getWeekday(item) {
+    if (item.weekday) return item.weekday;
+    if (item.nextAiringAt) {
+      const d = new Date(item.nextAiringAt * 1000).getDay();
+      return d === 0 ? 7 : d;
+    }
+    return 0;
+  }
+
   function formatCountdownBadge(item) {
-    if (item.category === "movie" && item.subStatus === "tw_now") {
-      return { text: "熱映／串流中", cls: "is-live" };
-    }
+    if (item.category === "movie" && item.subStatus === "tw_now") return { text: "台灣熱映中", cls: "is-live" };
+    if (item.category === "movie" && item.subStatus === "stream_now") return { text: "串流上線中", cls: "is-live" };
+
     if (item.category === "onair") {
-      if (item.nextAiringAt) {
-        const hrs = Math.max(1, Math.round((item.nextAiringAt * 1000 - Date.now()) / 3600000));
+      if (item.subStatus !== "airing") return { text: "本季完結可補", cls: "is-soon" };
+      const nextMs = item.nextAiringAt ? item.nextAiringAt * 1000 : 0;
+      // Guard: a stale snapshot timestamp (already passed) must not show “1 小時後”
+      if (nextMs > Date.now()) {
+        const hrs = Math.max(1, Math.round((nextMs - Date.now()) / 3600000));
         if (hrs < 24) return { text: `${hrs} 小時後更新`, cls: "is-live" };
-        const d = Math.round(hrs / 24);
-        return { text: `${d} 天後第 ${item.nextEpisode || ""} 話`, cls: "is-live" };
+        return { text: `${Math.round(hrs / 24)} 天後第 ${item.nextEpisode || ""} 話`, cls: "is-live" };
       }
-      return item.subStatus === "airing"
-        ? { text: `${WEEKDAY_NAMES[item.weekday] || "每週"}更新`, cls: "is-live" }
-        : { text: "本季完結可補", cls: "is-soon" };
+      return { text: `${WEEKDAY_NAMES[getWeekday(item)] || "每週"}更新`, cls: "is-live" };
     }
+
+    const cls = item.category === "movie" ? "is-movie" : "is-soon";
     const d = daysUntil(item.releaseDate);
-    if (d !== null) {
-      if (d <= 0) return { text: "熱播／上映中", cls: "is-live" };
-      if (d <= 60) {
-        return {
-          text: `${d} 天後`,
-          cls: item.category === "movie" ? "is-movie" : "is-soon",
-        };
-      }
-      return {
-        text: item.releaseDate.slice(0, 7).replace("-", "/"),
-        cls: item.category === "movie" ? "is-movie" : "is-soon",
-      };
+    if (d === null) return { text: item.releaseLabel || "日期待公布", cls };
+    if (d <= 0) {
+      if (item.category === "western") return { text: "可觀看", cls: "is-live" };
+      if (item.category === "movie") return { text: "日本已上映", cls: "is-movie" };
+      return { text: "已開播", cls: "is-live" };
     }
-    return { text: item.releaseLabel || "2027 預定", cls: "is-soon" };
+    const ym = item.releaseDate.slice(0, 7).replace("-", "/");
+    if (item.dateApprox) return { text: `預計 ${ym}`, cls };
+    if (d <= 60) return { text: `${d} 天後`, cls };
+    return { text: ym, cls };
   }
 
   function escapeHtml(str) {
@@ -142,9 +154,38 @@
     }, 2600);
   }
 
+  // Japan-only entries (e.g. Prime Video JP, Japan cinemas) are hidden unless the user opts in
+  function platformVisible(p) {
+    return state.includeJp || p.region !== "jp";
+  }
+
   function hasPlatform(item, key) {
     if (key === "all") return true;
-    return (item.platforms || []).some((p) => p.key === key);
+    return (item.platforms || []).some((p) => p.key === key && platformVisible(p));
+  }
+
+  function applyTheme(theme, persist) {
+    document.documentElement.setAttribute("data-theme", theme);
+    const label = $("#themeLabel");
+    if (label) label.textContent = theme === "dark" ? "淺色" : "深色";
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#0c1315" : "#39c5bb");
+    if (persist) {
+      try { localStorage.setItem(STORAGE_THEME, theme); } catch {}
+    }
+  }
+
+  function renderMikuBubble() {
+    const next = state.items
+      .filter((x) => x.category === "upcoming" && !x.dateApprox)
+      .map((x) => ({ x, d: daysUntil(x.releaseDate) }))
+      .filter((o) => o.d !== null && o.d > 0)
+      .sort((a, b) => a.d - b.d)[0];
+    const airing = state.items.filter((x) => x.category === "onair" && x.subStatus === "airing").length;
+    const name = next ? next.x.titleZh.replace(/（.*?）/g, "") : "";
+    $("#mikuBubble").textContent = next
+      ? `${next.d} 天後《${name}》開播！目前 ${airing} 部每週更新中 ♪`
+      : `目前 ${airing} 部每週更新中，一起追番吧 ♪`;
   }
 
   function getPlatformUrl(platformKey, item) {
@@ -218,7 +259,7 @@
     const totalAll = baseItems.length;
     const pills = [
       `
-        <button type="button" class="stream-pill ${state.streamFilter === "all" ? "is-active" : ""}" data-stream="all" style="--p-color:#0f766e">
+        <button type="button" class="stream-pill ${state.streamFilter === "all" ? "is-active" : ""}" data-stream="all" style="--p-color:#39c5bb">
           <span class="stream-dot"></span>
           全部平台
           <span class="stream-cnt">${totalAll}</span>
@@ -259,7 +300,9 @@
       topBadgeHtml = `<span class="pill-badge pill-upcoming">${escapeHtml(label)}</span>`;
     } else if (item.category === "movie") {
       topBadgeHtml = item.subStatus === "tw_now"
-        ? `<span class="pill-badge pill-movie-tw">台灣熱映／串流中</span>`
+        ? `<span class="pill-badge pill-movie-tw">台灣熱映中</span>`
+        : item.subStatus === "stream_now"
+          ? `<span class="pill-badge pill-stream">已上串流</span>`
         : item.subStatus === "tw_soon"
           ? `<span class="pill-badge pill-movie-tw">${escapeHtml(cd.text)}台灣上映</span>`
           : `<span class="pill-badge pill-movie-jp">日本 ${escapeHtml(item.jpRelease.replace("日本 ", "").replace(" 上映", ""))}</span>`;
@@ -282,7 +325,7 @@
       : (item.popularity ? `<span class="cover-score">${Math.round(item.popularity / 1000)}k 關注</span>` : "");
 
     // Streaming platform chips (prioritize currently active filter platform first)
-    const plats = (item.platforms || []).slice().sort((a, b) => {
+    const plats = (item.platforms || []).filter(platformVisible).sort((a, b) => {
       if (state.streamFilter === "all") return 0;
       return (a.key === state.streamFilter ? -1 : 0) - (b.key === state.streamFilter ? -1 : 0);
     });
@@ -290,9 +333,11 @@
     const moreCount = plats.length - shownPlats.length;
     const streamChipsHtml = shownPlats
       .map((p) => {
-        const meta = PLATFORM_MAP[p.key] || { short: p.key, color: "#0f766e" };
+        const meta = PLATFORM_MAP[p.key] || { short: p.key, color: "#39c5bb" };
         const isExcl = /獨佔|獨家/.test(p.note || "") || p.key === state.streamFilter;
-        return `<span class="stream-chip ${isExcl ? "is-excl" : ""}" style="--p-color:${meta.color}" title="${escapeHtml(p.note || meta.name)}"><span class="stream-chip-dot"></span>${escapeHtml(meta.short)}${/獨佔|獨家/.test(p.note || "") ? " 獨佔" : ""}</span>`;
+        const cls = [isExcl ? "is-excl" : "", p.region === "jp" ? "is-jp" : "", p.tentative ? "is-tentative" : ""].join(" ");
+        const suffix = /獨佔|獨家/.test(p.note || "") ? " 獨佔" : p.tentative ? " <small>預計</small>" : p.region === "jp" ? " <small>日本</small>" : "";
+        return `<span class="stream-chip ${cls}" style="--p-color:${meta.color}" title="${escapeHtml((p.note || meta.name) + "｜" + (REGION_LABEL[p.region] || ""))}"><span class="stream-chip-dot"></span>${escapeHtml(meta.short)}${suffix}</span>`;
       })
       .join("") + (moreCount > 0 ? `<span class="stream-chip">+${moreCount}</span>` : "");
 
@@ -503,7 +548,7 @@
     const topMovies = state.items
       .filter((x) => x.category === "movie")
       .sort((a, b) => {
-        const prio = { tw_soon: 0, tw_now: 1, jp_upcoming: 2 };
+        const prio = { tw_soon: 0, tw_now: 1, stream_now: 2, jp_upcoming: 3 };
         const diff = (prio[a.subStatus] ?? 9) - (prio[b.subStatus] ?? 9);
         return diff !== 0 ? diff : b.heat - a.heat;
       })
@@ -530,7 +575,7 @@
       list = list.filter((x) => x.subStatus === state.onairStatus);
     }
     if (state.onairDay > 0) {
-      list = list.filter((x) => x.weekday === state.onairDay);
+      list = list.filter((x) => getWeekday(x) === state.onairDay);
     }
 
     list.sort((a, b) => {
@@ -569,6 +614,8 @@
     let list = state.items.filter((x) => x.category === "movie" && hasPlatform(x, state.streamFilter));
     if (state.movieStatus === "tw_focus") {
       list = list.filter((x) => x.subStatus === "tw_now" || x.subStatus === "tw_soon");
+    } else if (state.movieStatus === "stream_now") {
+      list = list.filter((x) => x.subStatus === "stream_now");
     } else if (state.movieStatus === "jp_upcoming") {
       list = list.filter((x) => x.subStatus === "jp_upcoming");
     }
@@ -580,7 +627,7 @@
         const db = daysUntil(b.releaseDate) ?? 9999;
         return da - db;
       }
-      const prio = { tw_soon: 0, tw_now: 1, jp_upcoming: 2 };
+      const prio = { tw_soon: 0, tw_now: 1, stream_now: 2, jp_upcoming: 3 };
       const pDiff = (prio[a.subStatus] ?? 9) - (prio[b.subStatus] ?? 9);
       if (pDiff !== 0) return pDiff;
       return (daysUntil(a.releaseDate) ?? 9999) - (daysUntil(b.releaseDate) ?? 9999);
@@ -634,36 +681,22 @@
     renderPlatformTabs();
     const src = state.rankingSource;
     const meta = SOURCE_META[src] || SOURCE_META.all;
-    $("#rankingSourceNote").textContent = meta.desc;
+    $("#rankingSourceNote").textContent = src === "all" ? meta.desc : `${meta.desc}（名次為各分類內排名）`;
 
     let list = state.items.filter((x) => hasPlatform(x, state.streamFilter));
     if (state.rankingScope !== "all") {
       list = list.filter((x) => x.category === state.rankingScope);
     }
 
-    if (src === "all") {
-      list.sort((a, b) => b.heat - a.heat);
-    } else {
-      list = list.filter((x) => typeof x.ranks[src] === "number");
-      list.sort((a, b) => {
-        const diff = a.ranks[src] - b.ranks[src];
-        return diff !== 0 ? diff : b.heat - a.heat;
-      });
-    }
-
-    const topList = list.slice(0, 20);
     const catNames = { onair: "On 檔", upcoming: "即將開播", movie: "劇場版", western: "歐美精選" };
 
-    $("#leaderboardList").innerHTML = topList.length
-      ? topList
-          .map((item, idx) => {
-            const num = idx + 1;
+    const renderRow = (item, num) => {
             const rankCls = num <= 3 ? `rank-${num}` : "";
             const saved = state.watchlist.has(item.id);
-            const streamChips = (item.platforms || [])
+            const streamChips = (item.platforms || []).filter(platformVisible)
               .slice(0, 3)
               .map((p) => {
-                const pm = PLATFORM_MAP[p.key] || { short: p.key, color: "#0f766e" };
+                const pm = PLATFORM_MAP[p.key] || { short: p.key, color: "#39c5bb" };
                 return `<span class="stream-chip" style="--p-color:${pm.color}"><span class="stream-chip-dot"></span>${escapeHtml(pm.short)}</span>`;
               })
               .join("");
@@ -703,9 +736,30 @@
                 </div>
               </li>
             `;
-          })
-          .join("")
-      : `<div class="empty-state">此平台篩選條件下沒有對應榜單作品，請點上方「顯示全部平台」。</div>`;
+    };
+
+    let html = "";
+    if (src === "all") {
+      list.sort((a, b) => b.heat - a.heat);
+      html = list.slice(0, 20).map((it, i) => renderRow(it, i + 1)).join("");
+    } else {
+      // Platform ranks are per-category, so render one ranked group per category (no fake duplicate #1s)
+      const ranked = list.filter((x) => typeof x.ranks[src] === "number");
+      const groups = state.rankingScope === "all" ? ["onair", "upcoming", "movie", "western"] : [state.rankingScope];
+      groups.forEach((cat) => {
+        const g = ranked
+          .filter((x) => x.category === cat)
+          .sort((a, b) => a.ranks[src] - b.ranks[src])
+          .slice(0, state.rankingScope === "all" ? 5 : 20);
+        if (!g.length) return;
+        if (state.rankingScope === "all") {
+          html += `<li class="rank-group-head">${catNames[cat]} · ${escapeHtml(meta.short)} Top ${g.length}</li>`;
+        }
+        html += g.map((it) => renderRow(it, it.ranks[src])).join("");
+      });
+    }
+
+    $("#leaderboardList").innerHTML = html || `<div class="empty-state">此平台篩選條件下沒有對應榜單作品，請點上方「顯示全部平台」。</div>`;
   }
 
   // ========================= SEARCH =========================
@@ -768,16 +822,19 @@
       ? item.jpRelease
       : item.category === "western"
         ? (item.twRelease || item.jpRelease)
-        : (item.weekday ? `每${WEEKDAY_NAMES[item.weekday]}更新` : "檔期追蹤中");
+        : item.category === "onair" && item.subStatus !== "airing"
+          ? "本季已完結（可一次補完）"
+          : getWeekday(item) ? `每${WEEKDAY_NAMES[getWeekday(item)]}更新` : (item.dateApprox ? "確切日期待公布" : "檔期追蹤中");
 
     const watchCardsHtml = (item.platforms || [])
       .map((p) => {
-        const pm = PLATFORM_MAP[p.key] || { name: p.key, color: "#0f766e" };
+        const pm = PLATFORM_MAP[p.key] || { name: p.key, color: "#39c5bb" };
         const url = getPlatformUrl(p.key, item);
+        const region = p.region || "tw";
         return `
-          <a class="watch-card" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" style="--p-color:${pm.color}">
+          <a class="watch-card ${region === "jp" ? "is-jp" : ""}" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" style="--p-color:${pm.color}">
             <div class="watch-card-top">
-              <span>${escapeHtml(pm.name)}</span>
+              <span>${escapeHtml(pm.name)}<span class="region-tag ${region}">${p.tentative ? "預計・" : ""}${REGION_LABEL[region] || ""}</span></span>
               <span>↗</span>
             </div>
             <small>${escapeHtml(p.note || "前往查看")}</small>
@@ -811,7 +868,7 @@
             <h2 class="modal-title" id="modalTitle">${escapeHtml(item.titleZh)}</h2>
             <div class="modal-native">${escapeHtml(item.titleNative || item.titleRomaji)}</div>
             <div class="hero-cta-row">
-              <button type="button" class="btn-outline-nordic ${saved ? "is-saved" : ""}" data-star="${item.id}">
+              <button type="button" class="btn-outline ${saved ? "is-saved" : ""}" data-star="${item.id}">
                 ${saved ? "★ 已在我的追番清單" : "☆ 加入我的追番清單"}
               </button>
             </div>
@@ -964,6 +1021,11 @@
       if (typeof live.averageScore === "number") item.score = live.averageScore;
       if (typeof live.popularity === "number") item.popularity = live.popularity;
       if (typeof live.trending === "number") item.trending = live.trending;
+      // Keep On-Air status truthful using AniList's live status
+      if (item.category === "onair" && live.status) {
+        if (live.status === "FINISHED" && item.subStatus === "airing") item.subStatus = "season_done";
+        if (live.status === "RELEASING" && live.nextAiringEpisode && item.subStatus === "season_done") item.subStatus = "airing";
+      }
       if (live.nextAiringEpisode) {
         item.nextAiringAt = live.nextAiringEpisode.airingAt;
         item.nextEpisode = live.nextAiringEpisode.episode;
@@ -1049,6 +1111,10 @@
     $("#countMovie").textContent = String(state.items.filter((x) => x.category === "movie").length);
     $("#countWestern").textContent = String(state.items.filter((x) => x.category === "western").length);
     $("#seasonBadge").textContent = DATA.seasonLabel;
+    $("#dataNote").textContent = DATA.dataNote || "";
+    $("#includeJpToggle").checked = state.includeJp;
+    applyTheme(document.documentElement.getAttribute("data-theme") || "light", false);
+    renderMikuBubble();
 
     const d = new Date();
     const days = ["日", "一", "二", "三", "四", "五", "六"];
@@ -1247,6 +1313,22 @@
     });
 
     $("#syncBtn").addEventListener("click", () => syncLiveFromAniList(true));
+
+    $("#themeBtn").addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next, true);
+      showToast(next === "dark" ? "已切換深色介面 🌙" : "已切換淺色介面 ☀️");
+    });
+
+    $("#includeJpToggle").addEventListener("change", (e) => {
+      state.includeJp = e.target.checked;
+      try { localStorage.setItem(STORAGE_INCLUDE_JP, state.includeJp ? "1" : "0"); } catch {}
+      if (!state.includeJp && state.streamFilter !== "all" && !state.items.some((x) => hasPlatform(x, state.streamFilter))) {
+        state.streamFilter = "all";
+      }
+      renderStreamBar();
+      renderCurrentView();
+    });
   }
 
   // Boot
