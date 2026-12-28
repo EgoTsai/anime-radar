@@ -6,19 +6,19 @@
   <title>追番雷達 ANIME RADAR｜6 種主題風格・串流平台・On檔・劇場版・台日中熱榜</title>
   <meta name="description" content="追番雷達：支援芙莉蓮、殺戮無人機、初音未來、火柴人、麥塊、魔法少女小圓 6 種切換風格與深色模式，一眼掌握串流平台、On 檔、2027 新番倒數與劇場版。" />
   <meta name="referrer" content="no-referrer" />
-  <meta name="theme-color" content="#4a78d6" />
+  <meta name="theme-color" content="#eab308" />
   <script>
     (function () {
       try {
-        var s = localStorage.getItem("anime_radar_style") || "frieren";
-        var valid = ["frieren", "murderdrones", "miku", "stickman", "minecraft", "madoka"];
-        if (valid.indexOf(s) === -1) s = "frieren";
+        var s = localStorage.getItem("anime_radar_style_v2") || "murderdrones";
+        var valid = ["murderdrones", "frieren", "miku", "stickman", "minecraft", "madoka"];
+        if (valid.indexOf(s) === -1) s = "murderdrones";
         document.documentElement.setAttribute("data-style", s);
         var t = localStorage.getItem("anime_radar_theme");
         if (!t) t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         document.documentElement.setAttribute("data-theme", t);
       } catch (e) {
-        document.documentElement.setAttribute("data-style", "frieren");
+        document.documentElement.setAttribute("data-style", "murderdrones");
         document.documentElement.setAttribute("data-theme", "light");
       }
     })();
@@ -26,8 +26,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%234a78d6'/><stop offset='1' stop-color='%23c6973f'/></linearGradient></defs><rect width='64' height='64' rx='16' fill='url(%23g)'/><path d='M32 10l5 17 17 5-17 5-5 17-5-17-17-5 17-5z' fill='%23ffffff'/></svg>" />
-  <link rel="stylesheet" href="./styles.css?v=5" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23181a20'/><path d='M32 10l18 22-18 22-18-22z' fill='%23facc15'/><circle cx='32' cy='32' r='6' fill='%23181a20'/></svg>" />
+  <link rel="stylesheet" href="./styles.css?v=6" />
 </head>
 <body>
   <!-- Sticky Top Navigation (Nordic Frosted White) -->
@@ -35,7 +35,7 @@
     <div class="container topbar-inner">
       <a href="#overview" class="brand" id="brandHome" aria-label="追番雷達首頁">
         <span class="brand-mark" aria-hidden="true">
-          <img id="brandAvatarImg" src="./assets/avatar_frieren.jpg" alt="" />
+          <img id="brandAvatarImg" src="./assets/avatar_md.jpg" alt="" />
         </span>
         <span class="brand-text">
           <strong>追番雷達</strong>
@@ -70,7 +70,7 @@
 
         <button type="button" class="icon-pill style-pill" id="styleBtn" title="切換網站主題風格" aria-haspopup="true" aria-expanded="false" aria-controls="styleMenu">
           <span class="style-pill-dot" aria-hidden="true"></span>
-          <span class="style-name-short" id="styleLabel">芙莉蓮</span>
+          <span class="style-name-short" id="styleLabel">JCJenson</span>
           <span class="style-caret" aria-hidden="true">▾</span>
         </button>
 
@@ -118,8 +118,8 @@
     <div class="status-strip">
       <div class="status-left">
         <div class="mascot-greet">
-          <img class="mascot-avatar" id="mascotAvatarImg" src="./assets/avatar_frieren.jpg" alt="主題小幫手" />
-          <span class="mascot-bubble" id="mascotBubble">今天也一起追番吧 ✦</span>
+          <img class="mascot-avatar" id="mascotAvatarImg" src="./assets/avatar_md.jpg" alt="主題小幫手" />
+          <span class="mascot-bubble" id="mascotBubble">[JCJenson] 追番系統啟動中 ◈</span>
         </div>
         <span class="live-dot" aria-hidden="true"></span>
         <span id="seasonBadge">2026 秋末 → 2027 1 月冬番交接期</span>
@@ -439,7 +439,7 @@
   <!-- Toast notification -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="./data/anime_data.js?v=5"></script>
-  <script src="./app.js?v=5"></script>
+  <script src="./data/anime_data.js?v=6"></script>
+  <script src="./app.js?v=6"></script>
 </body>
 </html>

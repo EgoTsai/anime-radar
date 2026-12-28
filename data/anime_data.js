@@ -1,6 +1,6 @@
-// Anime Radar v5 (6-Style Edition: Frieren Default, Murder Drones, Miku, Stickman, Minecraft, Madoka)
+// Anime Radar v6 (JCJenson Default + Deep Audited Data & Tablet/Mobile Polish)
 window.ANIME_RADAR_DATA = {
-  "generatedAt": "2026-12-28T13:35:00+08:00",
+  "generatedAt": "2026-12-28T13:58:00+08:00",
   "seasonLabel": "2026 秋末 → 2027 1 月冬番交接期",
   "platforms": [
     {
@@ -3536,12 +3536,6 @@ window.ANIME_RADAR_DATA = {
           "note": "日本上映・台灣引進期待",
           "region": "tw",
           "tentative": true
-        },
-        {
-          "key": "baha",
-          "note": "前作全集可補",
-          "region": "tw",
-          "tentative": false
         }
       ],
       "genres": [
@@ -3571,7 +3565,14 @@ window.ANIME_RADAR_DATA = {
       },
       "heat": 79.8,
       "hero": false,
-      "heroBadge": ""
+      "heroBadge": "",
+      "catchupPlatforms": [
+        {
+          "key": "baha",
+          "note": "前作全集可補",
+          "region": "tw"
+        }
+      ]
     },
     {
       "id": 206298,
@@ -3599,12 +3600,6 @@ window.ANIME_RADAR_DATA = {
           "key": "theater",
           "note": "日本 2027/2/19 院線",
           "region": "jp",
-          "tentative": false
-        },
-        {
-          "key": "disney",
-          "note": "TV 本篇獨佔可先補",
-          "region": "tw",
           "tentative": false
         }
       ],
@@ -3634,7 +3629,14 @@ window.ANIME_RADAR_DATA = {
       },
       "heat": 64.7,
       "hero": false,
-      "heroBadge": ""
+      "heroBadge": "",
+      "catchupPlatforms": [
+        {
+          "key": "disney",
+          "note": "TV 本篇獨佔可先補",
+          "region": "tw"
+        }
+      ]
     },
     {
       "id": 190244,
@@ -3662,12 +3664,6 @@ window.ANIME_RADAR_DATA = {
           "key": "theater",
           "note": "日本 2027/3/26 院線",
           "region": "jp",
-          "tentative": false
-        },
-        {
-          "key": "baha",
-          "note": "TV 前作可補",
-          "region": "tw",
           "tentative": false
         }
       ],
@@ -3698,7 +3694,14 @@ window.ANIME_RADAR_DATA = {
       },
       "heat": 62.0,
       "hero": false,
-      "heroBadge": ""
+      "heroBadge": "",
+      "catchupPlatforms": [
+        {
+          "key": "baha",
+          "note": "TV 前作可補",
+          "region": "tw"
+        }
+      ]
     },
     {
       "id": 220599,
@@ -3726,7 +3729,7 @@ window.ANIME_RADAR_DATA = {
           "key": "theater",
           "note": "台灣預估 2027 暑假院線",
           "region": "tw",
-          "tentative": false
+          "tentative": true
         }
       ],
       "genres": [
@@ -3782,18 +3785,6 @@ window.ANIME_RADAR_DATA = {
           "note": "2027 院線預定",
           "region": "tw",
           "tentative": true
-        },
-        {
-          "key": "baha",
-          "note": "TV 1-2 季可補",
-          "region": "tw",
-          "tentative": false
-        },
-        {
-          "key": "netflix",
-          "note": "TV 本篇上架",
-          "region": "tw",
-          "tentative": false
         }
       ],
       "genres": [
@@ -3823,7 +3814,19 @@ window.ANIME_RADAR_DATA = {
       "heat": 80.8,
       "hero": false,
       "heroBadge": "",
-      "dateApprox": true
+      "dateApprox": true,
+      "catchupPlatforms": [
+        {
+          "key": "baha",
+          "note": "TV 1-2 季可補",
+          "region": "tw"
+        },
+        {
+          "key": "netflix",
+          "note": "TV 本篇上架",
+          "region": "tw"
+        }
+      ]
     },
     {
       "id": 199152,
@@ -3851,12 +3854,6 @@ window.ANIME_RADAR_DATA = {
           "key": "theater",
           "note": "日本 2027/5/21 院線",
           "region": "jp",
-          "tentative": false
-        },
-        {
-          "key": "baha",
-          "note": "TV 本篇可補",
-          "region": "tw",
           "tentative": false
         }
       ],
@@ -3886,7 +3883,14 @@ window.ANIME_RADAR_DATA = {
       },
       "heat": 72.2,
       "hero": false,
-      "heroBadge": ""
+      "heroBadge": "",
+      "catchupPlatforms": [
+        {
+          "key": "baha",
+          "note": "TV 本篇可補",
+          "region": "tw"
+        }
+      ]
     },
     {
       "id": 174871,
@@ -3913,24 +3917,6 @@ window.ANIME_RADAR_DATA = {
         {
           "key": "theater",
           "note": "台灣 2027 暑假院線",
-          "region": "tw",
-          "tentative": false
-        },
-        {
-          "key": "netflix",
-          "note": "全系列可補",
-          "region": "tw",
-          "tentative": false
-        },
-        {
-          "key": "disney",
-          "note": "全系列可補",
-          "region": "tw",
-          "tentative": false
-        },
-        {
-          "key": "baha",
-          "note": "全系列可補",
           "region": "tw",
           "tentative": false
         }
@@ -3961,7 +3947,24 @@ window.ANIME_RADAR_DATA = {
       },
       "heat": 91.0,
       "hero": false,
-      "heroBadge": ""
+      "heroBadge": "",
+      "catchupPlatforms": [
+        {
+          "key": "netflix",
+          "note": "全系列可補",
+          "region": "tw"
+        },
+        {
+          "key": "disney",
+          "note": "全系列可補",
+          "region": "tw"
+        },
+        {
+          "key": "baha",
+          "note": "全系列可補",
+          "region": "tw"
+        }
+      ]
     },
     {
       "id": 215855,
@@ -4047,18 +4050,6 @@ window.ANIME_RADAR_DATA = {
           "note": "2027 院線預定",
           "region": "tw",
           "tentative": true
-        },
-        {
-          "key": "baha",
-          "note": "TV 本篇可補",
-          "region": "tw",
-          "tentative": false
-        },
-        {
-          "key": "netflix",
-          "note": "TV 本篇上架",
-          "region": "tw",
-          "tentative": false
         }
       ],
       "genres": [
@@ -4087,7 +4078,19 @@ window.ANIME_RADAR_DATA = {
       "heat": 78.3,
       "hero": false,
       "heroBadge": "",
-      "dateApprox": true
+      "dateApprox": true,
+      "catchupPlatforms": [
+        {
+          "key": "baha",
+          "note": "TV 本篇可補",
+          "region": "tw"
+        },
+        {
+          "key": "netflix",
+          "note": "TV 本篇上架",
+          "region": "tw"
+        }
+      ]
     },
     {
       "id": 221348,
@@ -4116,24 +4119,6 @@ window.ANIME_RADAR_DATA = {
           "note": "2027 院線預定",
           "region": "tw",
           "tentative": true
-        },
-        {
-          "key": "netflix",
-          "note": "TV 全季可補",
-          "region": "tw",
-          "tentative": false
-        },
-        {
-          "key": "baha",
-          "note": "TV 全季可補",
-          "region": "tw",
-          "tentative": false
-        },
-        {
-          "key": "prime",
-          "note": "日本串流同步",
-          "region": "jp",
-          "tentative": false
         }
       ],
       "genres": [
@@ -4164,7 +4149,19 @@ window.ANIME_RADAR_DATA = {
       "heat": 73.7,
       "hero": false,
       "heroBadge": "",
-      "dateApprox": true
+      "dateApprox": true,
+      "catchupPlatforms": [
+        {
+          "key": "netflix",
+          "note": "TV 全季可補",
+          "region": "tw"
+        },
+        {
+          "key": "baha",
+          "note": "TV 全季可補",
+          "region": "tw"
+        }
+      ]
     },
     {
       "id": 900001,
@@ -4312,12 +4309,6 @@ window.ANIME_RADAR_DATA = {
           "note": "4K 隨時重溫（中文／原音雙配音）",
           "region": "tw",
           "tentative": false
-        },
-        {
-          "key": "theater",
-          "note": "《可可夜總會 2》官方定檔 2029/11/21",
-          "region": "tw",
-          "tentative": false
         }
       ],
       "genres": [
@@ -4345,7 +4336,14 @@ window.ANIME_RADAR_DATA = {
       },
       "heat": 95.2,
       "hero": false,
-      "heroBadge": "★ 易軒最愛 · 皮克斯經典神作"
+      "heroBadge": "★ 易軒最愛 · 皮克斯經典神作",
+      "catchupPlatforms": [
+        {
+          "key": "theater",
+          "note": "《可可夜總會 2》官方定檔 2029/11/21",
+          "region": "tw"
+        }
+      ]
     },
     {
       "id": 900004,
@@ -4435,12 +4433,6 @@ window.ANIME_RADAR_DATA = {
           "note": "北美 2027/06/18 上映・台灣檔期待公布",
           "region": "tw",
           "tentative": true
-        },
-        {
-          "key": "netflix",
-          "note": "前作《穿越新宇宙》可補",
-          "region": "tw",
-          "tentative": false
         }
       ],
       "genres": [
@@ -4467,7 +4459,14 @@ window.ANIME_RADAR_DATA = {
         "jp": null
       },
       "heat": 91.2,
-      "hero": false
+      "hero": false,
+      "catchupPlatforms": [
+        {
+          "key": "netflix",
+          "note": "前作《穿越新宇宙》可補",
+          "region": "tw"
+        }
+      ]
     },
     {
       "id": 900006,

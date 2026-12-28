@@ -5,13 +5,28 @@
   if (!DATA || !Array.isArray(DATA.items)) return;
 
   const STORAGE_WATCHLIST = "anime_radar_watchlist_v1";
-  const STORAGE_LIVE_CACHE = "anime_radar_live_cache_v5";
+  const STORAGE_LIVE_CACHE = "anime_radar_live_cache_v6";
   const STORAGE_THEME = "anime_radar_theme";
-  const STORAGE_STYLE = "anime_radar_style";
+  const STORAGE_STYLE = "anime_radar_style_v2";
+  const DEFAULT_STYLE = "murderdrones";
   const STORAGE_INCLUDE_JP = "anime_radar_include_jp";
   const REGION_LABEL = { tw: "台灣可看", intl: "依地區授權", jp: "日本限定" };
 
   const STYLE_THEMES = [
+    {
+      key: "murderdrones",
+      name: "JCJenson",
+      sub: "殺戮無人機 J & V・預設",
+      avatar: "./assets/avatar_md.jpg",
+      brandAvatar: "./assets/avatar_md.jpg",
+      c1: "#eab308",
+      c2: "#e11d48",
+      darkBg: "#0c0d11",
+      greet: (next, name, airing) =>
+        next
+          ? `[JCJenson] 掃描完成！距離《${name}》上線剩 ${next.d} 天，${airing} 部熱播中 ◈`
+          : `[JCJenson] 目前 ${airing} 部任務熱播中，隨時待命 ◈`,
+    },
     {
       key: "frieren",
       name: "芙莉蓮",
@@ -25,20 +40,6 @@
         next
           ? `再等 ${next.d} 天《${name}》就開播了。對精靈來說只是彈指一瞬呢 ✦`
           : `目前 ${airing} 部每週更新中，慢慢享受追番的旅程吧 ✦`,
-    },
-    {
-      key: "murderdrones",
-      name: "殺戮無人機",
-      sub: "J & V・警告霓虹黃機甲",
-      avatar: "./assets/avatar_md.jpg",
-      brandAvatar: "./assets/avatar_md.jpg",
-      c1: "#eab308",
-      c2: "#e11d48",
-      darkBg: "#0c0d11",
-      greet: (next, name, airing) =>
-        next
-          ? `[JCJenson] 掃描完成！距離《${name}》上線剩 ${next.d} 天，${airing} 部熱播中 ◈`
-          : `[JCJenson] 目前 ${airing} 部任務熱播中，隨時待命 ◈`,
     },
     {
       key: "miku",
@@ -254,14 +255,14 @@
   }
 
   function getStyleMeta(key) {
-    return STYLE_MAP[key] || STYLE_MAP.frieren;
+    return STYLE_MAP[key] || STYLE_MAP[DEFAULT_STYLE];
   }
 
   function applyTheme(theme, persist) {
     document.documentElement.setAttribute("data-theme", theme);
     const label = $("#themeLabel");
     if (label) label.textContent = theme === "dark" ? "淺色" : "深色";
-    const style = getStyleMeta(document.documentElement.getAttribute("data-style") || "frieren");
+    const style = getStyleMeta(document.documentElement.getAttribute("data-style") || DEFAULT_STYLE);
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", theme === "dark" ? style.darkBg : style.c1);
     if (persist) {
@@ -270,7 +271,7 @@
   }
 
   function renderStyleGrid() {
-    const activeKey = document.documentElement.getAttribute("data-style") || "frieren";
+    const activeKey = document.documentElement.getAttribute("data-style") || DEFAULT_STYLE;
     const grid = $("#styleGrid");
     if (!grid) return;
     grid.innerHTML = STYLE_THEMES.map((s) => `
@@ -327,7 +328,7 @@
       .sort((a, b) => a.d - b.d)[0];
     const airing = state.items.filter((x) => x.category === "onair" && x.subStatus === "airing").length;
     const name = next ? next.x.titleZh.replace(/（.*?）/g, "") : "";
-    const style = getStyleMeta(document.documentElement.getAttribute("data-style") || "frieren");
+    const style = getStyleMeta(document.documentElement.getAttribute("data-style") || DEFAULT_STYLE);
     const bubble = $("#mascotBubble");
     if (bubble) bubble.textContent = style.greet(next, name, airing);
   }
@@ -469,8 +470,9 @@
       ? `<span class="cover-score">★ ${(item.score / 10).toFixed(1)}</span>`
       : (item.popularity ? `<span class="cover-score">${Math.round(item.popularity / 1000)}k 關注</span>` : "");
 
-    // Streaming platform chips (prioritize currently active filter platform first)
-    const plats = (item.platforms || []).filter(platformVisible).sort((a, b) => {
+    // Streaming platform chips (prioritize currently active filter platform first; fallback if JP-only)
+    const visiblePlats = (item.platforms || []).filter(platformVisible);
+    const plats = (visiblePlats.length ? visiblePlats : (item.platforms || []).slice(0, 1)).slice().sort((a, b) => {
       if (state.streamFilter === "all") return 0;
       return (a.key === state.streamFilter ? -1 : 0) - (b.key === state.streamFilter ? -1 : 0);
     });
@@ -559,6 +561,7 @@
     ].filter(Boolean);
 
     const streamTags = (item.platforms || [])
+      .filter(platformVisible)
       .slice(0, 4)
       .map((p) => {
         const pm = PLATFORM_MAP[p.key];
@@ -768,9 +771,14 @@
     list.sort((a, b) => {
       if (state.movieSort === "heat") return b.heat - a.heat;
       if (state.movieSort === "date") {
-        const da = daysUntil(a.releaseDate) ?? 9999;
-        const db = daysUntil(b.releaseDate) ?? 9999;
-        return da - db;
+        const rankDate = (it) => {
+          if (it.subStatus === "tw_now") return -1000;
+          if (it.subStatus === "stream_now") return 99999;
+          const d = daysUntil(it.releaseDate);
+          if (d === null) return 9999;
+          return d >= 0 ? d : 5000 + Math.abs(d);
+        };
+        return rankDate(a) - rankDate(b);
       }
       const prio = { tw_soon: 0, tw_now: 1, stream_now: 2, jp_upcoming: 3 };
       const pDiff = (prio[a.subStatus] ?? 9) - (prio[b.subStatus] ?? 9);
@@ -927,6 +935,7 @@
     const matches = state.items.filter((x) => {
       if (!hasPlatform(x, state.streamFilter)) return false;
       const platNames = (x.platforms || [])
+        .filter(platformVisible)
         .map((p) => `${p.key} ${PLATFORM_MAP[p.key]?.name || ""} ${p.note || ""}`)
         .join(" ");
       const hay = [
@@ -988,6 +997,27 @@
       })
       .join("");
 
+    const catchupHtml = (item.catchupPlatforms && item.catchupPlatforms.length)
+      ? `
+        <h3 class="modal-section-label">前作／相關作品可先補番</h3>
+        <div class="watch-grid">
+          ${item.catchupPlatforms.map((p) => {
+            const pm = PLATFORM_MAP[p.key] || { name: p.key, color: "#eab308" };
+            const url = getPlatformUrl(p.key, item);
+            return `
+              <a class="watch-card" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" style="--p-color:${pm.color}">
+                <div class="watch-card-top">
+                  <span>${escapeHtml(pm.name)}<span class="region-tag">補前作</span></span>
+                  <span>↗</span>
+                </div>
+                <small>${escapeHtml(p.note || "補看前作")}</small>
+              </a>
+            `;
+          }).join("")}
+        </div>
+      `
+      : "";
+
     const metersHtml = ["baha", "bili", "ptt", "dcard", "jp"]
       .map((k) => {
         const m = SOURCE_META[k];
@@ -1043,6 +1073,7 @@
 
         <h3 class="modal-section-label">哪裡可以看（串流平台與上映通路）</h3>
         <div class="watch-grid">${watchCardsHtml}</div>
+        ${catchupHtml}
 
         <h3 class="modal-section-label">台日中 5 平台熱度名次</h3>
         <div class="platform-meter-grid">${metersHtml}</div>
@@ -1090,7 +1121,7 @@
     body.innerHTML = savedItems
       .map((item) => {
         const cd = formatCountdownBadge(item);
-        const plats = (item.platforms || []).slice(0, 2).map((p) => PLATFORM_MAP[p.key]?.short || p.key).join(" / ");
+        const plats = (item.platforms || []).filter(platformVisible).slice(0, 2).map((p) => PLATFORM_MAP[p.key]?.short || p.key).join(" / ");
         const info = item.category === "movie" ? item.twRelease : (item.releaseLabel || item.epText);
         return `
           <div class="drawer-item" data-id="${item.id}">
@@ -1131,6 +1162,14 @@
     $$(".view-section[id^='view-']").forEach((sec) => {
       sec.hidden = sec.id !== `view-${tabName}`;
     });
+
+    if (state.streamFilter !== "all" && (tabName === "onair" || tabName === "upcoming" || tabName === "movie" || tabName === "western")) {
+      const hasAny = state.items.some((x) => x.category === tabName && hasPlatform(x, state.streamFilter));
+      if (!hasAny) {
+        state.streamFilter = "all";
+        showToast("此分類尚無該平台片單，已切換回全部平台");
+      }
+    }
 
     renderStreamBar();
     renderCurrentView();
@@ -1182,6 +1221,7 @@
     const hh = String(t.getHours()).padStart(2, "0");
     const mm = String(t.getMinutes()).padStart(2, "0");
     $("#syncStatusText").textContent = `已即時同步 ${updated} 部作品最新評分與集數倒數（${hh}:${mm}）`;
+    renderMascotBubble();
     renderCurrentView();
   }
 
@@ -1258,7 +1298,7 @@
     $("#seasonBadge").textContent = DATA.seasonLabel;
     $("#dataNote").textContent = DATA.dataNote || "";
     $("#includeJpToggle").checked = state.includeJp;
-    applyStyle(document.documentElement.getAttribute("data-style") || "frieren", false);
+    applyStyle(document.documentElement.getAttribute("data-style") || DEFAULT_STYLE, false);
     applyTheme(document.documentElement.getAttribute("data-theme") || "light", false);
 
     const d = new Date();
