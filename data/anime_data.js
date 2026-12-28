@@ -1,43 +1,108 @@
-// Auto-generated verified snapshot for Anime Radar (2026-12-28)
+// Auto-generated verified snapshot for Anime Radar v2 (Nordic Edition, 2026-12-28)
 window.ANIME_RADAR_DATA = {
-  "generatedAt": "2026-12-28T10:30:00+08:00",
+  "generatedAt": "2026-12-28T11:05:00+08:00",
   "seasonLabel": "2026 秋末 → 2027 1 月冬番交接期",
+  "platforms": [
+    {
+      "key": "baha",
+      "name": "巴哈動畫瘋",
+      "short": "巴哈",
+      "color": "#0d9488",
+      "type": "tw"
+    },
+    {
+      "key": "netflix",
+      "name": "Netflix",
+      "short": "Netflix",
+      "color": "#d92d20",
+      "type": "global"
+    },
+    {
+      "key": "prime",
+      "name": "Prime Video",
+      "short": "Prime",
+      "color": "#0284c7",
+      "type": "global"
+    },
+    {
+      "key": "max",
+      "name": "HBO Max",
+      "short": "HBO Max",
+      "color": "#4f46e5",
+      "type": "global"
+    },
+    {
+      "key": "disney",
+      "name": "Disney+",
+      "short": "Disney+",
+      "color": "#0369a1",
+      "type": "global"
+    },
+    {
+      "key": "crunchyroll",
+      "name": "Crunchyroll",
+      "short": "Crunchyroll",
+      "color": "#ea580c",
+      "type": "global"
+    },
+    {
+      "key": "iqiyi",
+      "name": "愛奇藝",
+      "short": "愛奇藝",
+      "color": "#16a34a",
+      "type": "tw"
+    },
+    {
+      "key": "bilibili",
+      "name": "Bilibili",
+      "short": "B站",
+      "color": "#db2777",
+      "type": "cn"
+    },
+    {
+      "key": "theater",
+      "name": "台灣戲院",
+      "short": "院線",
+      "color": "#0f766e",
+      "type": "cinema"
+    }
+  ],
   "sources": [
     {
       "key": "all",
       "name": "全網綜合熱度",
       "short": "綜合",
-      "color": "#f5c443"
+      "color": "#0f766e"
     },
     {
       "key": "baha",
       "name": "巴哈姆特動畫瘋",
       "short": "巴哈",
-      "color": "#00b4d8"
+      "color": "#0891b2"
     },
     {
       "key": "bili",
       "name": "Bilibili 嗶哩嗶哩",
       "short": "B站",
-      "color": "#fb7299"
+      "color": "#db2777"
     },
     {
       "key": "ptt",
       "name": "PTT C_Chat 討論",
       "short": "PTT",
-      "color": "#a78bfa"
+      "color": "#6366f1"
     },
     {
       "key": "dcard",
       "name": "Dcard 動漫版",
       "short": "低卡",
-      "color": "#38bdf8"
+      "color": "#0284c7"
     },
     {
       "key": "jp",
       "name": "日本流行趨勢榜",
       "short": "日本榜",
-      "color": "#fb7185"
+      "color": "#059669"
     }
   ],
   "items": [
@@ -62,6 +127,28 @@ window.ANIME_RADAR_DATA = {
       "trending": 120,
       "studio": "OLM",
       "agent": "羚邦 Medialink",
+      "platforms": [
+        {
+          "key": "baha",
+          "note": "台灣同步全集"
+        },
+        {
+          "key": "netflix",
+          "note": "台灣上架"
+        },
+        {
+          "key": "prime",
+          "note": "日本／區域同步"
+        },
+        {
+          "key": "crunchyroll",
+          "note": "海外同步"
+        },
+        {
+          "key": "bilibili",
+          "note": "港澳台同步"
+        }
+      ],
       "genres": [
         "劇情",
         "懸疑推理"
@@ -90,6 +177,115 @@ window.ANIME_RADAR_DATA = {
       "heroBadge": "跨平台總榜 No.1 · 當季霸權"
     },
     {
+      "id": 203275,
+      "titleZh": "惡魔紋章 Demons' Crest",
+      "titleNative": "デモンズ・クレスト",
+      "titleRomaji": "Demons' Crest",
+      "category": "onair",
+      "subStatus": "airing",
+      "weekday": 5,
+      "releaseDate": "2026-11-06",
+      "releaseLabel": "",
+      "twRelease": "",
+      "jpRelease": "",
+      "epText": "更新至第 9 話（熱播中）",
+      "episodes": null,
+      "nextAiringAt": 1798804800,
+      "nextEpisode": 10,
+      "score": 52,
+      "popularity": 16210,
+      "trending": 19,
+      "studio": "Production I.G",
+      "agent": "Amazon MGM / Production I.G",
+      "platforms": [
+        {
+          "key": "prime",
+          "note": "全球獨家跟播"
+        }
+      ],
+      "genres": [
+        "動作",
+        "冒險",
+        "奇幻"
+      ],
+      "tags": [
+        "Prime Video 獨佔",
+        "川原礫原作",
+        "每週五更新"
+      ],
+      "buzz": "《刀劍神域》作者川原礫最新暗黑 VR 遊戲現實融合新作！Production I.G 製作，Prime Video 全球獨家熱播中。",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b203275-YyNHygkzIjMC.jpg",
+      "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/203275-4qPKsW5SXLzC.jpg",
+      "accent": "#0da1e4",
+      "siteUrl": "https://anilist.co/anime/203275",
+      "bahaSn": null,
+      "bahaViews": "Prime Video 獨佔",
+      "ranks": {
+        "baha": null,
+        "bili": 14,
+        "ptt": 11,
+        "dcard": 13,
+        "jp": 9
+      },
+      "heat": 52.0,
+      "hero": false,
+      "heroBadge": ""
+    },
+    {
+      "id": 202282,
+      "titleZh": "迪士尼扭曲仙境 第二季：莽原之爪篇",
+      "titleNative": "ディズニー ツイステッドワンダーランド ザ アニメーション シーズン2「エピソード オブ サバナクロー」",
+      "titleRomaji": "Disney Twisted-Wonderland: THE ANIMATION - Season 2: EPISODE of SAVANACLAW",
+      "category": "onair",
+      "subStatus": "airing",
+      "weekday": 3,
+      "releaseDate": "2026-12-23",
+      "releaseLabel": "",
+      "twRelease": "",
+      "jpRelease": "",
+      "epText": "12/23 剛開播（熱播中）",
+      "episodes": 8,
+      "nextAiringAt": 1798556400,
+      "nextEpisode": 2,
+      "score": 68,
+      "popularity": 4724,
+      "trending": 1,
+      "studio": "Yumeta Company",
+      "agent": "Disney+",
+      "platforms": [
+        {
+          "key": "disney",
+          "note": "全球獨家熱播"
+        }
+      ],
+      "genres": [
+        "冒險",
+        "奇幻"
+      ],
+      "tags": [
+        "Disney+ 獨佔",
+        "暗黑反派學園",
+        "剛開播"
+      ],
+      "buzz": "人氣手遊改編動畫第二季剛開播！聚焦《獅子王》靈感的莽原之爪宿舍，Disney+ 全球獨家每週更新。",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx202282-gGj9USPkRIJ6.jpg",
+      "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/202282-LY333a7emvcx.jpg",
+      "accent": "#f1c95d",
+      "siteUrl": "https://anilist.co/anime/202282",
+      "bahaSn": null,
+      "bahaViews": "Disney+ 獨佔",
+      "ranks": {
+        "baha": null,
+        "bili": 15,
+        "ptt": 16,
+        "dcard": 6,
+        "jp": 11
+      },
+      "heat": 55.4,
+      "hero": false,
+      "heroBadge": ""
+    },
+    {
       "id": 206949,
       "titleZh": "亂世千金倪亞．利斯頓",
       "titleNative": "凶乱令嬢ニア・リストン",
@@ -110,6 +306,20 @@ window.ANIME_RADAR_DATA = {
       "trending": 48,
       "studio": "KONAMI animation",
       "agent": "木棉花 Muse",
+      "platforms": [
+        {
+          "key": "baha",
+          "note": "每週二更新"
+        },
+        {
+          "key": "iqiyi",
+          "note": "同步跟播"
+        },
+        {
+          "key": "crunchyroll",
+          "note": "海外同步"
+        }
+      ],
       "genres": [
         "動作",
         "奇幻"
@@ -158,6 +368,24 @@ window.ANIME_RADAR_DATA = {
       "trending": 153,
       "studio": "Toei Animation",
       "agent": "東映動畫",
+      "platforms": [
+        {
+          "key": "baha",
+          "note": "每週日更新"
+        },
+        {
+          "key": "crunchyroll",
+          "note": "海外同步"
+        },
+        {
+          "key": "iqiyi",
+          "note": "同步跟播"
+        },
+        {
+          "key": "prime",
+          "note": "日本同步"
+        }
+      ],
       "genres": [
         "動作",
         "冒險",
@@ -207,17 +435,23 @@ window.ANIME_RADAR_DATA = {
       "trending": 35,
       "studio": "TRIGGER",
       "agent": "Netflix",
+      "platforms": [
+        {
+          "key": "netflix",
+          "note": "全球獨家全集"
+        }
+      ],
       "genres": [
         "動作",
         "劇情",
         "科幻"
       ],
       "tags": [
+        "Netflix 獨佔",
         "扳機社",
-        "賽博龐克",
         "PTT爆文"
       ],
-      "buzz": "TRIGGER 再次血洗夜城！PTT C_Chat 與 B 站討論度雙爆表，強烈美術風格與震撼結局再度封神。",
+      "buzz": "TRIGGER 再次血洗夜城！PTT C_Chat 與 B 站討論度雙爆表，Netflix 全球獨家全 10 話一次看。",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx195539-4LdfmKIHzuxr.png",
       "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/195539-lO5SUdp4SOrq.jpg",
       "accent": "#fe286b",
@@ -233,7 +467,7 @@ window.ANIME_RADAR_DATA = {
       },
       "heat": 107.3,
       "hero": true,
-      "heroBadge": "PTT / B站 話題冠軍 · TRIGGER"
+      "heroBadge": "Netflix 獨佔 · PTT / B站 冠軍"
     },
     {
       "id": 195604,
@@ -256,6 +490,24 @@ window.ANIME_RADAR_DATA = {
       "trending": 289,
       "studio": "Studio Pierrot",
       "agent": "羚邦 Medialink",
+      "platforms": [
+        {
+          "key": "baha",
+          "note": "全集上架"
+        },
+        {
+          "key": "netflix",
+          "note": "台灣上架"
+        },
+        {
+          "key": "crunchyroll",
+          "note": "海外同步"
+        },
+        {
+          "key": "bilibili",
+          "note": "港澳台同步"
+        }
+      ],
       "genres": [
         "動作",
         "奇幻"
@@ -304,6 +556,20 @@ window.ANIME_RADAR_DATA = {
       "trending": 92,
       "studio": "P.A.WORKS",
       "agent": "木棉花 Muse",
+      "platforms": [
+        {
+          "key": "baha",
+          "note": "巴哈人氣王"
+        },
+        {
+          "key": "iqiyi",
+          "note": "全集上架"
+        },
+        {
+          "key": "crunchyroll",
+          "note": "海外同步"
+        }
+      ],
       "genres": [
         "冒險",
         "喜劇",
@@ -354,6 +620,20 @@ window.ANIME_RADAR_DATA = {
       "trending": 13,
       "studio": "Passione",
       "agent": "羚邦 Medialink",
+      "platforms": [
+        {
+          "key": "baha",
+          "note": "台灣全集"
+        },
+        {
+          "key": "bilibili",
+          "note": "港澳台同步"
+        },
+        {
+          "key": "crunchyroll",
+          "note": "海外同步"
+        }
+      ],
       "genres": [
         "劇情",
         "日常"
@@ -401,7 +681,13 @@ window.ANIME_RADAR_DATA = {
       "popularity": 59133,
       "trending": 19,
       "studio": "david production",
-      "agent": "Netflix / 木棉花",
+      "agent": "Netflix / 華納日本",
+      "platforms": [
+        {
+          "key": "netflix",
+          "note": "全球優先上線"
+        }
+      ],
       "genres": [
         "動作",
         "冒險",
@@ -409,11 +695,11 @@ window.ANIME_RADAR_DATA = {
         "懸疑推理"
       ],
       "tags": [
+        "Netflix 焦點",
         "史詩神作",
-        "大衛社",
         "86高分"
       ],
-      "buzz": "JOJO 系列公認最高傑作！喬尼與傑洛的黃金迴轉名場面完整呈現，全球與華語圈一致封神。",
+      "buzz": "JOJO 系列公認最高傑作！喬尼與傑洛的黃金迴轉名場面完整呈現，Netflix 同步上架全網封神。",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx210482-P1VNKbqdJ6Zj.jpg",
       "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/210482-pYAD0IbzNbgS.jpg",
       "accent": "#f1ae50",
@@ -428,6 +714,233 @@ window.ANIME_RADAR_DATA = {
         "jp": 5
       },
       "heat": 92.5,
+      "hero": false,
+      "heroBadge": ""
+    },
+    {
+      "id": 177699,
+      "titleZh": "攻殼機動隊 THE GHOST IN THE SHELL（2026）",
+      "titleNative": "攻殻機動隊 THE GHOST IN THE SHELL",
+      "titleRomaji": "Koukaku Kidoutai: THE GHOST IN THE SHELL",
+      "category": "onair",
+      "subStatus": "season_done",
+      "weekday": 2,
+      "releaseDate": "2026-07-07",
+      "releaseLabel": "",
+      "twRelease": "",
+      "jpRelease": "",
+      "epText": "全 12 話（Prime 獨佔）",
+      "episodes": 10,
+      "nextAiringAt": null,
+      "nextEpisode": null,
+      "score": 77,
+      "popularity": 59343,
+      "trending": 9,
+      "studio": "Science SARU",
+      "agent": "Amazon Prime Video",
+      "platforms": [
+        {
+          "key": "prime",
+          "note": "全球獨家全集"
+        }
+      ],
+      "genres": [
+        "動作",
+        "擦邊",
+        "心理",
+        "科幻"
+      ],
+      "tags": [
+        "Prime Video 獨佔",
+        "Science SARU",
+        "硬派科幻"
+      ],
+      "buzz": "湯淺政明團隊 Science SARU 致敬士郎正宗原作筆觸的全新《攻殼機動隊》！Prime Video 全球獨家必補。",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx177699-VHMezCGf48nM.jpg",
+      "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/177699-5kDbvDBhtSE3.jpg",
+      "accent": "#e4ae1a",
+      "siteUrl": "https://anilist.co/anime/177699",
+      "bahaSn": null,
+      "bahaViews": "Prime Video 獨佔",
+      "ranks": {
+        "baha": null,
+        "bili": 10,
+        "ptt": 6,
+        "dcard": 12,
+        "jp": 7
+      },
+      "heat": 75.4,
+      "hero": false,
+      "heroBadge": ""
+    },
+    {
+      "id": 167336,
+      "titleZh": "拉撒路 LAZARUS",
+      "titleNative": "ラザロ",
+      "titleRomaji": "Lazarus",
+      "category": "onair",
+      "subStatus": "season_done",
+      "weekday": 7,
+      "releaseDate": "2025-04-06",
+      "releaseLabel": "",
+      "twRelease": "",
+      "jpRelease": "",
+      "epText": "全 13 話（HBO Max 必補）",
+      "episodes": 13,
+      "nextAiringAt": null,
+      "nextEpisode": null,
+      "score": 71,
+      "popularity": 118513,
+      "trending": 6,
+      "studio": "MAPPA",
+      "agent": "Adult Swim / Warner Bros.",
+      "platforms": [
+        {
+          "key": "max",
+          "note": "HBO Max / Adult Swim 獨家"
+        }
+      ],
+      "genres": [
+        "動作",
+        "科幻",
+        "驚悚"
+      ],
+      "tags": [
+        "HBO Max 招牌",
+        "渡邊信一郎×MAPPA",
+        "科幻動作"
+      ],
+      "buzz": "《星際牛仔》渡邊信一郎×MAPPA×《捍衛任務》動作指導打造！HBO Max 必看硬派科幻動作原創劇集。",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx167336-KpGIIBie71OX.png",
+      "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/167336-tDasHGggSBcH.jpg",
+      "accent": "#e4ae5d",
+      "siteUrl": "https://anilist.co/anime/167336",
+      "bahaSn": null,
+      "bahaViews": "HBO Max 獨佔",
+      "ranks": {
+        "baha": null,
+        "bili": 13,
+        "ptt": 10,
+        "dcard": 14,
+        "jp": 12
+      },
+      "heat": 69.9,
+      "hero": false,
+      "heroBadge": ""
+    },
+    {
+      "id": 179813,
+      "titleZh": "公雞鬥士 Niwatori Fighter",
+      "titleNative": "ニワトリ・ファイター",
+      "titleRomaji": "Niwatori Fighter",
+      "category": "onair",
+      "subStatus": "season_done",
+      "weekday": 6,
+      "releaseDate": "2026-03-14",
+      "releaseLabel": "",
+      "twRelease": "",
+      "jpRelease": "",
+      "epText": "全 12 話（HBO Max 同步）",
+      "episodes": 12,
+      "nextAiringAt": null,
+      "nextEpisode": null,
+      "score": 66,
+      "popularity": 23159,
+      "trending": 1,
+      "studio": "SANZIGEN",
+      "agent": "Adult Swim / Warner Bros.",
+      "platforms": [
+        {
+          "key": "max",
+          "note": "HBO Max / Adult Swim 同步"
+        },
+        {
+          "key": "crunchyroll",
+          "note": "部分地區同步"
+        }
+      ],
+      "genres": [
+        "動作",
+        "冒險",
+        "喜劇",
+        "超自然"
+      ],
+      "tags": [
+        "HBO Max 同步",
+        "熱血惡搞",
+        "怪獸對決"
+      ],
+      "buzz": "一隻熱血硬漢公雞單挑巨型鬼獸守護人類！Adult Swim 與 HBO Max 聯手引進的超狂話題動作番。",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx179813-cLHpUPV1IiEm.jpg",
+      "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/179813-RZI6o4qilPyH.jpg",
+      "accent": "#e45d43",
+      "siteUrl": "https://anilist.co/anime/179813",
+      "bahaSn": null,
+      "bahaViews": "HBO Max 同步",
+      "ranks": {
+        "baha": null,
+        "bili": 17,
+        "ptt": 13,
+        "dcard": 16,
+        "jp": 15
+      },
+      "heat": 46.9,
+      "hero": false,
+      "heroBadge": ""
+    },
+    {
+      "id": 178083,
+      "titleZh": "東京復仇者 三天戰爭篇",
+      "titleNative": "東京リベンジャーズ 三天戦争編",
+      "titleRomaji": "Tokyo Revengers: Santen Sensou-hen",
+      "category": "onair",
+      "subStatus": "season_done",
+      "weekday": 6,
+      "releaseDate": "2026-10-03",
+      "releaseLabel": "",
+      "twRelease": "",
+      "jpRelease": "",
+      "epText": "全 13 話（Disney+ 獨佔）",
+      "episodes": 13,
+      "nextAiringAt": null,
+      "nextEpisode": null,
+      "score": 76,
+      "popularity": 45167,
+      "trending": 67,
+      "studio": "LIDENFILMS",
+      "agent": "Disney+",
+      "platforms": [
+        {
+          "key": "disney",
+          "note": "全球獨家全集"
+        }
+      ],
+      "genres": [
+        "動作",
+        "劇情",
+        "戀愛",
+        "超自然"
+      ],
+      "tags": [
+        "Disney+ 獨佔",
+        "熱血幫派",
+        "最終章序幕"
+      ],
+      "buzz": "三大天勢力正面衝突！武道再度穿越直面黑化 Mikey，Disney+ 獨家跟播全 13 話已完結。",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx178083-bg7pg6TCHwtG.jpg",
+      "banner": "",
+      "accent": "#c99350",
+      "siteUrl": "https://anilist.co/anime/178083",
+      "bahaSn": null,
+      "bahaViews": "Disney+ 獨佔",
+      "ranks": {
+        "baha": null,
+        "bili": 11,
+        "ptt": 14,
+        "dcard": 7,
+        "jp": 8
+      },
+      "heat": 69.4,
       "hero": false,
       "heroBadge": ""
     },
@@ -452,6 +965,20 @@ window.ANIME_RADAR_DATA = {
       "trending": 45,
       "studio": "SILVER LINK.",
       "agent": "木棉花 Muse",
+      "platforms": [
+        {
+          "key": "baha",
+          "note": "台灣全集"
+        },
+        {
+          "key": "disney",
+          "note": "Disney+ 同步上架"
+        },
+        {
+          "key": "iqiyi",
+          "note": "全集上架"
+        }
+      ],
       "genres": [
         "動作",
         "喜劇",
@@ -462,7 +989,7 @@ window.ANIME_RADAR_DATA = {
         "家庭喜劇",
         "Jump人氣作"
       ],
-      "buzz": "熱血間諜家族決戰白熱化，巴哈累計突破 113.4 萬次觀看，動作與日常糖分兼具。",
+      "buzz": "熱血間諜家族決戰白熱化，巴哈累計突破 113.4 萬次觀看，Disney+ 與巴哈雙平台同步好評。",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx213657-ORNXVEBCjXaz.jpg",
       "banner": "",
       "accent": "#5dbbe4",
@@ -471,12 +998,12 @@ window.ANIME_RADAR_DATA = {
       "bahaViews": "113.4萬",
       "ranks": {
         "baha": 5,
-        "bili": 11,
+        "bili": 12,
         "ptt": 12,
-        "dcard": 7,
-        "jp": 12
+        "dcard": 8,
+        "jp": 13
       },
-      "heat": 66.2,
+      "heat": 64.3,
       "hero": false,
       "heroBadge": ""
     },
@@ -492,7 +1019,7 @@ window.ANIME_RADAR_DATA = {
       "releaseLabel": "",
       "twRelease": "",
       "jpRelease": "",
-      "epText": "全 12 話（本季完）",
+      "epText": "全 12 話（Netflix 獨家）",
       "episodes": 12,
       "nextAiringAt": null,
       "nextEpisode": null,
@@ -501,17 +1028,23 @@ window.ANIME_RADAR_DATA = {
       "trending": 295,
       "studio": "Electric Circus",
       "agent": "Netflix",
+      "platforms": [
+        {
+          "key": "netflix",
+          "note": "全球獨家同步"
+        }
+      ],
       "genres": [
         "戀愛",
         "日常",
         "運動"
       ],
       "tags": [
+        "Netflix 獨佔",
         "校園戀愛",
-        "運動青春",
         "Dcard必推"
       ],
-      "buzz": "Dcard 動漫與感情版討論度雙冠！千夏學姊與大喜關係迎來最甜轉折，細膩畫面質感無可挑剔。",
+      "buzz": "Dcard 動漫與感情版討論度雙冠！千夏學姊與大喜關係迎來最甜轉折，Netflix 全集一次追。",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx189123-0secXELIhkIW.jpg",
       "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/189123-TSz1rlMLc0yX.jpg",
       "accent": "#e4ae50",
@@ -523,9 +1056,9 @@ window.ANIME_RADAR_DATA = {
         "bili": 4,
         "ptt": 9,
         "dcard": 2,
-        "jp": 7
+        "jp": 6
       },
-      "heat": 87.7,
+      "heat": 88.5,
       "hero": false,
       "heroBadge": ""
     },
@@ -549,7 +1082,25 @@ window.ANIME_RADAR_DATA = {
       "popularity": 780625,
       "trending": 130,
       "studio": "Toei Animation",
-      "agent": "愛奇藝 / 巴哈",
+      "agent": "東映 / 愛奇藝",
+      "platforms": [
+        {
+          "key": "iqiyi",
+          "note": "台灣同步更新"
+        },
+        {
+          "key": "netflix",
+          "note": "最新篇同步"
+        },
+        {
+          "key": "baha",
+          "note": "正版收錄"
+        },
+        {
+          "key": "crunchyroll",
+          "note": "海外同步"
+        }
+      ],
       "genres": [
         "動作",
         "冒險",
@@ -600,6 +1151,20 @@ window.ANIME_RADAR_DATA = {
       "trending": 97,
       "studio": "Shaft",
       "agent": "羚邦 Medialink",
+      "platforms": [
+        {
+          "key": "baha",
+          "note": "台灣全集"
+        },
+        {
+          "key": "crunchyroll",
+          "note": "海外同步"
+        },
+        {
+          "key": "bilibili",
+          "note": "港澳台同步"
+        }
+      ],
       "genres": [
         "劇情",
         "心理",
@@ -650,6 +1215,20 @@ window.ANIME_RADAR_DATA = {
       "trending": 30,
       "studio": "TMS Entertainment",
       "agent": "木棉花 Muse",
+      "platforms": [
+        {
+          "key": "baha",
+          "note": "台灣全集"
+        },
+        {
+          "key": "disney",
+          "note": "Disney+ 上架"
+        },
+        {
+          "key": "crunchyroll",
+          "note": "海外同步"
+        }
+      ],
       "genres": [
         "運動"
       ],
@@ -697,6 +1276,20 @@ window.ANIME_RADAR_DATA = {
       "trending": 5,
       "studio": "E&H Production",
       "agent": "羚邦 Medialink",
+      "platforms": [
+        {
+          "key": "baha",
+          "note": "每週三更新"
+        },
+        {
+          "key": "prime",
+          "note": "日本／區域同步"
+        },
+        {
+          "key": "crunchyroll",
+          "note": "海外同步"
+        }
+      ],
       "genres": [
         "冒險",
         "奇幻",
@@ -747,6 +1340,20 @@ window.ANIME_RADAR_DATA = {
       "trending": 11,
       "studio": "feel.",
       "agent": "羚邦 Medialink",
+      "platforms": [
+        {
+          "key": "baha",
+          "note": "台灣全集"
+        },
+        {
+          "key": "bilibili",
+          "note": "港澳台同步"
+        },
+        {
+          "key": "crunchyroll",
+          "note": "海外同步"
+        }
+      ],
       "genres": [
         "喜劇",
         "戀愛"
@@ -795,6 +1402,16 @@ window.ANIME_RADAR_DATA = {
       "trending": 26,
       "studio": "SynergySP",
       "agent": "木棉花 Muse",
+      "platforms": [
+        {
+          "key": "baha",
+          "note": "近百萬觀看"
+        },
+        {
+          "key": "iqiyi",
+          "note": "全集上架"
+        }
+      ],
       "genres": [
         "動作",
         "冒險",
@@ -844,6 +1461,16 @@ window.ANIME_RADAR_DATA = {
       "trending": 33,
       "studio": "Bridge",
       "agent": "木棉花 Muse",
+      "platforms": [
+        {
+          "key": "baha",
+          "note": "台灣全集"
+        },
+        {
+          "key": "iqiyi",
+          "note": "全集上架"
+        }
+      ],
       "genres": [
         "動作",
         "喜劇",
@@ -893,6 +1520,16 @@ window.ANIME_RADAR_DATA = {
       "trending": 12,
       "studio": "J.C.STAFF",
       "agent": "羚邦 Medialink",
+      "platforms": [
+        {
+          "key": "baha",
+          "note": "每週六更新"
+        },
+        {
+          "key": "crunchyroll",
+          "note": "海外同步"
+        }
+      ],
       "genres": [
         "劇情",
         "奇幻",
@@ -942,6 +1579,24 @@ window.ANIME_RADAR_DATA = {
       "trending": 14,
       "studio": "A-1 Pictures",
       "agent": "羚邦 Medialink",
+      "platforms": [
+        {
+          "key": "baha",
+          "note": "台灣同步跟播"
+        },
+        {
+          "key": "netflix",
+          "note": "預計跟播"
+        },
+        {
+          "key": "crunchyroll",
+          "note": "海外同步"
+        },
+        {
+          "key": "bilibili",
+          "note": "港澳台同步"
+        }
+      ],
       "genres": [
         "動作",
         "喜劇",
@@ -991,6 +1646,20 @@ window.ANIME_RADAR_DATA = {
       "trending": 22,
       "studio": "CloverWorks",
       "agent": "木棉花 Muse",
+      "platforms": [
+        {
+          "key": "baha",
+          "note": "台灣同步跟播"
+        },
+        {
+          "key": "crunchyroll",
+          "note": "海外同步"
+        },
+        {
+          "key": "prime",
+          "note": "日本同步"
+        }
+      ],
       "genres": [
         "音樂",
         "戀愛"
@@ -1039,6 +1708,24 @@ window.ANIME_RADAR_DATA = {
       "trending": 8,
       "studio": "C2C",
       "agent": "木棉花 Muse",
+      "platforms": [
+        {
+          "key": "baha",
+          "note": "台灣同步跟播"
+        },
+        {
+          "key": "netflix",
+          "note": "預計同步"
+        },
+        {
+          "key": "iqiyi",
+          "note": "同步跟播"
+        },
+        {
+          "key": "crunchyroll",
+          "note": "海外同步"
+        }
+      ],
       "genres": [
         "動作",
         "冒險",
@@ -1089,16 +1776,22 @@ window.ANIME_RADAR_DATA = {
       "trending": 13,
       "studio": "TMS Entertainment",
       "agent": "Netflix",
+      "platforms": [
+        {
+          "key": "netflix",
+          "note": "全球獨家同步"
+        }
+      ],
       "genres": [
         "動作",
         "喜劇"
       ],
       "tags": [
+        "Netflix 獨佔",
         "殺手動作",
-        "Jump大作",
-        "TMS"
+        "Jump大作"
       ],
-      "buzz": "傳說發福殺手重出江湖！第二季進入死刑犯與 ORDER 激戰篇，打戲密度與張力大幅升級。",
+      "buzz": "傳說發福殺手重出江湖！第二季進入死刑犯與 ORDER 激戰篇，Netflix 全球獨家同步跟播。",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx204363-MtBgHE8uhEpJ.jpg",
       "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/204363-YTwNZV2oLac0.jpg",
       "accent": "#e4bb50",
@@ -1136,7 +1829,17 @@ window.ANIME_RADAR_DATA = {
       "popularity": 28303,
       "trending": 17,
       "studio": "Qzil.la",
-      "agent": "Crunchyroll / 代理待公布",
+      "agent": "Crunchyroll / Prime",
+      "platforms": [
+        {
+          "key": "crunchyroll",
+          "note": "全球主力同步"
+        },
+        {
+          "key": "prime",
+          "note": "日本／區域同步"
+        }
+      ],
       "genres": [
         "動作",
         "冒險",
@@ -1187,6 +1890,20 @@ window.ANIME_RADAR_DATA = {
       "trending": 12,
       "studio": "SILVER LINK.",
       "agent": "木棉花 Muse",
+      "platforms": [
+        {
+          "key": "baha",
+          "note": "台灣同步跟播"
+        },
+        {
+          "key": "iqiyi",
+          "note": "同步跟播"
+        },
+        {
+          "key": "crunchyroll",
+          "note": "海外同步"
+        }
+      ],
       "genres": [
         "動作",
         "冒險",
@@ -1237,6 +1954,24 @@ window.ANIME_RADAR_DATA = {
       "trending": 8,
       "studio": "J.C.STAFF",
       "agent": "木棉花 Muse",
+      "platforms": [
+        {
+          "key": "baha",
+          "note": "台灣同步跟播"
+        },
+        {
+          "key": "netflix",
+          "note": "台灣跟播"
+        },
+        {
+          "key": "iqiyi",
+          "note": "同步跟播"
+        },
+        {
+          "key": "crunchyroll",
+          "note": "海外同步"
+        }
+      ],
       "genres": [
         "動作",
         "喜劇",
@@ -1287,6 +2022,20 @@ window.ANIME_RADAR_DATA = {
       "trending": 4,
       "studio": "Passione",
       "agent": "羚邦 Medialink",
+      "platforms": [
+        {
+          "key": "baha",
+          "note": "台灣同步跟播"
+        },
+        {
+          "key": "crunchyroll",
+          "note": "海外同步"
+        },
+        {
+          "key": "bilibili",
+          "note": "港澳台同步"
+        }
+      ],
       "genres": [
         "冒險",
         "奇幻",
@@ -1336,15 +2085,21 @@ window.ANIME_RADAR_DATA = {
       "trending": 10,
       "studio": "WIT STUDIO",
       "agent": "Netflix 獨家",
+      "platforms": [
+        {
+          "key": "netflix",
+          "note": "全球獨家上線"
+        }
+      ],
       "genres": [
         "冒險"
       ],
       "tags": [
+        "Netflix 獨佔",
         "WIT STUDIO",
-        "東海篇重製",
-        "Netflix大作"
+        "東海篇重製"
       ],
-      "buzz": "WIT STUDIO 用當代電影級規格重新打造《航海王》起點！節奏緊湊無水集，新舊粉一致期待。",
+      "buzz": "WIT STUDIO 用當代電影級規格重新打造《航海王》起點！Netflix 全球獨家，節奏緊湊無水集。",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx171630-JDUHqR6V2prg.jpg",
       "banner": "",
       "accent": "#1a78f1",
@@ -1383,6 +2138,16 @@ window.ANIME_RADAR_DATA = {
       "trending": 8,
       "studio": "B.CMAY PICTURES",
       "agent": "騰訊 / B站 / Crunchyroll",
+      "platforms": [
+        {
+          "key": "bilibili",
+          "note": "華語圈焦點"
+        },
+        {
+          "key": "crunchyroll",
+          "note": "海外同步"
+        }
+      ],
       "genres": [
         "動作",
         "劇情",
@@ -1432,7 +2197,17 @@ window.ANIME_RADAR_DATA = {
       "popularity": 14398,
       "trending": 14,
       "studio": "STUDIO fu",
-      "agent": "代理待公布",
+      "agent": "Crunchyroll / 代理待公布",
+      "platforms": [
+        {
+          "key": "crunchyroll",
+          "note": "海外同步"
+        },
+        {
+          "key": "baha",
+          "note": "預計引進"
+        }
+      ],
       "genres": [
         "動作",
         "冒險",
@@ -1482,6 +2257,20 @@ window.ANIME_RADAR_DATA = {
       "trending": 6,
       "studio": "A-1 Pictures",
       "agent": "羚邦 Medialink",
+      "platforms": [
+        {
+          "key": "baha",
+          "note": "台灣同步跟播"
+        },
+        {
+          "key": "bilibili",
+          "note": "港澳台同步"
+        },
+        {
+          "key": "crunchyroll",
+          "note": "海外同步"
+        }
+      ],
       "genres": [
         "日常"
       ],
@@ -1529,6 +2318,16 @@ window.ANIME_RADAR_DATA = {
       "trending": 2,
       "studio": "ZEXCS",
       "agent": "羚邦 Medialink",
+      "platforms": [
+        {
+          "key": "baha",
+          "note": "台灣同步跟播"
+        },
+        {
+          "key": "crunchyroll",
+          "note": "海外同步"
+        }
+      ],
       "genres": [
         "劇情"
       ],
@@ -1576,6 +2375,20 @@ window.ANIME_RADAR_DATA = {
       "trending": 0,
       "studio": "Cypic",
       "agent": "2027 春季焦點",
+      "platforms": [
+        {
+          "key": "baha",
+          "note": "預計同步"
+        },
+        {
+          "key": "netflix",
+          "note": "預計上架"
+        },
+        {
+          "key": "crunchyroll",
+          "note": "全球同步"
+        }
+      ],
       "genres": [
         "動作",
         "劇情",
@@ -1605,6 +2418,61 @@ window.ANIME_RADAR_DATA = {
       "heroBadge": ""
     },
     {
+      "id": 213627,
+      "titleZh": "北斗之拳 -FIST OF THE NORTH STAR- 第二部",
+      "titleNative": "北斗の拳 -FIST OF THE NORTH STAR- 第2クール",
+      "titleRomaji": "Hokuto no Ken: FIST OF THE NORTH STAR Part 2",
+      "category": "upcoming",
+      "subStatus": "2027later",
+      "weekday": 0,
+      "releaseDate": "2027-04-15",
+      "releaseLabel": "2027 年預定",
+      "twRelease": "",
+      "jpRelease": "",
+      "epText": "話數待公布",
+      "episodes": null,
+      "nextAiringAt": null,
+      "nextEpisode": null,
+      "score": null,
+      "popularity": 794,
+      "trending": 0,
+      "studio": "TMS Entertainment",
+      "agent": "Amazon Prime Video",
+      "platforms": [
+        {
+          "key": "prime",
+          "note": "全球獨家播映"
+        }
+      ],
+      "genres": [
+        "動作",
+        "劇情",
+        "科幻"
+      ],
+      "tags": [
+        "Prime Video 獨佔",
+        "40週年重製",
+        "硬派格鬥"
+      ],
+      "buzz": "《北斗神拳》40 週年完全重製動畫第二部！拳四郎激戰世紀末強敵，Prime Video 全球獨家上線。",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx213627-8IhXNGp1pFRO.jpg",
+      "banner": "",
+      "accent": "#d6ff1a",
+      "siteUrl": "https://anilist.co/anime/213627",
+      "bahaSn": null,
+      "bahaViews": "",
+      "ranks": {
+        "baha": null,
+        "bili": 11,
+        "ptt": 9,
+        "dcard": 14,
+        "jp": 8
+      },
+      "heat": 62.3,
+      "hero": false,
+      "heroBadge": ""
+    },
+    {
       "id": 198966,
       "titleZh": "膽大黨 第三季",
       "titleNative": "ダンダダン 第3期",
@@ -1625,6 +2493,24 @@ window.ANIME_RADAR_DATA = {
       "trending": 0,
       "studio": "Science SARU",
       "agent": "木棉花 Muse",
+      "platforms": [
+        {
+          "key": "baha",
+          "note": "台灣同步"
+        },
+        {
+          "key": "netflix",
+          "note": "全球同步"
+        },
+        {
+          "key": "prime",
+          "note": "區域同步"
+        },
+        {
+          "key": "crunchyroll",
+          "note": "海外同步"
+        }
+      ],
       "genres": [
         "動作",
         "喜劇",
@@ -1675,6 +2561,24 @@ window.ANIME_RADAR_DATA = {
       "trending": 0,
       "studio": "MAPPA",
       "agent": "羚邦 Medialink",
+      "platforms": [
+        {
+          "key": "baha",
+          "note": "預計同步"
+        },
+        {
+          "key": "netflix",
+          "note": "預計上架"
+        },
+        {
+          "key": "prime",
+          "note": "日本同步"
+        },
+        {
+          "key": "crunchyroll",
+          "note": "海外同步"
+        }
+      ],
       "genres": [
         "動作",
         "劇情",
@@ -1725,6 +2629,24 @@ window.ANIME_RADAR_DATA = {
       "trending": 0,
       "studio": "MADHOUSE",
       "agent": "木棉花 Muse",
+      "platforms": [
+        {
+          "key": "baha",
+          "note": "台灣同步"
+        },
+        {
+          "key": "netflix",
+          "note": "台灣上架"
+        },
+        {
+          "key": "prime",
+          "note": "日本／區域同步"
+        },
+        {
+          "key": "crunchyroll",
+          "note": "海外同步"
+        }
+      ],
       "genres": [
         "冒險",
         "劇情",
@@ -1774,17 +2696,23 @@ window.ANIME_RADAR_DATA = {
       "trending": 0,
       "studio": "TRIGGER",
       "agent": "Netflix",
+      "platforms": [
+        {
+          "key": "netflix",
+          "note": "全球獨家同步"
+        }
+      ],
       "genres": [
         "冒險",
         "喜劇",
         "奇幻"
       ],
       "tags": [
-        "2027秋番",
+        "Netflix 獨佔",
         "TRIGGER",
         "史詩完結"
       ],
-      "buzz": "扳機社帶我們深入迷宮最深處揭開狂亂魔法師與翼獅真相，美食與神級世界觀的完美收尾！",
+      "buzz": "扳機社帶我們深入迷宮最深處揭開狂亂魔法師與翼獅真相，Netflix 全球獨家美食奇幻史詩收尾！",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx178031-XNWYP6Qf18bB.png",
       "banner": "",
       "accent": "#e4785d",
@@ -1823,6 +2751,24 @@ window.ANIME_RADAR_DATA = {
       "trending": 0,
       "studio": "MAPPA",
       "agent": "羚邦 Medialink",
+      "platforms": [
+        {
+          "key": "baha",
+          "note": "台灣同步"
+        },
+        {
+          "key": "netflix",
+          "note": "台灣上架"
+        },
+        {
+          "key": "prime",
+          "note": "日本同步"
+        },
+        {
+          "key": "crunchyroll",
+          "note": "海外同步"
+        }
+      ],
       "genres": [
         "動作",
         "劇情",
@@ -1836,7 +2782,7 @@ window.ANIME_RADAR_DATA = {
       "buzz": "仙台結界、櫻島結界與新宿決戰前夕！話題與流量保證的現代奇幻大作壓軸回歸。",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx209895-vTRv4YqkdAbX.jpg",
       "banner": "",
-      "accent": "#f5c443",
+      "accent": "#0f766e",
       "siteUrl": "https://anilist.co/anime/209895",
       "bahaSn": null,
       "bahaViews": "",
@@ -1872,6 +2818,20 @@ window.ANIME_RADAR_DATA = {
       "trending": 0,
       "studio": "Doga Kobo",
       "agent": "羚邦 Medialink",
+      "platforms": [
+        {
+          "key": "baha",
+          "note": "台灣同步"
+        },
+        {
+          "key": "bilibili",
+          "note": "港澳台同步"
+        },
+        {
+          "key": "crunchyroll",
+          "note": "海外同步"
+        }
+      ],
       "genres": [
         "喜劇",
         "戀愛",
@@ -1921,6 +2881,12 @@ window.ANIME_RADAR_DATA = {
       "trending": 0,
       "studio": "Kyoto Animation",
       "agent": "采昌國際",
+      "platforms": [
+        {
+          "key": "theater",
+          "note": "台灣 1/8 院線上映"
+        }
+      ],
       "genres": [
         "劇情",
         "音樂",
@@ -1970,6 +2936,20 @@ window.ANIME_RADAR_DATA = {
       "trending": 0,
       "studio": "Kyoto Animation",
       "agent": "采昌國際",
+      "platforms": [
+        {
+          "key": "theater",
+          "note": "1/15 Dolby Cinema 重映"
+        },
+        {
+          "key": "netflix",
+          "note": "串流收錄"
+        },
+        {
+          "key": "baha",
+          "note": "正版收錄"
+        }
+      ],
       "genres": [
         "劇情",
         "戀愛",
@@ -2019,6 +2999,12 @@ window.ANIME_RADAR_DATA = {
       "trending": 0,
       "studio": "Kinema Citrus",
       "agent": "木棉花 Muse",
+      "platforms": [
+        {
+          "key": "theater",
+          "note": "台灣現正熱映"
+        }
+      ],
       "genres": [
         "冒險",
         "劇情",
@@ -2069,6 +3055,24 @@ window.ANIME_RADAR_DATA = {
       "trending": 0,
       "studio": "ufotable",
       "agent": "木棉花 Muse",
+      "platforms": [
+        {
+          "key": "baha",
+          "note": "已上線開看"
+        },
+        {
+          "key": "netflix",
+          "note": "台灣串流上架"
+        },
+        {
+          "key": "iqiyi",
+          "note": "串流上架"
+        },
+        {
+          "key": "prime",
+          "note": "日本串流"
+        }
+      ],
       "genres": [
         "動作",
         "冒險",
@@ -2080,7 +3084,7 @@ window.ANIME_RADAR_DATA = {
         "ufotable",
         "86分神作"
       ],
-      "buzz": "打破紀錄的無限城三部曲第一章正式登陸巴哈動畫瘋！沒進戲院或想二刷猗窩座之戰現在立刻開看。",
+      "buzz": "打破紀錄的無限城三部曲第一章正式登陸巴哈動畫瘋與主流串流！沒進戲院或想二刷現在立刻開看。",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx178788-zm3gtpB9TpRt.jpg",
       "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/178788-tSHb5MiaNBNL.jpg",
       "accent": "#35bbe4",
@@ -2095,6 +3099,64 @@ window.ANIME_RADAR_DATA = {
         "jp": 1
       },
       "heat": 113.3,
+      "hero": false,
+      "heroBadge": ""
+    },
+    {
+      "id": 177778,
+      "titleZh": "忍者蝙蝠俠對極道聯盟",
+      "titleNative": "ニンジャバットマン対ヤクザリーグ",
+      "titleRomaji": "Ninja Batman vs. Yakuza League",
+      "category": "movie",
+      "subStatus": "tw_now",
+      "weekday": 0,
+      "releaseDate": "2026-03-21",
+      "releaseLabel": "",
+      "twRelease": "HBO Max / Prime 串流熱播",
+      "jpRelease": "華納兄弟日本出品",
+      "epText": "共 1 話",
+      "episodes": 1,
+      "nextAiringAt": null,
+      "nextEpisode": null,
+      "score": 68,
+      "popularity": 5318,
+      "trending": 2,
+      "studio": "Kamikaze Douga",
+      "agent": "Warner Bros. Japan",
+      "platforms": [
+        {
+          "key": "max",
+          "note": "HBO Max 串流熱播"
+        },
+        {
+          "key": "prime",
+          "note": "數位租借／上架"
+        }
+      ],
+      "genres": [
+        "動作",
+        "科幻"
+      ],
+      "tags": [
+        "HBO Max 招牌",
+        "神風動畫",
+        "DC×日本極道"
+      ],
+      "buzz": "神風動畫打造的腦洞神級續作！正義聯盟全員化身日本極道老大，HBO Max 與 Prime 隨時點開爽看。",
+      "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx177778-LF9pwTXJRY0R.jpg",
+      "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/177778-R1k0WEVjyeoz.jpg",
+      "accent": "#bbe45d",
+      "siteUrl": "https://anilist.co/anime/177778",
+      "bahaSn": null,
+      "bahaViews": "",
+      "ranks": {
+        "baha": null,
+        "bili": 13,
+        "ptt": 11,
+        "dcard": 13,
+        "jp": 13
+      },
+      "heat": 53.9,
       "hero": false,
       "heroBadge": ""
     },
@@ -2119,6 +3181,12 @@ window.ANIME_RADAR_DATA = {
       "trending": 0,
       "studio": "TOHO animation STUDIO",
       "agent": "羚邦 Medialink",
+      "platforms": [
+        {
+          "key": "theater",
+          "note": "日本熱映・台灣春季預定"
+        }
+      ],
       "genres": [
         "劇情",
         "懸疑推理"
@@ -2167,6 +3235,12 @@ window.ANIME_RADAR_DATA = {
       "trending": 0,
       "studio": "ufotable",
       "agent": "ufotable × TYPE-MOON",
+      "platforms": [
+        {
+          "key": "theater",
+          "note": "日本熱映・台灣引進期待"
+        }
+      ],
       "genres": [
         "動作",
         "劇情",
@@ -2216,6 +3290,16 @@ window.ANIME_RADAR_DATA = {
       "trending": 0,
       "studio": "CloverWorks",
       "agent": "木棉花 Muse",
+      "platforms": [
+        {
+          "key": "theater",
+          "note": "日本上映・台灣引進期待"
+        },
+        {
+          "key": "baha",
+          "note": "前作全集可補"
+        }
+      ],
       "genres": [
         "劇情",
         "心理",
@@ -2255,7 +3339,7 @@ window.ANIME_RADAR_DATA = {
       "weekday": 0,
       "releaseDate": "2027-02-19",
       "releaseLabel": "",
-      "twRelease": "台灣 待定",
+      "twRelease": "台灣 待定（本篇於 Disney+）",
       "jpRelease": "日本 2027/02/19 上映",
       "epText": "話數待公布",
       "episodes": null,
@@ -2265,7 +3349,17 @@ window.ANIME_RADAR_DATA = {
       "popularity": 7390,
       "trending": 0,
       "studio": "ENGI",
-      "agent": "羚邦 Medialink",
+      "agent": "Disney+ / 羚邦",
+      "platforms": [
+        {
+          "key": "theater",
+          "note": "日本 2027/2/19 院線"
+        },
+        {
+          "key": "disney",
+          "note": "TV 本篇獨佔可先補"
+        }
+      ],
       "genres": [
         "劇情",
         "心理",
@@ -2273,10 +3367,10 @@ window.ANIME_RADAR_DATA = {
       ],
       "tags": [
         "花式滑冰",
-        "催淚熱血",
+        "Disney+ 延伸",
         "2027/2日本"
       ],
-      "buzz": "超口碑花式滑冰神作登上大銀幕！祈與司教練挑戰全新舞台，大銀幕滑冰演出感染力加倍。",
+      "buzz": "超口碑花式滑冰神作登上大銀幕！祈與司教練挑戰全新舞台，TV 本篇可先在 Disney+ 補完。",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx206298-34NCp0hH3E1L.png",
       "banner": "",
       "accent": "#f1865d",
@@ -2315,6 +3409,16 @@ window.ANIME_RADAR_DATA = {
       "trending": 0,
       "studio": "Fugaku",
       "agent": "角川 / 代理待定",
+      "platforms": [
+        {
+          "key": "theater",
+          "note": "日本 2027/3/26 院線"
+        },
+        {
+          "key": "baha",
+          "note": "TV 前作可補"
+        }
+      ],
       "genres": [
         "動作",
         "喜劇",
@@ -2365,6 +3469,12 @@ window.ANIME_RADAR_DATA = {
       "trending": 0,
       "studio": "TMS Entertainment",
       "agent": "普威爾國際",
+      "platforms": [
+        {
+          "key": "theater",
+          "note": "台灣預估 2027 暑假院線"
+        }
+      ],
       "genres": [
         "懸疑推理"
       ],
@@ -2412,6 +3522,20 @@ window.ANIME_RADAR_DATA = {
       "trending": 0,
       "studio": "Nexus",
       "agent": "木棉花 Muse",
+      "platforms": [
+        {
+          "key": "theater",
+          "note": "2027 院線預定"
+        },
+        {
+          "key": "baha",
+          "note": "TV 1-2 季可補"
+        },
+        {
+          "key": "netflix",
+          "note": "TV 本篇上架"
+        }
+      ],
       "genres": [
         "動作",
         "喜劇",
@@ -2461,6 +3585,16 @@ window.ANIME_RADAR_DATA = {
       "trending": 0,
       "studio": "Toei Animation",
       "agent": "東映動畫",
+      "platforms": [
+        {
+          "key": "theater",
+          "note": "日本 2027/5/21 院線"
+        },
+        {
+          "key": "baha",
+          "note": "TV 本篇可補"
+        }
+      ],
       "genres": [
         "劇情",
         "音樂",
@@ -2510,6 +3644,24 @@ window.ANIME_RADAR_DATA = {
       "trending": 0,
       "studio": "Production I.G",
       "agent": "羚邦 Medialink",
+      "platforms": [
+        {
+          "key": "theater",
+          "note": "台灣 2027 暑假院線"
+        },
+        {
+          "key": "netflix",
+          "note": "全系列可補"
+        },
+        {
+          "key": "disney",
+          "note": "全系列可補"
+        },
+        {
+          "key": "baha",
+          "note": "全系列可補"
+        }
+      ],
       "genres": [
         "喜劇",
         "劇情",
@@ -2559,6 +3711,12 @@ window.ANIME_RADAR_DATA = {
       "trending": 0,
       "studio": "製作委員會",
       "agent": "双喜 / 東映",
+      "platforms": [
+        {
+          "key": "theater",
+          "note": "台灣 2027 暑假院線"
+        }
+      ],
       "genres": [
         "動作",
         "冒險",
@@ -2608,6 +3766,20 @@ window.ANIME_RADAR_DATA = {
       "trending": 0,
       "studio": "CloverWorks",
       "agent": "曼迪傳播",
+      "platforms": [
+        {
+          "key": "theater",
+          "note": "2027 院線預定"
+        },
+        {
+          "key": "baha",
+          "note": "TV 本篇可補"
+        },
+        {
+          "key": "netflix",
+          "note": "TV 本篇上架"
+        }
+      ],
       "genres": [
         "音樂",
         "日常"
@@ -2656,6 +3828,24 @@ window.ANIME_RADAR_DATA = {
       "trending": 0,
       "studio": "CloverWorks",
       "agent": "木棉花 Muse",
+      "platforms": [
+        {
+          "key": "theater",
+          "note": "2027 院線預定"
+        },
+        {
+          "key": "netflix",
+          "note": "TV 全季可補"
+        },
+        {
+          "key": "baha",
+          "note": "TV 全季可補"
+        },
+        {
+          "key": "prime",
+          "note": "日本串流同步"
+        }
+      ],
       "genres": [
         "動作",
         "喜劇",

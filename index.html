@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>追番雷達 ANIME RADAR｜On檔・即將上映・劇場版・台日中熱榜</title>
-  <meta name="description" content="極簡高效的日本動漫上映雷達：一眼掌握 On 檔熱播、2027 即將開播新番、台灣與日本劇場版電影，並整合巴哈動畫瘋、Bilibili、PTT C_Chat、Dcard 與日本流行榜。" />
+  <title>追番雷達 ANIME RADAR｜北歐簡潔版・串流平台・On檔・劇場版・台日中熱榜</title>
+  <meta name="description" content="北歐極簡風格的日本動漫情報與串流雷達：一眼查出 Netflix、Prime Video、HBO Max、Disney+、巴哈動畫瘋可看清單，同步掌握 On 檔、2027 新番倒數、劇場版與台日中熱榜。" />
   <meta name="referrer" content="no-referrer" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230b0d14'/><path d='M36 10L16 36h14l-2 18 20-26H34l2-18z' fill='%23f5c443'/></svg>" />
-  <link rel="stylesheet" href="./styles.css?v=1" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%230f766e'/><stop offset='1' stop-color='%230891b2'/></linearGradient></defs><rect width='64' height='64' rx='16' fill='url(%23g)'/><path d='M36 12L17 36h13l-2 16 19-24H34l2-16z' fill='%23ffffff'/></svg>" />
+  <link rel="stylesheet" href="./styles.css?v=2" />
 </head>
 <body>
-  <!-- Sticky Top Navigation -->
+  <!-- Sticky Top Navigation (Nordic Frosted White) -->
   <header class="topbar" id="topbar">
     <div class="container topbar-inner">
       <a href="#overview" class="brand" id="brandHome" aria-label="追番雷達首頁">
@@ -37,12 +37,12 @@
       </nav>
 
       <div class="topbar-actions">
-        <label class="search-box" aria-label="搜尋動畫或劇場版">
-          <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+        <label class="search-box" aria-label="搜尋動畫、串流平台或工作室">
+          <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1">
             <circle cx="11" cy="11" r="7"></circle>
             <path d="M20 20l-3.5-3.5"></path>
           </svg>
-          <input type="search" id="searchInput" placeholder="搜尋動畫、電影、工作室…" autocomplete="off" />
+          <input type="search" id="searchInput" placeholder="搜尋動畫、Netflix、Prime…" autocomplete="off" />
           <button type="button" class="search-clear" id="searchClear" aria-label="清除搜尋" hidden>×</button>
         </label>
 
@@ -82,17 +82,28 @@
         <span class="live-dot" aria-hidden="true"></span>
         <span id="seasonBadge">2026 秋末 → 2027 1 月冬番交接期</span>
         <span class="divider">·</span>
-        <span id="syncStatusText">整合 巴哈動畫瘋・Bilibili・PTT・Dcard・日本榜</span>
+        <span id="syncStatusText">整合 巴哈・Netflix・Prime Video・HBO Max・Disney+・PTT・低卡・日本榜</span>
       </div>
       <div class="status-right" id="todayDateText"></div>
     </div>
 
-    <!-- Search Results View (shown dynamically when typing) -->
+    <!-- Global Streaming Platform Filter Bar -->
+    <div class="stream-bar" id="globalStreamBar" aria-label="串流平台快速篩選">
+      <div class="stream-bar-head">
+        <span class="stream-bar-label">串流平台篩選</span>
+        <button type="button" class="link-btn stream-reset-btn" id="resetStreamBtn" hidden>顯示全部平台</button>
+      </div>
+      <div class="stream-pills" id="streamFilterPills">
+        <!-- Populated by app.js -->
+      </div>
+    </div>
+
+    <!-- Search Results View -->
     <section id="searchSection" class="view-section" hidden>
       <div class="section-head">
         <div>
           <h2 class="section-title">搜尋結果 <span class="muted-count" id="searchResultCount"></span></h2>
-          <p class="section-sub">橫跨 On 檔、2027 新番與劇場版電影</p>
+          <p class="section-sub">橫跨 On 檔、2027 新番、劇場版與各串流平台</p>
         </div>
         <button type="button" class="ghost-btn" id="exitSearchBtn">返回原頁</button>
       </div>
@@ -101,96 +112,102 @@
 
     <!-- VIEW 1: OVERVIEW -->
     <section id="view-overview" class="view-section">
-      <!-- GoldenFlash-inspired Clean 2-Column Hero -->
-      <div class="hero-grid">
-        <div class="hero-stage" id="heroStage">
-          <div class="hero-bg" id="heroBg"></div>
-          <div class="hero-scrim"></div>
-          <div class="hero-inner" id="heroInner">
-            <!-- Populated by app.js -->
+      <!-- Active Platform Filtered Showcase (only shown when user selects a streaming platform on Overview) -->
+      <div class="platform-showcase" id="overviewPlatformShowcase" hidden>
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="platformShowcaseTitle">串流平台可看清單</h2>
+            <p class="section-sub" id="platformShowcaseSub"></p>
           </div>
-          <div class="hero-controls">
-            <div class="hero-dots" id="heroDots" role="tablist" aria-label="焦點切換"></div>
-            <div class="hero-arrows">
-              <button type="button" class="circle-btn" id="heroPrev" aria-label="上一部">‹</button>
-              <button type="button" class="circle-btn" id="heroNext" aria-label="下一部">›</button>
+          <button type="button" class="ghost-btn" id="clearPlatformShowcaseBtn">返回全部總覽</button>
+        </div>
+        <div class="poster-grid" id="platformShowcaseGrid"></div>
+      </div>
+
+      <div id="overviewDefaultContent">
+        <!-- Clean 2-Column Nordic Hero -->
+        <div class="hero-grid">
+          <div class="hero-stage" id="heroStage">
+            <div class="hero-bg" id="heroBg"></div>
+            <div class="hero-scrim"></div>
+            <div class="hero-inner" id="heroInner"></div>
+            <div class="hero-controls">
+              <div class="hero-dots" id="heroDots" role="tablist" aria-label="焦點切換"></div>
+              <div class="hero-arrows">
+                <button type="button" class="circle-btn" id="heroPrev" aria-label="上一部">‹</button>
+                <button type="button" class="circle-btn" id="heroNext" aria-label="下一部">›</button>
+              </div>
             </div>
           </div>
-        </div>
 
-        <aside class="countdown-rail" aria-label="近期開播與上映倒數">
-          <div class="rail-header">
-            <div class="rail-title-row">
-              <span class="rail-accent"></span>
-              <h2>近期開播・上映倒數</h2>
+          <aside class="countdown-rail" aria-label="近期開播與上映倒數">
+            <div class="rail-header">
+              <div class="rail-title-row">
+                <span class="rail-accent"></span>
+                <h2>近期開播・上映倒數</h2>
+              </div>
+              <button type="button" class="link-btn" data-jump="upcoming">看全部 →</button>
             </div>
-            <button type="button" class="link-btn" data-jump="upcoming">看全部 →</button>
-          </div>
-          <ol class="rail-list" id="countdownRailList">
-            <!-- Populated by app.js -->
-          </ol>
-        </aside>
-      </div>
-
-      <!-- Quick Platform Jump Strip -->
-      <div class="source-strip" id="sourceStrip">
-        <span class="source-strip-label">看各平台熱榜</span>
-        <div class="source-pills" id="quickSourcePills">
-          <!-- Populated by app.js -->
+            <ol class="rail-list" id="countdownRailList"></ol>
+          </aside>
         </div>
-      </div>
 
-      <!-- Preview Strip 1: Upcoming Winter 2027 -->
-      <div class="preview-block">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title">🚀 即將開播 · 2027 1 月冬季新番</h2>
-            <p class="section-sub">未來幾天陸續登場的新季強作，直接看開播倒數</p>
-          </div>
-          <button type="button" class="link-btn" data-jump="upcoming">查看全部新番 →</button>
+        <!-- Quick Community Ranking Jump Strip -->
+        <div class="source-strip" id="sourceStrip">
+          <span class="source-strip-label">看各社群熱榜</span>
+          <div class="source-pills" id="quickSourcePills"></div>
         </div>
-        <div class="poster-grid poster-grid-5" id="overviewUpcomingGrid"></div>
-      </div>
 
-      <!-- Preview Strip 2: Theatrical Movies -->
-      <div class="preview-block">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title">🎬 劇場版電影 · 台灣熱映與 2027 重磅</h2>
-            <p class="section-sub">台灣院線上映日＋日本最新檔期一次對照</p>
+        <!-- Preview Strip 1: Upcoming Winter 2027 -->
+        <div class="preview-block">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">即將開播 · 2027 1 月冬季新番</h2>
+              <p class="section-sub">自動倒數開播天數，同步標註預計上架的串流平台</p>
+            </div>
+            <button type="button" class="link-btn" data-jump="upcoming">查看全部新番 →</button>
           </div>
-          <button type="button" class="link-btn" data-jump="movie">查看全部劇場版 →</button>
+          <div class="poster-grid poster-grid-5" id="overviewUpcomingGrid"></div>
         </div>
-        <div class="poster-grid poster-grid-5" id="overviewMovieGrid"></div>
-      </div>
 
-      <!-- Preview Strip 3: On-Air Hot Shows -->
-      <div class="preview-block">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title">📺 On 檔熱播 · 當季口碑與討論王</h2>
-            <p class="section-sub">跨季更新中＋本季剛完結可一口氣追完的話題神作</p>
+        <!-- Preview Strip 2: Theatrical Movies -->
+        <div class="preview-block">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">劇場版電影 · 台灣熱映與 2027 重磅</h2>
+              <p class="section-sub">台灣院線上映日＋日本原檔期＋串流補番資訊一次掌握</p>
+            </div>
+            <button type="button" class="link-btn" data-jump="movie">查看全部劇場版 →</button>
           </div>
-          <button type="button" class="link-btn" data-jump="onair">查看全部 On 檔 →</button>
+          <div class="poster-grid poster-grid-5" id="overviewMovieGrid"></div>
         </div>
-        <div class="poster-grid poster-grid-5" id="overviewOnairGrid"></div>
+
+        <!-- Preview Strip 3: On-Air Hot Shows -->
+        <div class="preview-block">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">On 檔熱播 · 當季口碑與串流獨佔</h2>
+              <p class="section-sub">巴哈、Netflix、Prime Video、HBO Max、Disney+ 同步與獨佔焦點</p>
+            </div>
+            <button type="button" class="link-btn" data-jump="onair">查看全部 On 檔 →</button>
+          </div>
+          <div class="poster-grid poster-grid-5" id="overviewOnairGrid"></div>
+        </div>
       </div>
     </section>
 
     <!-- VIEW 2: ON-AIR -->
     <section id="view-onair" class="view-section" hidden>
       <div class="view-banner">
-        <div>
-          <h1 class="view-title">📺 On 檔熱播劇集</h1>
-          <p class="view-sub">涵蓋每週更新中的跨季強作，以及本季剛完結、口碑爆棚可直接一次追完的焦點新番</p>
-        </div>
+        <h1 class="view-title">On 檔熱播劇集</h1>
+        <p class="view-sub">涵蓋每週更新中的跨季強作與本季口碑神作，可搭配上方串流平台一鍵篩選</p>
       </div>
 
       <div class="filter-bar">
         <div class="filter-group" id="onairStatusFilters">
           <button class="filter-pill is-active" data-val="all">全部 On 檔</button>
-          <button class="filter-pill" data-val="airing">🟢 每週更新中</button>
-          <button class="filter-pill" data-val="season_done">✅ 本季完結可補</button>
+          <button class="filter-pill" data-val="airing">每週更新中</button>
+          <button class="filter-pill" data-val="season_done">本季完結可補</button>
         </div>
 
         <div class="filter-group weekday-group" id="weekdayFilters">
@@ -220,17 +237,15 @@
     <!-- VIEW 3: UPCOMING -->
     <section id="view-upcoming" class="view-section" hidden>
       <div class="view-banner">
-        <div>
-          <h1 class="view-title">🚀 準備上映 · 2027 新番雷達</h1>
-          <p class="view-sub">自動計算倒數天數，搶先鎖定 2027 1 月冬季新番與年度核彈續作</p>
-        </div>
+        <h1 class="view-title">準備上映 · 2027 新番雷達</h1>
+        <p class="view-sub">自動計算倒數天數，搶先看 2027 冬番與年度核彈續作將在哪些串流上線</p>
       </div>
 
       <div class="filter-bar">
         <div class="filter-group" id="upcomingSeasonFilters">
           <button class="filter-pill is-active" data-val="all">全部即將開播</button>
-          <button class="filter-pill" data-val="winter2027">❄️ 2027 1 月冬番</button>
-          <button class="filter-pill" data-val="2027later">🔥 2027 春夏秋大作</button>
+          <button class="filter-pill" data-val="winter2027">2027 1 月冬番</button>
+          <button class="filter-pill" data-val="2027later">2027 春夏秋大作</button>
         </div>
 
         <div class="sort-wrap">
@@ -249,17 +264,15 @@
     <!-- VIEW 4: MOVIES -->
     <section id="view-movie" class="view-section" hidden>
       <div class="view-banner">
-        <div>
-          <h1 class="view-title">🎬 劇場版・動畫電影</h1>
-          <p class="view-sub">雙軌標註台灣上映進度與日本原檔期，不漏掉任何一部大銀幕神作</p>
-        </div>
+        <h1 class="view-title">劇場版・動畫電影</h1>
+        <p class="view-sub">雙軌標註台灣上映進度與日本原檔期，同步列出已上架串流與可補番平台</p>
       </div>
 
       <div class="filter-bar">
         <div class="filter-group" id="movieStatusFilters">
           <button class="filter-pill is-active" data-val="all">全部劇場版</button>
-          <button class="filter-pill" data-val="tw_focus">🇹🇼 台灣熱映・即將上映</button>
-          <button class="filter-pill" data-val="jp_upcoming">🇯🇵 日本熱映・2027 重磅</button>
+          <button class="filter-pill" data-val="tw_focus">台灣熱映・即將上映</button>
+          <button class="filter-pill" data-val="jp_upcoming">日本熱映・2027 重磅</button>
         </div>
 
         <div class="sort-wrap">
@@ -278,42 +291,36 @@
     <!-- VIEW 5: MULTI-PLATFORM RANKINGS -->
     <section id="view-rankings" class="view-section" hidden>
       <div class="view-banner">
-        <div>
-          <h1 class="view-title">🏆 各平台即時熱榜</h1>
-          <p class="view-sub">一鍵切換 巴哈姆特動畫瘋、Bilibili、PTT C_Chat、Dcard 動漫版與日本流行趨勢榜</p>
-        </div>
+        <h1 class="view-title">各平台即時熱榜</h1>
+        <p class="view-sub">一鍵切換 巴哈姆特動畫瘋、Bilibili、PTT C_Chat、Dcard 動漫版與日本流行趨勢榜</p>
       </div>
 
-      <div class="platform-tabs" id="platformTabs" role="tablist" aria-label="選擇榜單來源">
-        <!-- Populated by app.js -->
-      </div>
+      <div class="platform-tabs" id="platformTabs" role="tablist" aria-label="選擇榜單來源"></div>
 
       <div class="filter-bar compact-bar">
         <div class="filter-group" id="rankingScopeFilters">
           <button class="filter-pill is-active" data-val="all">全部類別</button>
-          <button class="filter-pill" data-val="onair">📺 On 檔</button>
-          <button class="filter-pill" data-val="upcoming">🚀 即將開播</button>
-          <button class="filter-pill" data-val="movie">🎬 劇場版</button>
+          <button class="filter-pill" data-val="onair">On 檔</button>
+          <button class="filter-pill" data-val="upcoming">即將開播</button>
+          <button class="filter-pill" data-val="movie">劇場版</button>
         </div>
         <div class="rank-note" id="rankingSourceNote">綜合跨台日中五平台熱度與口碑加權排序</div>
       </div>
 
-      <ol class="leaderboard" id="leaderboardList">
-        <!-- Populated by app.js -->
-      </ol>
+      <ol class="leaderboard" id="leaderboardList"></ol>
     </section>
   </main>
 
-  <!-- Minimal Footer -->
+  <!-- Minimal Nordic Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong>⚡ 追番雷達 ANIME RADAR</strong>
+        <strong>追番雷達 ANIME RADAR</strong>
         <span class="divider">·</span>
-        <span>精簡聚焦 On 檔、新番倒數、劇場版與台日中熱榜</span>
+        <span>北歐簡潔版｜整合串流平台、On 檔、新番倒數與劇場版</span>
       </div>
       <div class="footer-meta">
-        資料來源整合：巴哈姆特動畫瘋・Bilibili・PTT C_Chat・Dcard・AniList 即時 API
+        支援篩選：巴哈動畫瘋・Netflix・Prime Video・HBO Max・Disney+・Crunchyroll・愛奇藝・Bilibili・院線
       </div>
     </div>
   </footer>
@@ -333,7 +340,7 @@
         <h2 id="watchlistHeading">★ 我的追番清單</h2>
         <button type="button" class="modal-close static-close" id="watchlistClose" aria-label="關閉追番清單">×</button>
       </div>
-      <p class="drawer-sub">收藏的清單會自動儲存在本機瀏覽器，隨時回來查看開播倒數。</p>
+      <p class="drawer-sub">收藏的清單會自動儲存在本機瀏覽器，隨時回來查看開播倒數與可看平台。</p>
       <div class="drawer-list" id="watchlistBody"></div>
     </div>
   </div>
@@ -341,7 +348,7 @@
   <!-- Toast notification -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="./data/anime_data.js?v=1"></script>
-  <script src="./app.js?v=1"></script>
+  <script src="./data/anime_data.js?v=2"></script>
+  <script src="./app.js?v=2"></script>
 </body>
 </html>

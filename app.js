@@ -5,22 +5,28 @@
   if (!DATA || !Array.isArray(DATA.items)) return;
 
   const STORAGE_WATCHLIST = "anime_radar_watchlist_v1";
-  const STORAGE_LIVE_CACHE = "anime_radar_live_cache_v1";
+  const STORAGE_LIVE_CACHE = "anime_radar_live_cache_v2";
   const LIVE_CACHE_TTL_MS = 30 * 60 * 1000;
 
   const WEEKDAY_NAMES = ["", "週一", "週二", "週三", "週四", "週五", "週六", "週日"];
+
+  const PLATFORM_MAP = {};
+  (DATA.platforms || []).forEach((p) => {
+    PLATFORM_MAP[p.key] = p;
+  });
+
   const SOURCE_META = {
-    all:   { name: "全網綜合熱度", short: "綜合", color: "#f5c443", desc: "綜合巴哈、B站、PTT、Dcard 與日本趨勢加權排序" },
-    baha:  { name: "巴哈姆特動畫瘋", short: "巴哈", color: "#00b4d8", desc: "以台灣巴哈姆特動畫瘋人氣、彈幕熱度與觀看量為核心" },
-    bili:  { name: "Bilibili 嗶哩嗶哩", short: "B站", color: "#fb7299", desc: "以 B 站追番數、討論熱度與熱門二創話題為主" },
-    ptt:   { name: "PTT C_Chat", short: "PTT", color: "#a78bfa", desc: "以批踢踢希洽版即時推爆文、迷因與深度討論為主" },
-    dcard: { name: "Dcard 動漫版", short: "低卡", color: "#38bdf8", desc: "以大學生／年輕族群在 Dcard 動漫與情感版洗版熱度為主" },
-    jp:    { name: "日本流行趨勢榜", short: "日本榜", color: "#fb7185", desc: "以日本 dアニメ、X 趨勢與 AniList 即時熱度為主" },
+    all:   { name: "全網綜合熱度",     short: "綜合",   color: "#0f766e", desc: "綜合巴哈、B站、PTT、Dcard 與日本趨勢加權排序" },
+    baha:  { name: "巴哈姆特動畫瘋",   short: "巴哈",   color: "#0891b2", desc: "以台灣巴哈姆特動畫瘋人氣、彈幕熱度與觀看量為核心" },
+    bili:  { name: "Bilibili 嗶哩嗶哩","short": "B站",  color: "#db2777", desc: "以 B 站追番數、討論熱度與熱門二創話題為主" },
+    ptt:   { name: "PTT C_Chat",       short: "PTT",    color: "#6366f1", desc: "以批踢踢希洽版即時推爆文、迷因與深度討論為主" },
+    dcard: { name: "Dcard 動漫版",     short: "低卡",   color: "#0284c7", desc: "以大學生／年輕族群在 Dcard 動漫與情感版洗版熱度為主" },
+    jp:    { name: "日本流行趨勢榜",   short: "日本榜", color: "#059669", desc: "以日本 dアニメ、X 趨勢與 AniList 即時熱度為主" },
   };
 
-  // Mutable runtime state
   const state = {
     tab: "overview",
+    streamFilter: "all", // Global streaming platform filter ("all" | "baha" | "netflix" | "prime" | "max" | "disney" | ...)
     search: "",
     heroIdx: 0,
     heroTimer: null,
@@ -34,10 +40,13 @@
     rankingSource: "all",
     rankingScope: "all",
     watchlist: loadWatchlist(),
-    items: DATA.items.map((x) => ({ ...x, ranks: { ...x.ranks } })),
+    items: DATA.items.map((x) => ({
+      ...x,
+      ranks: { ...x.ranks },
+      platforms: Array.isArray(x.platforms) ? x.platforms.map((p) => ({ ...p })) : [],
+    })),
   };
 
-  // DOM references
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
@@ -78,13 +87,12 @@
   function daysUntil(iso) {
     const target = parseIsoDate(iso);
     if (!target) return null;
-    const diffMs = target.getTime() - getTodayLocal().getTime();
-    return Math.round(diffMs / 86400000);
+    return Math.round((target.getTime() - getTodayLocal().getTime()) / 86400000);
   }
 
   function formatCountdownBadge(item) {
     if (item.category === "movie" && item.subStatus === "tw_now") {
-      return { text: "台灣熱映中", cls: "is-live" };
+      return { text: "熱映／串流中", cls: "is-live" };
     }
     if (item.category === "onair") {
       if (item.nextAiringAt) {
@@ -132,6 +140,53 @@
     }, 2600);
   }
 
+  function hasPlatform(item, key) {
+    if (key === "all") return true;
+    return (item.platforms || []).some((p) => p.key === key);
+  }
+
+  function getPlatformUrl(platformKey, item) {
+    const cleanZh = item.titleZh.replace(/（.*?）|\(.*?\)/g, "").trim();
+    const qZh = encodeURIComponent(cleanZh);
+    const qEn = encodeURIComponent(item.titleRomaji || cleanZh);
+    switch (platformKey) {
+      case "baha":
+        return item.bahaSn
+          ? `https://ani.gamer.com.tw/animeRef.php?sn=${item.bahaSn}`
+          : `https://ani.gamer.com.tw/search.php?keyword=${qZh}`;
+      case "netflix":
+        return `https://www.netflix.com/search?q=${qZh}`;
+      case "prime":
+        return `https://www.primevideo.com/search/ref=atv_nb_sr?phrase=${qEn}`;
+      case "max":
+        return `https://play.max.com/search?q=${qEn}`;
+      case "disney":
+        return `https://www.disneyplus.com/search?q=${qZh}`;
+      case "crunchyroll":
+        return `https://www.crunchyroll.com/search?q=${qEn}`;
+      case "iqiyi":
+        return `https://www.iq.com/search?query=${qZh}`;
+      case "bilibili":
+        return `https://search.bilibili.com/all?keyword=${qZh}`;
+      case "theater":
+        return `https://www.google.com/search?q=${qZh}+%E5%8F%B0%E7%81%A3%E4%B8%8A%E6%98%A0+%E6%99%82%E5%88%BB%E8%A1%A8`;
+      default:
+        return item.siteUrl;
+    }
+  }
+
+  function buildCommunityLinks(item) {
+    const qZh = encodeURIComponent(item.titleZh.replace(/（.*?）|\(.*?\)/g, "").trim());
+    const qJp = encodeURIComponent(item.titleNative || item.titleZh);
+    return [
+      { label: "PTT C_Chat 討論", url: `https://www.google.com/search?q=site:ptt.cc/bbs/C_Chat+${qZh}` },
+      { label: "Dcard 動漫版", url: `https://www.dcard.tw/search?query=${qZh}&forum=acg` },
+      { label: "YouTube 官方 PV", url: `https://www.youtube.com/results?search_query=${qJp}+PV` },
+      { label: "Bilibili 評論區", url: `https://search.bilibili.com/all?keyword=${qZh}` },
+      { label: "AniList 資料頁", url: item.siteUrl },
+    ];
+  }
+
   function toggleWatchlist(id, e) {
     if (e) e.stopPropagation();
     const item = state.items.find((x) => x.id === id);
@@ -145,34 +200,47 @@
     }
     saveWatchlist();
     renderCurrentView();
-    if (!$("#detailModal").hidden) {
-      renderDetailModal(item);
-    }
-    if (!$("#watchlistModal").hidden) {
-      renderWatchlistDrawer();
-    }
+    if (!$("#detailModal").hidden) renderDetailModal(item);
+    if (!$("#watchlistModal").hidden) renderWatchlistDrawer();
   }
 
-  // Build external deep links
-  function buildExternalLinks(item) {
-    const qZh = encodeURIComponent(item.titleZh.replace(/（.*?）|\(.*?\)/g, "").trim());
-    const qJp = encodeURIComponent(item.titleNative || item.titleZh);
-    const bahaUrl = item.bahaSn
-      ? `https://ani.gamer.com.tw/animeRef.php?sn=${item.bahaSn}`
-      : `https://ani.gamer.com.tw/search.php?keyword=${qZh}`;
+  // ========================= STREAMING FILTER BAR =========================
+  function renderStreamBar() {
+    const baseItems =
+      state.tab === "onair" || state.tab === "upcoming" || state.tab === "movie"
+        ? state.items.filter((x) => x.category === state.tab)
+        : state.items;
 
-    return [
-      { label: item.bahaSn ? "🐉 直達巴哈動畫瘋" : "🐉 巴哈動畫瘋搜尋", url: bahaUrl, primary: true },
-      { label: "📺 Bilibili 搜尋", url: `https://search.bilibili.com/all?keyword=${qZh}` },
-      { label: "💬 PTT C_Chat 討論", url: `https://www.google.com/search?q=site:ptt.cc/bbs/C_Chat+${qZh}` },
-      { label: "🎓 Dcard 動漫版", url: `https://www.dcard.tw/search?query=${qZh}&forum=acg` },
-      { label: "▶️ YouTube 官方 PV", url: `https://www.youtube.com/results?search_query=${qJp}+PV` },
-      { label: "🌐 AniList 資料", url: item.siteUrl },
+    const totalAll = baseItems.length;
+    const pills = [
+      `
+        <button type="button" class="stream-pill ${state.streamFilter === "all" ? "is-active" : ""}" data-stream="all" style="--p-color:#0f766e">
+          <span class="stream-dot"></span>
+          全部平台
+          <span class="stream-cnt">${totalAll}</span>
+        </button>
+      `,
     ];
+
+    (DATA.platforms || []).forEach((p) => {
+      const cnt = baseItems.filter((x) => hasPlatform(x, p.key)).length;
+      if (cnt === 0 && state.streamFilter !== p.key) return;
+      const active = state.streamFilter === p.key ? "is-active" : "";
+      pills.push(`
+        <button type="button" class="stream-pill ${active}" data-stream="${p.key}" style="--p-color:${p.color}">
+          <span class="stream-dot"></span>
+          ${escapeHtml(p.name)}
+          <span class="stream-cnt">${cnt}</span>
+        </button>
+      `);
+    });
+
+    $("#streamFilterPills").innerHTML = pills.join("");
+    $("#resetStreamBtn").hidden = state.streamFilter === "all";
   }
 
-  // Card HTML generator
-  function createCardHtml(item, opts = {}) {
+  // ========================= CARD GENERATOR =========================
+  function createCardHtml(item) {
     const saved = state.watchlist.has(item.id);
     const cd = formatCountdownBadge(item);
 
@@ -187,14 +255,14 @@
       topBadgeHtml = `<span class="pill-badge pill-upcoming">${escapeHtml(label)}</span>`;
     } else if (item.category === "movie") {
       topBadgeHtml = item.subStatus === "tw_now"
-        ? `<span class="pill-badge pill-movie-tw">🇹🇼 台灣熱映中</span>`
+        ? `<span class="pill-badge pill-movie-tw">台灣熱映／串流中</span>`
         : item.subStatus === "tw_soon"
-          ? `<span class="pill-badge pill-movie-tw">🇹🇼 ${escapeHtml(cd.text)}台灣上映</span>`
-          : `<span class="pill-badge pill-movie-jp">🇯🇵 ${escapeHtml(item.jpRelease.replace("日本 ", "").replace(" 上映", ""))}</span>`;
+          ? `<span class="pill-badge pill-movie-tw">${escapeHtml(cd.text)}台灣上映</span>`
+          : `<span class="pill-badge pill-movie-jp">日本 ${escapeHtml(item.jpRelease.replace("日本 ", "").replace(" 上映", ""))}</span>`;
     }
 
     const coverLeft = item.category === "onair"
-      ? (item.bahaViews && item.bahaViews !== "Netflix 獨家" ? `巴哈 ${item.bahaViews}` : item.epText)
+      ? (item.bahaViews && !/獨佔|獨家|同步/.test(item.bahaViews) ? `巴哈 ${item.bahaViews}` : item.epText)
       : item.category === "upcoming"
         ? (item.releaseLabel || item.releaseDate)
         : (item.twRelease || item.jpRelease);
@@ -203,14 +271,28 @@
       ? `<span class="cover-score">★ ${(item.score / 10).toFixed(1)}</span>`
       : (item.popularity ? `<span class="cover-score">${Math.round(item.popularity / 1000)}k 關注</span>` : "");
 
+    // Streaming platform chips (prioritize currently active filter platform first)
+    const plats = (item.platforms || []).slice().sort((a, b) => {
+      if (state.streamFilter === "all") return 0;
+      return (a.key === state.streamFilter ? -1 : 0) - (b.key === state.streamFilter ? -1 : 0);
+    });
+    const shownPlats = plats.slice(0, 3);
+    const moreCount = plats.length - shownPlats.length;
+    const streamChipsHtml = shownPlats
+      .map((p) => {
+        const meta = PLATFORM_MAP[p.key] || { short: p.key, color: "#0f766e" };
+        const isExcl = /獨佔|獨家/.test(p.note || "") || p.key === state.streamFilter;
+        return `<span class="stream-chip ${isExcl ? "is-excl" : ""}" style="--p-color:${meta.color}" title="${escapeHtml(p.note || meta.name)}"><span class="stream-chip-dot"></span>${escapeHtml(meta.short)}${/獨佔|獨家/.test(p.note || "") ? " 獨佔" : ""}</span>`;
+      })
+      .join("") + (moreCount > 0 ? `<span class="stream-chip">+${moreCount}</span>` : "");
+
     const dateRows = item.category === "movie"
       ? `<div class="card-date-rows">
-           <div class="date-row-tw">🇹🇼 ${escapeHtml(item.twRelease)}</div>
-           <div class="date-row-jp">🇯🇵 ${escapeHtml(item.jpRelease)}</div>
+           <div class="date-row-tw">台灣：${escapeHtml(item.twRelease)}</div>
+           <div class="date-row-jp">日本：${escapeHtml(item.jpRelease)}</div>
          </div>`
       : `<p class="card-buzz">${escapeHtml(item.buzz)}</p>`;
 
-    // Show top 2 strongest platform rank chips
     const platEntries = [
       ["baha", item.ranks.baha],
       ["bili", item.ranks.bili],
@@ -222,7 +304,7 @@
       .sort((a, b) => a[1] - b[1])
       .slice(0, 3);
 
-    const chipsHtml = platEntries
+    const rankChipsHtml = platEntries
       .map(([k, r]) => {
         const m = SOURCE_META[k];
         return `<span class="mini-rank-chip" style="--chip-color:${m.color}">${m.short} #${r}</span>`;
@@ -247,8 +329,9 @@
           <div class="card-meta">
             <span class="card-meta-left">${escapeHtml(item.studio)}${item.agent ? " · " + escapeHtml(item.agent) : ""}</span>
           </div>
+          <div class="card-streams">${streamChipsHtml}</div>
           ${dateRows}
-          <div class="card-platform-dots">${chipsHtml}</div>
+          <div class="card-platform-dots">${rankChipsHtml}</div>
         </div>
       </article>
     `;
@@ -266,8 +349,7 @@
     const saved = state.watchlist.has(item.id);
     const cd = formatCountdownBadge(item);
 
-    const bgUrl = item.banner || item.poster;
-    $("#heroBg").style.backgroundImage = `url("${bgUrl}")`;
+    $("#heroBg").style.backgroundImage = `url("${item.banner || item.poster}")`;
 
     const metaParts = [
       item.studio,
@@ -275,6 +357,14 @@
       item.category === "movie" ? item.twRelease : (item.releaseLabel || item.epText),
       item.score ? `★ ${(item.score / 10).toFixed(1)}` : null,
     ].filter(Boolean);
+
+    const streamTags = (item.platforms || [])
+      .slice(0, 4)
+      .map((p) => {
+        const pm = PLATFORM_MAP[p.key];
+        return `<span class="hero-stream-tag">${escapeHtml(pm ? pm.name : p.key)}${p.note ? " · " + escapeHtml(p.note) : ""}</span>`;
+      })
+      .join("");
 
     $("#heroInner").innerHTML = `
       <div class="hero-poster">
@@ -286,9 +376,10 @@
         <div class="hero-sub">
           ${metaParts.map((p) => `<span>${escapeHtml(p)}</span>`).join('<span class="divider">·</span>')}
         </div>
+        <div class="hero-streams">${streamTags}</div>
         <p class="hero-buzz">${escapeHtml(item.buzz)}</p>
         <div class="hero-cta-row">
-          <button type="button" class="btn-primary" data-open-id="${item.id}">查看詳情與平台連結</button>
+          <button type="button" class="btn-primary" data-open-id="${item.id}">查看可看平台與詳情</button>
           <button type="button" class="btn-secondary ${saved ? "is-saved" : ""}" data-star="${item.id}">
             ${saved ? "★ 已在追番清單" : "☆ 加入追番"}
           </button>
@@ -308,7 +399,7 @@
     state.heroTimer = setInterval(() => {
       const heroes = getHeroItems();
       state.heroIdx = (state.heroIdx + 1) % heroes.length;
-      if (state.tab === "overview" && !state.search) renderHero();
+      if (state.tab === "overview" && !state.search && state.streamFilter === "all") renderHero();
     }, 6500);
   }
 
@@ -320,7 +411,6 @@
   }
 
   function renderCountdownRail() {
-    // Next closest upcoming Winter 2027 TV + Taiwan upcoming movies
     const candidates = state.items
       .filter((x) => {
         if (x.category === "movie" && (x.subStatus === "tw_soon" || x.subStatus === "tw_now")) return true;
@@ -338,8 +428,9 @@
     $("#countdownRailList").innerHTML = candidates
       .map((item, idx) => {
         const cd = formatCountdownBadge(item);
+        const primaryPlat = item.platforms?.[0] ? PLATFORM_MAP[item.platforms[0].key]?.short : "";
         const catLabel = item.category === "movie" ? "劇場版" : "2027 冬番";
-        const subText = item.category === "movie" ? item.twRelease : `${item.releaseLabel} · ${item.studio}`;
+        const subText = item.category === "movie" ? item.twRelease : `${item.releaseLabel}${primaryPlat ? " · " + primaryPlat : ""}`;
         return `
           <li class="rail-item" data-id="${item.id}" tabindex="0" role="button">
             <span class="rail-num">${String(idx + 1).padStart(2, "0")}</span>
@@ -369,6 +460,27 @@
   }
 
   function renderOverview() {
+    const showcase = $("#overviewPlatformShowcase");
+    const defaultWrap = $("#overviewDefaultContent");
+
+    if (state.streamFilter !== "all") {
+      const pm = PLATFORM_MAP[state.streamFilter] || { name: state.streamFilter };
+      const matched = state.items
+        .filter((x) => hasPlatform(x, state.streamFilter))
+        .sort((a, b) => b.heat - a.heat);
+
+      showcase.hidden = false;
+      defaultWrap.hidden = true;
+      $("#platformShowcaseTitle").innerHTML = `${escapeHtml(pm.name)} 可看清單 <span class="muted-count">(${matched.length} 部)</span>`;
+      $("#platformShowcaseSub").textContent = `橫跨 On 檔、2027 新番與劇場版；點擊卡片可一鍵前往 ${pm.name} 搜尋或觀看`;
+      $("#platformShowcaseGrid").innerHTML = matched.length
+        ? matched.map((x) => createCardHtml(x)).join("")
+        : `<div class="empty-state" style="grid-column:1/-1">此平台目前尚無收錄作品。</div>`;
+      return;
+    }
+
+    showcase.hidden = true;
+    defaultWrap.hidden = false;
     renderHero();
     renderCountdownRail();
 
@@ -397,7 +509,7 @@
 
   // ========================= ON-AIR VIEW =========================
   function renderOnair() {
-    let list = state.items.filter((x) => x.category === "onair");
+    let list = state.items.filter((x) => x.category === "onair" && hasPlatform(x, state.streamFilter));
     if (state.onairStatus !== "all") {
       list = list.filter((x) => x.subStatus === state.onairStatus);
     }
@@ -406,23 +518,19 @@
     }
 
     list.sort((a, b) => {
-      if (state.onairSort === "baha") {
-        return (a.ranks.baha ?? 99) - (b.ranks.baha ?? 99);
-      }
-      if (state.onairSort === "score") {
-        return (b.score || 0) - (a.score || 0);
-      }
+      if (state.onairSort === "baha") return (a.ranks.baha ?? 99) - (b.ranks.baha ?? 99);
+      if (state.onairSort === "score") return (b.score || 0) - (a.score || 0);
       return b.heat - a.heat;
     });
 
     $("#onairGrid").innerHTML = list.length
       ? list.map((x) => createCardHtml(x)).join("")
-      : `<div class="empty-state" style="grid-column:1/-1">此篩選條件目前沒有作品，試試切換成「全週」或「全部 On 檔」。</div>`;
+      : `<div class="empty-state" style="grid-column:1/-1">目前篩選條件下沒有 On 檔作品，試試切換回「全部平台」或「全週」。</div>`;
   }
 
   // ========================= UPCOMING VIEW =========================
   function renderUpcoming() {
-    let list = state.items.filter((x) => x.category === "upcoming");
+    let list = state.items.filter((x) => x.category === "upcoming" && hasPlatform(x, state.streamFilter));
     if (state.upcomingSeason !== "all") {
       list = list.filter((x) => x.subStatus === state.upcomingSeason);
     }
@@ -435,12 +543,14 @@
       return da !== db ? da - db : b.heat - a.heat;
     });
 
-    $("#upcomingGrid").innerHTML = list.map((x) => createCardHtml(x)).join("");
+    $("#upcomingGrid").innerHTML = list.length
+      ? list.map((x) => createCardHtml(x)).join("")
+      : `<div class="empty-state" style="grid-column:1/-1">此串流平台目前沒有符合的即將開播新番，請點上方「顯示全部平台」查看全部。</div>`;
   }
 
   // ========================= MOVIE VIEW =========================
   function renderMovies() {
-    let list = state.items.filter((x) => x.category === "movie");
+    let list = state.items.filter((x) => x.category === "movie" && hasPlatform(x, state.streamFilter));
     if (state.movieStatus === "tw_focus") {
       list = list.filter((x) => x.subStatus === "tw_now" || x.subStatus === "tw_soon");
     } else if (state.movieStatus === "jp_upcoming") {
@@ -460,7 +570,9 @@
       return (daysUntil(a.releaseDate) ?? 9999) - (daysUntil(b.releaseDate) ?? 9999);
     });
 
-    $("#movieGrid").innerHTML = list.map((x) => createCardHtml(x)).join("");
+    $("#movieGrid").innerHTML = list.length
+      ? list.map((x) => createCardHtml(x)).join("")
+      : `<div class="empty-state" style="grid-column:1/-1">此串流平台目前沒有符合的劇場版電影，請切換「全部平台」瀏覽完整片單。</div>`;
   }
 
   // ========================= RANKINGS VIEW =========================
@@ -487,7 +599,7 @@
     const meta = SOURCE_META[src] || SOURCE_META.all;
     $("#rankingSourceNote").textContent = meta.desc;
 
-    let list = state.items.slice();
+    let list = state.items.filter((x) => hasPlatform(x, state.streamFilter));
     if (state.rankingScope !== "all") {
       list = list.filter((x) => x.category === state.rankingScope);
     }
@@ -503,50 +615,60 @@
     }
 
     const topList = list.slice(0, 20);
-    const catNames = { onair: "📺 On 檔", upcoming: "🚀 即將開播", movie: "🎬 劇場版" };
+    const catNames = { onair: "On 檔", upcoming: "即將開播", movie: "劇場版" };
 
-    $("#leaderboardList").innerHTML = topList
-      .map((item, idx) => {
-        const num = idx + 1;
-        const rankCls = num <= 3 ? `rank-${num}` : "";
-        const saved = state.watchlist.has(item.id);
-        const allChips = ["baha", "bili", "ptt", "dcard", "jp"]
-          .filter((k) => typeof item.ranks[k] === "number")
-          .map((k) => {
-            const sm = SOURCE_META[k];
-            return `<span class="mini-rank-chip" style="--chip-color:${sm.color}">${sm.short} #${item.ranks[k]}</span>`;
+    $("#leaderboardList").innerHTML = topList.length
+      ? topList
+          .map((item, idx) => {
+            const num = idx + 1;
+            const rankCls = num <= 3 ? `rank-${num}` : "";
+            const saved = state.watchlist.has(item.id);
+            const streamChips = (item.platforms || [])
+              .slice(0, 3)
+              .map((p) => {
+                const pm = PLATFORM_MAP[p.key] || { short: p.key, color: "#0f766e" };
+                return `<span class="stream-chip" style="--p-color:${pm.color}"><span class="stream-chip-dot"></span>${escapeHtml(pm.short)}</span>`;
+              })
+              .join("");
+
+            const rankChips = ["baha", "bili", "ptt", "dcard", "jp"]
+              .filter((k) => typeof item.ranks[k] === "number")
+              .map((k) => {
+                const sm = SOURCE_META[k];
+                return `<span class="mini-rank-chip" style="--chip-color:${sm.color}">${sm.short} #${item.ranks[k]}</span>`;
+              })
+              .join("");
+
+            const rightPrimary = src === "baha" && item.bahaViews
+              ? item.bahaViews
+              : (item.score ? `★ ${(item.score / 10).toFixed(1)}` : `熱度 ${Math.round(item.heat)}`);
+
+            const rightSub = item.category === "movie"
+              ? item.twRelease
+              : (item.category === "upcoming" ? item.releaseLabel : item.epText);
+
+            return `
+              <li class="rank-row ${rankCls}" data-id="${item.id}" tabindex="0" role="button">
+                <div class="rank-num-box">${String(num).padStart(2, "0")}</div>
+                <img class="rank-poster" src="${escapeHtml(item.poster)}" alt="${escapeHtml(item.titleZh)}" loading="lazy" referrerpolicy="no-referrer" />
+                <div class="rank-info">
+                  <div class="rank-title-line">
+                    <h3 class="rank-title">${escapeHtml(item.titleZh)}</h3>
+                    <span class="pill-badge pill-soft">${catNames[item.category]}</span>
+                    ${saved ? `<span class="pill-badge pill-upcoming">★ 已追番</span>` : ""}
+                  </div>
+                  <p class="rank-buzz">${escapeHtml(item.buzz)}</p>
+                  <div class="rank-chips">${streamChips}${rankChips}</div>
+                </div>
+                <div class="rank-right">
+                  <div class="rank-score-big">${escapeHtml(rightPrimary)}</div>
+                  <div class="rank-sub-meta">${escapeHtml(rightSub)}</div>
+                </div>
+              </li>
+            `;
           })
-          .join("");
-
-        const rightPrimary = src === "baha" && item.bahaViews
-          ? item.bahaViews
-          : (item.score ? `★ ${(item.score / 10).toFixed(1)}` : `熱度 ${Math.round(item.heat)}`);
-
-        const rightSub = item.category === "movie"
-          ? item.twRelease
-          : (item.category === "upcoming" ? item.releaseLabel : item.epText);
-
-        return `
-          <li class="rank-row ${rankCls}" data-id="${item.id}" tabindex="0" role="button">
-            <div class="rank-num-box">${String(num).padStart(2, "0")}</div>
-            <img class="rank-poster" src="${escapeHtml(item.poster)}" alt="${escapeHtml(item.titleZh)}" loading="lazy" referrerpolicy="no-referrer" />
-            <div class="rank-info">
-              <div class="rank-title-line">
-                <h3 class="rank-title">${escapeHtml(item.titleZh)}</h3>
-                <span class="pill-badge pill-done">${catNames[item.category]}</span>
-                ${saved ? `<span class="pill-badge pill-upcoming">★ 已追番</span>` : ""}
-              </div>
-              <p class="rank-buzz">${escapeHtml(item.buzz)}</p>
-              <div class="rank-chips">${allChips}</div>
-            </div>
-            <div class="rank-right">
-              <div class="rank-score-big">${escapeHtml(rightPrimary)}</div>
-              <div class="rank-sub-meta">${escapeHtml(rightSub)}</div>
-            </div>
-          </li>
-        `;
-      })
-      .join("");
+          .join("")
+      : `<div class="empty-state">此平台篩選條件下沒有對應榜單作品，請點上方「顯示全部平台」。</div>`;
   }
 
   // ========================= SEARCH =========================
@@ -567,6 +689,10 @@
     searchSec.hidden = false;
 
     const matches = state.items.filter((x) => {
+      if (!hasPlatform(x, state.streamFilter)) return false;
+      const platNames = (x.platforms || [])
+        .map((p) => `${p.key} ${PLATFORM_MAP[p.key]?.name || ""} ${p.note || ""}`)
+        .join(" ");
       const hay = [
         x.titleZh,
         x.titleNative,
@@ -574,6 +700,7 @@
         x.studio,
         x.agent,
         x.buzz,
+        platNames,
         ...(x.tags || []),
         ...(x.genres || []),
       ]
@@ -585,13 +712,13 @@
     $("#searchResultCount").textContent = `(${matches.length})`;
     $("#searchGrid").innerHTML = matches.length
       ? matches.map((x) => createCardHtml(x)).join("")
-      : `<div class="empty-state" style="grid-column:1/-1">找不到符合「${escapeHtml(state.search)}」的作品，試試簡短關鍵字（例如：藥師、柯南、排球、MAPPA）。</div>`;
+      : `<div class="empty-state" style="grid-column:1/-1">找不到符合「${escapeHtml(state.search)}」的作品，試試簡短關鍵字（例如：Netflix、Prime、HBO、藥師、排球）。</div>`;
   }
 
   // ========================= DETAIL MODAL =========================
   function renderDetailModal(item) {
     const saved = state.watchlist.has(item.id);
-    const links = buildExternalLinks(item);
+    const commLinks = buildCommunityLinks(item);
     const cd = formatCountdownBadge(item);
 
     const scheduleLabel = item.category === "movie"
@@ -601,6 +728,22 @@
     const subSchedule = item.category === "movie"
       ? item.jpRelease
       : (item.weekday ? `每${WEEKDAY_NAMES[item.weekday]}更新` : "檔期追蹤中");
+
+    const watchCardsHtml = (item.platforms || [])
+      .map((p) => {
+        const pm = PLATFORM_MAP[p.key] || { name: p.key, color: "#0f766e" };
+        const url = getPlatformUrl(p.key, item);
+        return `
+          <a class="watch-card" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" style="--p-color:${pm.color}">
+            <div class="watch-card-top">
+              <span>${escapeHtml(pm.name)}</span>
+              <span>↗</span>
+            </div>
+            <small>${escapeHtml(p.note || "前往查看")}</small>
+          </a>
+        `;
+      })
+      .join("");
 
     const metersHtml = ["baha", "bili", "ptt", "dcard", "jp"]
       .map((k) => {
@@ -622,12 +765,12 @@
           <img class="modal-poster" src="${escapeHtml(item.poster)}" alt="${escapeHtml(item.titleZh)}" referrerpolicy="no-referrer" />
           <div>
             <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px">
-              ${(item.tags || []).map((t) => `<span class="pill-badge pill-done">${escapeHtml(t)}</span>`).join("")}
+              ${(item.tags || []).map((t) => `<span class="pill-badge pill-soft">${escapeHtml(t)}</span>`).join("")}
             </div>
             <h2 class="modal-title" id="modalTitle">${escapeHtml(item.titleZh)}</h2>
             <div class="modal-native">${escapeHtml(item.titleNative || item.titleRomaji)}</div>
             <div class="hero-cta-row">
-              <button type="button" class="btn-secondary ${saved ? "is-saved" : ""}" data-star="${item.id}">
+              <button type="button" class="btn-outline-nordic ${saved ? "is-saved" : ""}" data-star="${item.id}">
                 ${saved ? "★ 已在我的追番清單" : "☆ 加入我的追番清單"}
               </button>
             </div>
@@ -648,21 +791,24 @@
             <strong>${escapeHtml(item.studio)}${item.agent ? " · " + escapeHtml(item.agent) : ""}</strong>
           </div>
           <div class="kv-box">
-            <small>口碑評分 / 巴哈熱度</small>
+            <small>口碑評分 / 觀看熱度</small>
             <strong>${item.score ? `★ ${(item.score / 10).toFixed(1)} / 10` : "開播前期待"}${item.bahaViews ? " · " + escapeHtml(item.bahaViews) : ""}</strong>
           </div>
         </div>
 
-        <div class="modal-buzz-box">💡 ${escapeHtml(item.buzz)}</div>
+        <div class="modal-buzz-box">${escapeHtml(item.buzz)}</div>
+
+        <h3 class="modal-section-label">哪裡可以看（串流平台與上映通路）</h3>
+        <div class="watch-grid">${watchCardsHtml}</div>
 
         <h3 class="modal-section-label">台日中 5 平台熱度名次</h3>
         <div class="platform-meter-grid">${metersHtml}</div>
 
-        <h3 class="modal-section-label">一鍵直達各大平台觀看與討論</h3>
+        <h3 class="modal-section-label">社群討論與預告直達</h3>
         <div class="ext-links">
-          ${links
+          ${commLinks
             .map(
-              (l) => `<a class="ext-link ${l.primary ? "is-primary" : ""}" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)} ↗</a>`
+              (l) => `<a class="ext-link" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)} ↗</a>`
             )
             .join("")}
         </div>
@@ -701,13 +847,14 @@
     body.innerHTML = savedItems
       .map((item) => {
         const cd = formatCountdownBadge(item);
+        const plats = (item.platforms || []).slice(0, 2).map((p) => PLATFORM_MAP[p.key]?.short || p.key).join(" / ");
         const info = item.category === "movie" ? item.twRelease : (item.releaseLabel || item.epText);
         return `
           <div class="drawer-item" data-id="${item.id}">
             <img src="${escapeHtml(item.poster)}" alt="${escapeHtml(item.titleZh)}" referrerpolicy="no-referrer" />
             <div class="rail-meta">
               <div class="rail-name">${escapeHtml(item.titleZh)}</div>
-              <div class="rail-sub">${escapeHtml(info)} · ${escapeHtml(item.studio)}</div>
+              <div class="rail-sub">${escapeHtml(info)}${plats ? " · " + escapeHtml(plats) : ""}</div>
             </div>
             <div style="display:flex;align-items:center;gap:8px">
               <span class="countdown-pill ${cd.cls}">${escapeHtml(cd.text)}</span>
@@ -742,8 +889,15 @@
       sec.hidden = sec.id !== `view-${tabName}`;
     });
 
+    renderStreamBar();
     renderCurrentView();
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function setStreamFilter(key) {
+    state.streamFilter = key;
+    renderStreamBar();
+    renderCurrentView();
   }
 
   function renderCurrentView() {
@@ -758,7 +912,7 @@
     else if (state.tab === "rankings") renderRankings();
   }
 
-  // ========================= LIVE ANILIST SYNC =========================
+  // ========================= LIVE ANILIST SYNC (ALL ITEMS IN 1 REQUEST) =========================
   function applyLiveUpdates(mediaList, syncedAtMs) {
     const map = new Map(mediaList.map((m) => [m.id, m]));
     let updated = 0;
@@ -806,21 +960,13 @@
         query ($ids: [Int]) {
           p1: Page(page: 1, perPage: 50) {
             media(id_in: $ids, type: ANIME) {
-              id
-              averageScore
-              popularity
-              trending
-              status
+              id averageScore popularity trending status
               nextAiringEpisode { airingAt episode }
             }
           }
           p2: Page(page: 2, perPage: 50) {
             media(id_in: $ids, type: ANIME) {
-              id
-              averageScore
-              popularity
-              trending
-              status
+              id averageScore popularity trending status
               nextAiringEpisode { airingAt episode }
             }
           }
@@ -844,7 +990,7 @@
         localStorage.setItem(STORAGE_LIVE_CACHE, JSON.stringify({ at: now, media }));
       } catch {}
       applyLiveUpdates(media, now);
-      if (force) showToast(`🔄 已從 AniList 即時更新 ${media.length} 部動畫最新狀態`);
+      if (force) showToast(`已即時更新 ${media.length} 部動畫最新評分與集數倒數`);
     } catch {
       if (force) showToast("目前使用內建最新快照資料（稍後可再點擊同步）");
     } finally {
@@ -868,11 +1014,16 @@
   }
 
   function bindEvents() {
-    // Nav tabs (desktop + mobile)
     document.addEventListener("click", (e) => {
       const starBtn = e.target.closest("[data-star]");
       if (starBtn) {
         toggleWatchlist(Number(starBtn.dataset.star), e);
+        return;
+      }
+
+      const streamBtn = e.target.closest("[data-stream]");
+      if (streamBtn) {
+        setStreamFilter(streamBtn.dataset.stream);
         return;
       }
 
@@ -923,7 +1074,6 @@
       }
     });
 
-    // Keyboard activation for cards
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closeModals();
@@ -940,8 +1090,12 @@
 
     $("#brandHome").addEventListener("click", (e) => {
       e.preventDefault();
+      state.streamFilter = "all";
       switchTab("overview");
     });
+
+    $("#resetStreamBtn").addEventListener("click", () => setStreamFilter("all"));
+    $("#clearPlatformShowcaseBtn").addEventListener("click", () => setStreamFilter("all"));
 
     $("#heroPrev").addEventListener("click", () => {
       const len = getHeroItems().length;
@@ -960,7 +1114,6 @@
     $("#heroStage").addEventListener("mouseenter", stopHeroAutoplay);
     $("#heroStage").addEventListener("mouseleave", startHeroAutoplay);
 
-    // Search
     const searchInput = $("#searchInput");
     const searchClear = $("#searchClear");
     searchInput.addEventListener("input", () => {
@@ -977,7 +1130,6 @@
     searchClear.addEventListener("click", clearSearch);
     $("#exitSearchBtn").addEventListener("click", clearSearch);
 
-    // On-Air filters
     $("#onairStatusFilters").addEventListener("click", (e) => {
       const b = e.target.closest("[data-val]");
       if (!b) return;
@@ -997,7 +1149,6 @@
       renderOnair();
     });
 
-    // Upcoming filters
     $("#upcomingSeasonFilters").addEventListener("click", (e) => {
       const b = e.target.closest("[data-val]");
       if (!b) return;
@@ -1010,7 +1161,6 @@
       renderUpcoming();
     });
 
-    // Movie filters
     $("#movieStatusFilters").addEventListener("click", (e) => {
       const b = e.target.closest("[data-val]");
       if (!b) return;
@@ -1023,7 +1173,6 @@
       renderMovies();
     });
 
-    // Ranking scope filters
     $("#rankingScopeFilters").addEventListener("click", (e) => {
       const b = e.target.closest("[data-val]");
       if (!b) return;
@@ -1032,7 +1181,6 @@
       renderRankings();
     });
 
-    // Modals
     $("#watchlistBtn").addEventListener("click", openWatchlist);
     $("#watchlistClose").addEventListener("click", closeModals);
     $("#detailModalClose").addEventListener("click", closeModals);
@@ -1043,16 +1191,15 @@
       if (e.target === $("#watchlistModal")) closeModals();
     });
 
-    // Live Sync
     $("#syncBtn").addEventListener("click", () => syncLiveFromAniList(true));
   }
 
   // Boot
   initCountsAndMeta();
+  renderStreamBar();
   renderQuickSourcePills();
   bindEvents();
   renderOverview();
   startHeroAutoplay();
-  // Quietly refresh from cache or AniList API once on boot
   syncLiveFromAniList(false);
 })();
