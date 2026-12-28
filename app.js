@@ -5,7 +5,7 @@
   if (!DATA || !Array.isArray(DATA.items)) return;
 
   const STORAGE_WATCHLIST = "anime_radar_watchlist_v1";
-  const STORAGE_LIVE_CACHE = "anime_radar_live_cache_v6";
+  const STORAGE_LIVE_CACHE = "anime_radar_live_cache_v7";
   const STORAGE_THEME = "anime_radar_theme";
   const STORAGE_STYLE = "anime_radar_style_v2";
   const DEFAULT_STYLE = "murderdrones";
@@ -140,6 +140,7 @@
       ...x,
       ranks: { ...x.ranks },
       platforms: Array.isArray(x.platforms) ? x.platforms.map((p) => ({ ...p })) : [],
+      catchupPlatforms: Array.isArray(x.catchupPlatforms) ? x.catchupPlatforms.map((p) => ({ ...p })) : [],
     })),
   };
 
@@ -333,10 +334,86 @@
     if (bubble) bubble.textContent = style.greet(next, name, airing);
   }
 
-  function getPlatformUrl(platformKey, item) {
-    const cleanZh = item.titleZh.replace(/（.*?）|\(.*?\)/g, "").trim();
-    const qZh = encodeURIComponent(cleanZh);
-    const qEn = encodeURIComponent(item.titleRomaji || cleanZh);
+  const LINK_ICON_SVG = `<svg class="link-ico" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`;
+
+  function cleanSearchZh(titleZh, forCatchup = false) {
+    let s = String(titleZh || "")
+      .replace(/[\u200b-\u200d\ufeff]/g, "")
+      .replace(/（.*?）|\(.*?\)/g, "")
+      .replace(/＋.*$/g, "")
+      .replace(/[「」【】『』]/g, " ")
+      .replace(/\s*第\s*[一二三四五六七八九十0-9]+\s*[季彈部幕章].*$/g, "")
+      .replace(/\s*Season\s*\d+.*$/gi, "")
+      .replace(/\s*S\d+\b.*$/gi, "")
+      .replace(/\s*[・·]?\s*(下半部?|上半部?|後篇|前篇|最終樂章|重製版)\s*$/g, "")
+      .replace(/^(劇場版|電影版|最終樂章)\s*/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (forCatchup) {
+      s = s
+        .replace(/[：:].*$/g, "")
+        .replace(/\s+VS\s+.*$/gi, "")
+        .replace(/\s+(THE\s+MOVIE|Movie|F\s+Last\s+Date|Last\s+Date).*$/gi, "")
+        .replace(/不會夢到摯友$/g, "")
+        .replace(/！+/g, "")
+        .trim();
+    }
+    return s || String(titleZh || "").trim();
+  }
+
+  function cleanTheaterZh(titleZh) {
+    return String(titleZh || "")
+      .replace(/[\u200b-\u200d\ufeff]/g, "")
+      .replace(/（.*?）|\(.*?\)/g, "")
+      .replace(/＋.*$/g, "")
+      .replace(/[「」【】『』]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function cleanSearchEn(item, forCatchup = false) {
+    let s = String(item.titleRomaji || item.titleZh || "")
+      .replace(/[\u200b-\u200d\ufeff]/g, "")
+      .replace(/\(.*?\)|（.*?）/g, "")
+      .replace(/\s*[-–—]\s*(2nd|3rd|\d+th)\s*(&\s*\d+\w*\s*)?STAGE.*$/gi, "")
+      .replace(/\s*[-–—]?\s*(Season\s*\d+|(2nd|3rd|4th)\s*Season|Part\s*\d+|Cour\s*\d+|Kouhen).*$/gi, "")
+      .replace(/\s+THE\s+ANIMATION.*$/gi, "")
+      .replace(/\s+Movie(\s*\d+)?.*$/gi, "")
+      .replace(/\s+THE\s+MOVIE.*$/gi, "")
+      .trim();
+    if (s.length > 60) {
+      s = s.split(/[:：～~]/)[0].trim();
+    }
+    if (forCatchup) {
+      s = s.split(/[:：]/)[0].trim();
+    }
+    return s || cleanSearchZh(item.titleZh, forCatchup);
+  }
+
+  function cleanSearchJp(item) {
+    let s = String(item.titleNative || item.titleRomaji || item.titleZh || "")
+      .replace(/[\u200b-\u200d\ufeff]/g, "")
+      .replace(/\s*\/.*$/g, "")
+      .replace(/\(.*?\)|（.*?）/g, "")
+      .trim();
+    if (s.length > 48) {
+      s = s.split(/[。：:～~　]/)[0].trim();
+    }
+    return s || cleanSearchZh(item.titleZh, false);
+  }
+
+  function getPlatformUrl(platformObjOrKey, item, forCatchup = false) {
+    const platObj = typeof platformObjOrKey === "object" && platformObjOrKey ? platformObjOrKey : { key: platformObjOrKey };
+    if (platObj.url) return platObj.url;
+
+    const platformKey = platObj.key;
+    const noteMatch = forCatchup && platObj.note ? /《([^》]+)》/.exec(platObj.note) : null;
+    const baseZh = noteMatch ? noteMatch[1].trim() : cleanSearchZh(item.titleZh, forCatchup);
+    const theaterZh = noteMatch ? noteMatch[1].trim() : cleanTheaterZh(item.titleZh);
+    const qZh = encodeURIComponent(baseZh);
+    const qTheater = encodeURIComponent(theaterZh);
+    const qEn = encodeURIComponent(cleanSearchEn(item, forCatchup));
+
     switch (platformKey) {
       case "baha":
         return item.bahaSn
@@ -347,9 +424,9 @@
       case "prime":
         return `https://www.primevideo.com/search/ref=atv_nb_sr?phrase=${qEn}`;
       case "max":
-        return `https://play.max.com/search?q=${qEn}`;
+        return `https://www.hbomax.com/tw/zh`;
       case "disney":
-        return `https://www.disneyplus.com/search?q=${qZh}`;
+        return `https://www.disneyplus.com/zh-tw`;
       case "crunchyroll":
         return `https://www.crunchyroll.com/search?q=${qEn}`;
       case "iqiyi":
@@ -359,21 +436,26 @@
       case "youtube":
         return `https://www.youtube.com/results?search_query=${qEn}+official`;
       case "theater":
-        return `https://www.google.com/search?q=${qZh}+%E5%8F%B0%E7%81%A3%E4%B8%8A%E6%98%A0+%E6%99%82%E5%88%BB%E8%A1%A8`;
+        return `https://www.google.com/search?q=${qTheater}+%E5%8F%B0%E7%81%A3%E4%B8%8A%E6%98%A0+%E6%99%82%E5%88%BB%E8%A1%A8`;
       default:
         return item.siteUrl;
     }
   }
 
   function buildCommunityLinks(item) {
-    const qZh = encodeURIComponent(item.titleZh.replace(/（.*?）|\(.*?\)/g, "").trim());
-    const qJp = encodeURIComponent(item.titleNative || item.titleZh);
+    const qZh = encodeURIComponent(cleanSearchZh(item.titleZh, false));
+    const qJp = encodeURIComponent(cleanSearchJp(item));
+    const siteLabel = /wikipedia\.org/.test(item.siteUrl || "")
+      ? "維基百科資料頁連結"
+      : /tvmaze\.com/.test(item.siteUrl || "")
+        ? "TVMaze 作品資料頁連結"
+        : "AniList 作品資料頁連結";
     return [
-      { label: "PTT C_Chat 討論", url: `https://www.google.com/search?q=site:ptt.cc/bbs/C_Chat+${qZh}` },
-      { label: "Dcard 動漫版", url: `https://www.dcard.tw/search?query=${qZh}&forum=acg` },
-      { label: item.category === "western" ? "YouTube 官方頻道／預告" : "YouTube 官方 PV", url: `https://www.youtube.com/results?search_query=${qJp}+${item.category === "western" ? "trailer" : "PV"}` },
-      { label: "Bilibili 評論區", url: `https://search.bilibili.com/all?keyword=${qZh}` },
-      { label: item.category === "western" ? "詳細資料頁" : "AniList 資料頁", url: item.siteUrl },
+      { label: "PTT C_Chat 討論連結", url: `https://www.google.com/search?q=site:ptt.cc/bbs/C_Chat+${qZh}` },
+      { label: "Dcard 動漫版連結", url: `https://www.dcard.tw/search?query=${qZh}&forum=anime` },
+      { label: item.category === "western" ? "YouTube 官方預告連結" : "YouTube 官方 PV 連結", url: `https://www.youtube.com/results?search_query=${qJp}+${item.category === "western" ? "trailer" : "PV"}` },
+      { label: "Bilibili 評論區連結", url: `https://search.bilibili.com/all?keyword=${qZh}` },
+      { label: siteLabel, url: item.siteUrl },
     ];
   }
 
@@ -983,15 +1065,25 @@
     const watchCardsHtml = (item.platforms || [])
       .map((p) => {
         const pm = PLATFORM_MAP[p.key] || { name: p.key, color: "#39c5bb" };
-        const url = getPlatformUrl(p.key, item);
+        const url = getPlatformUrl(p, item, false);
         const region = p.region || "tw";
+        const ctaText = p.key === "theater"
+          ? "查詢上映時刻連結"
+          : p.url
+            ? "前往官方觀看連結"
+            : "開啟平台搜尋連結";
         return `
-          <a class="watch-card ${region === "jp" ? "is-jp" : ""}" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" style="--p-color:${pm.color}">
+          <a class="watch-card ${region === "jp" ? "is-jp" : ""} ${p.url ? "is-direct" : ""}" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" style="--p-color:${pm.color}">
             <div class="watch-card-top">
-              <span>${escapeHtml(pm.name)}<span class="region-tag ${region}">${p.tentative ? "預計・" : ""}${REGION_LABEL[region] || ""}</span></span>
-              <span>↗</span>
+              <span class="watch-plat-name">${escapeHtml(pm.name)}</span>
+              <span class="region-tag ${region}">${p.tentative ? "預計・" : ""}${REGION_LABEL[region] || ""}</span>
             </div>
-            <small>${escapeHtml(p.note || "前往查看")}</small>
+            <small class="watch-note">${escapeHtml(p.note || "前往查看")}</small>
+            <span class="watch-link-cta">
+              ${LINK_ICON_SVG}
+              <span>${ctaText}</span>
+              <span class="watch-arrow" aria-hidden="true">↗</span>
+            </span>
           </a>
         `;
       })
@@ -999,18 +1091,28 @@
 
     const catchupHtml = (item.catchupPlatforms && item.catchupPlatforms.length)
       ? `
-        <h3 class="modal-section-label">前作／相關作品可先補番</h3>
+        <h3 class="modal-section-label">前作／相關作品可先補番 <span class="link-hint-badge">🔗 點擊開啟補番連結</span></h3>
         <div class="watch-grid">
           ${item.catchupPlatforms.map((p) => {
             const pm = PLATFORM_MAP[p.key] || { name: p.key, color: "#eab308" };
-            const url = getPlatformUrl(p.key, item);
+            const url = getPlatformUrl(p, item, true);
+            const ctaText = p.key === "theater"
+              ? "查詢續集上映連結"
+              : p.url
+                ? "前往補番連結"
+                : "開啟補番搜尋連結";
             return `
-              <a class="watch-card" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" style="--p-color:${pm.color}">
+              <a class="watch-card ${p.url ? "is-direct" : ""}" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" style="--p-color:${pm.color}">
                 <div class="watch-card-top">
-                  <span>${escapeHtml(pm.name)}<span class="region-tag">補前作</span></span>
-                  <span>↗</span>
+                  <span class="watch-plat-name">${escapeHtml(pm.name)}</span>
+                  <span class="region-tag">補前作</span>
                 </div>
-                <small>${escapeHtml(p.note || "補看前作")}</small>
+                <small class="watch-note">${escapeHtml(p.note || "補看前作")}</small>
+                <span class="watch-link-cta">
+                  ${LINK_ICON_SVG}
+                  <span>${ctaText}</span>
+                  <span class="watch-arrow" aria-hidden="true">↗</span>
+                </span>
               </a>
             `;
           }).join("")}
@@ -1071,18 +1173,18 @@
 
         <div class="modal-buzz-box">${escapeHtml(item.buzz)}</div>
 
-        <h3 class="modal-section-label">哪裡可以看（串流平台與上映通路）</h3>
+        <h3 class="modal-section-label">哪裡可以看（串流平台與上映通路） <span class="link-hint-badge">🔗 點擊卡片開啟連結</span></h3>
         <div class="watch-grid">${watchCardsHtml}</div>
         ${catchupHtml}
 
         <h3 class="modal-section-label">台日中 5 平台熱度名次</h3>
         <div class="platform-meter-grid">${metersHtml}</div>
 
-        <h3 class="modal-section-label">社群討論與預告直達</h3>
+        <h3 class="modal-section-label">社群討論與預告直達連結</h3>
         <div class="ext-links">
           ${commLinks
             .map(
-              (l) => `<a class="ext-link" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)} ↗</a>`
+              (l) => `<a class="ext-link" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${LINK_ICON_SVG}<span>${escapeHtml(l.label)}</span><span class="ext-arrow" aria-hidden="true">↗</span></a>`
             )
             .join("")}
         </div>

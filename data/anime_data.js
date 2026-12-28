@@ -1,6 +1,6 @@
-// Anime Radar v6 (JCJenson Default + Deep Audited Data & Tablet/Mobile Polish)
+// Anime Radar v7 (Verified Links + Highlighted Link Buttons)
 window.ANIME_RADAR_DATA = {
-  "generatedAt": "2026-12-28T13:58:00+08:00",
+  "generatedAt": "2026-12-28T15:10:00+08:00",
   "seasonLabel": "2026 秋末 → 2027 1 月冬番交接期",
   "platforms": [
     {
@@ -276,7 +276,8 @@ window.ANIME_RADAR_DATA = {
           "key": "disney",
           "note": "全球獨家熱播",
           "region": "tw",
-          "tentative": false
+          "tentative": false,
+          "url": "https://www.disneyplus.com/explore/articles/twisted-wonderland"
         }
       ],
       "genres": [
@@ -361,7 +362,7 @@ window.ANIME_RADAR_DATA = {
       "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/206949-c5hfhixdgvy5.jpg",
       "accent": "#f15dbb",
       "siteUrl": "https://anilist.co/anime/206949",
-      "bahaSn": 48494,
+      "bahaSn": null,
       "bahaViews": "116.8萬",
       "ranks": {
         "baha": 4,
@@ -567,7 +568,7 @@ window.ANIME_RADAR_DATA = {
       "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/195604-lQpCzTziSA17.jpg",
       "accent": "#f1a143",
       "siteUrl": "https://anilist.co/anime/195604",
-      "bahaSn": 48440,
+      "bahaSn": null,
       "bahaViews": "93.3萬",
       "ranks": {
         "baha": 6,
@@ -637,7 +638,7 @@ window.ANIME_RADAR_DATA = {
       "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/207329-LxklpeDTlJew.jpg",
       "accent": "#f1e4c9",
       "siteUrl": "https://anilist.co/anime/207329",
-      "bahaSn": 48477,
+      "bahaSn": null,
       "bahaViews": "162.8萬",
       "ranks": {
         "baha": 2,
@@ -705,7 +706,7 @@ window.ANIME_RADAR_DATA = {
       "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/206401-sKPZQks8FxNL.jpg",
       "accent": "#f1d678",
       "siteUrl": "https://anilist.co/anime/206401",
-      "bahaSn": 48499,
+      "bahaSn": null,
       "bahaViews": "117.0萬",
       "ranks": {
         "baha": 3,
@@ -860,7 +861,8 @@ window.ANIME_RADAR_DATA = {
           "key": "max",
           "note": "HBO Max / Adult Swim 獨家",
           "region": "tw",
-          "tentative": false
+          "tentative": false,
+          "url": "https://www.hbomax.com/show/7479ef42-c1ac-4473-854e-5a5c35894e35"
         }
       ],
       "genres": [
@@ -903,7 +905,7 @@ window.ANIME_RADAR_DATA = {
       "releaseLabel": "",
       "twRelease": "",
       "jpRelease": "",
-      "epText": "全 12 話（HBO Max 同步）",
+      "epText": "全 12 話（本季完）",
       "episodes": 12,
       "nextAiringAt": null,
       "nextEpisode": null,
@@ -913,12 +915,6 @@ window.ANIME_RADAR_DATA = {
       "studio": "SANZIGEN",
       "agent": "Adult Swim / Warner Bros.",
       "platforms": [
-        {
-          "key": "max",
-          "note": "HBO Max / Adult Swim 同步",
-          "region": "tw",
-          "tentative": false
-        },
         {
           "key": "crunchyroll",
           "note": "國際同步（台灣依授權）",
@@ -933,17 +929,17 @@ window.ANIME_RADAR_DATA = {
         "超自然"
       ],
       "tags": [
-        "HBO Max 同步",
+        "Adult Swim 企劃",
         "熱血惡搞",
         "怪獸對決"
       ],
-      "buzz": "一隻熱血硬漢公雞單挑巨型鬼獸守護人類！Adult Swim 與 HBO Max 聯手引進的超狂話題動作番。",
+      "buzz": "一隻熱血硬漢公雞單挑巨型鬼獸守護人類！Adult Swim 聯手打造的超狂動作喜劇番。",
       "poster": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx179813-cLHpUPV1IiEm.jpg",
       "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/179813-RZI6o4qilPyH.jpg",
       "accent": "#e45d43",
       "siteUrl": "https://anilist.co/anime/179813",
       "bahaSn": null,
-      "bahaViews": "HBO Max 同步",
+      "bahaViews": "Adult Swim 話題作",
       "ranks": {
         "baha": null,
         "bili": 22,
@@ -981,7 +977,8 @@ window.ANIME_RADAR_DATA = {
           "key": "disney",
           "note": "全球獨家全集",
           "region": "tw",
-          "tentative": false
+          "tentative": false,
+          "url": "https://www.disneyplus.com/zh-tw/browse/entity-d45b72d4-3c8d-4961-960a-c0c182890189"
         }
       ],
       "genres": [
@@ -1045,7 +1042,8 @@ window.ANIME_RADAR_DATA = {
           "key": "disney",
           "note": "Disney+ 同步上架",
           "region": "tw",
-          "tentative": false
+          "tentative": false,
+          "url": "https://www.disneyplus.com/zh-tw/browse/entity-ac689bea-f955-4d95-8693-7b87b5a309cb"
         },
         {
           "key": "iqiyi",
@@ -1069,7 +1067,7 @@ window.ANIME_RADAR_DATA = {
       "banner": "",
       "accent": "#5dbbe4",
       "siteUrl": "https://anilist.co/anime/213657",
-      "bahaSn": 48458,
+      "bahaSn": null,
       "bahaViews": "113.4萬",
       "ranks": {
         "baha": 5,
@@ -1471,7 +1469,7 @@ window.ANIME_RADAR_DATA = {
       "banner": "",
       "accent": "#bbe4f1",
       "siteUrl": "https://anilist.co/anime/198727",
-      "bahaSn": 48470,
+      "bahaSn": null,
       "bahaViews": "72.2萬",
       "ranks": {
         "baha": 9,
@@ -1534,7 +1532,7 @@ window.ANIME_RADAR_DATA = {
       "banner": "",
       "accent": "#bbe45d",
       "siteUrl": "https://anilist.co/anime/202250",
-      "bahaSn": 48466,
+      "bahaSn": null,
       "bahaViews": "99.6萬",
       "ranks": {
         "baha": 7,
@@ -1597,7 +1595,7 @@ window.ANIME_RADAR_DATA = {
       "banner": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/211778-ZbXEhqfFkj62.jpg",
       "accent": "#5dbbf1",
       "siteUrl": "https://anilist.co/anime/211778",
-      "bahaSn": 48479,
+      "bahaSn": null,
       "bahaViews": "81.7萬",
       "ranks": {
         "baha": 13,
@@ -2285,7 +2283,7 @@ window.ANIME_RADAR_DATA = {
     {
       "id": 206874,
       "titleZh": "詭秘之主 無面人篇（第二季）",
-      "titleNative": "诡秘之主 无面人篇​",
+      "titleNative": "诡秘之主 无面人篇",
       "titleRomaji": "Guimi Zhi Zhu: Wu Mian Ren Pian",
       "category": "upcoming",
       "subStatus": "winter2027",
@@ -3366,7 +3364,8 @@ window.ANIME_RADAR_DATA = {
           "key": "max",
           "note": "HBO Max 串流上架",
           "region": "tw",
-          "tentative": false
+          "tentative": false,
+          "url": "https://www.hbomax.com/tw/en/movie/d7aa6310-18ca-4a72-b8c7-ac60cb4c6a24"
         }
       ],
       "genres": [
@@ -3634,7 +3633,8 @@ window.ANIME_RADAR_DATA = {
         {
           "key": "disney",
           "note": "TV 本篇獨佔可先補",
-          "region": "tw"
+          "region": "tw",
+          "url": "https://www.disneyplus.com/zh-tw/browse/entity-bb33d0c2-b077-4bc0-a549-d2ca27d4afa8"
         }
       ]
     },
@@ -3957,7 +3957,8 @@ window.ANIME_RADAR_DATA = {
         {
           "key": "disney",
           "note": "全系列可補",
-          "region": "tw"
+          "region": "tw",
+          "url": "https://www.disneyplus.com/zh-tw/browse/page-24c99c0f-cbdc-4841-9693-00b59d611f9e"
         },
         {
           "key": "baha",
@@ -4189,13 +4190,15 @@ window.ANIME_RADAR_DATA = {
           "key": "prime",
           "note": "S3 Part 1 搶先全集・Part 2 2027首播",
           "region": "tw",
-          "tentative": false
+          "tentative": false,
+          "url": "https://www.primevideo.com/detail/0T98QG55F0QH9IXUALGYLHGZUT"
         },
         {
           "key": "youtube",
           "note": "Vivziepop 官方頻道每週免費更新",
           "region": "tw",
-          "tentative": false
+          "tentative": false,
+          "url": "https://www.youtube.com/@SpindleHorse/videos"
         }
       ],
       "genres": [
@@ -4212,7 +4215,7 @@ window.ANIME_RADAR_DATA = {
       "poster": "https://static.tvmaze.com/uploads/images/original_untouched/515/1288260.jpg",
       "banner": "https://static.tvmaze.com/uploads/images/original_untouched/515/1288260.jpg",
       "accent": "#0f766e",
-      "siteUrl": "https://www.tvmaze.com/shows/52153/helluva-boss",
+      "siteUrl": "https://www.tvmaze.com/shows/45397/helluva-boss",
       "bahaViews": "YouTube 破億現象級",
       "ranks": {
         "baha": null,
@@ -4251,7 +4254,8 @@ window.ANIME_RADAR_DATA = {
           "key": "prime",
           "note": "全球獨家播映（S1–S2 熱播・S3 2027）",
           "region": "tw",
-          "tentative": false
+          "tentative": false,
+          "url": "https://www.primevideo.com/detail/0HZWTBZYQQXYW48YBANMDM2MZE"
         }
       ],
       "genres": [
@@ -4268,7 +4272,7 @@ window.ANIME_RADAR_DATA = {
       "poster": "https://static.tvmaze.com/uploads/images/original_untouched/594/1487307.jpg",
       "banner": "https://static.tvmaze.com/uploads/images/original_untouched/594/1487307.jpg",
       "accent": "#0891b2",
-      "siteUrl": "https://www.tvmaze.com/shows/65258/hazbin-hotel",
+      "siteUrl": "https://www.tvmaze.com/shows/43094/hazbin-hotel",
       "bahaViews": "Prime 全球動畫冠軍",
       "ranks": {
         "baha": null,
@@ -4308,7 +4312,8 @@ window.ANIME_RADAR_DATA = {
           "key": "disney",
           "note": "4K 隨時重溫（中文／原音雙配音）",
           "region": "tw",
-          "tentative": false
+          "tentative": false,
+          "url": "https://www.disneyplus.com/browse/entity-ce1ccdca-f468-4960-b67c-026b01ba42ab"
         }
       ],
       "genres": [
@@ -4371,13 +4376,15 @@ window.ANIME_RADAR_DATA = {
           "key": "youtube",
           "note": "GLITCH 官方頻道免費同步",
           "region": "tw",
-          "tentative": false
+          "tentative": false,
+          "url": "https://www.youtube.com/@GLITCH/playlists"
         },
         {
           "key": "netflix",
           "note": "繁中字幕同步上架",
           "region": "tw",
-          "tentative": false
+          "tentative": false,
+          "url": "https://www.netflix.com/tw/title/81936142"
         }
       ],
       "genres": [
@@ -4394,7 +4401,7 @@ window.ANIME_RADAR_DATA = {
       "poster": "https://static.tvmaze.com/uploads/images/original_untouched/483/1207540.jpg",
       "banner": "https://static.tvmaze.com/uploads/images/original_untouched/483/1207540.jpg",
       "accent": "#0891b2",
-      "siteUrl": "https://www.tvmaze.com/shows/72393/the-amazing-digital-circus",
+      "siteUrl": "https://www.tvmaze.com/shows/72128/the-amazing-digital-circus",
       "bahaViews": "YouTube 單集破 3 億",
       "ranks": {
         "baha": null,
@@ -4494,7 +4501,8 @@ window.ANIME_RADAR_DATA = {
           "key": "prime",
           "note": "全球獨家（S1–S3 全集・S4 2027）",
           "region": "tw",
-          "tentative": false
+          "tentative": false,
+          "url": "https://www.primevideo.com/detail/0K677J96WQ96K6UY6BL15O70CO"
         }
       ],
       "genres": [
@@ -4511,7 +4519,7 @@ window.ANIME_RADAR_DATA = {
       "poster": "https://static.tvmaze.com/uploads/images/original_untouched/618/1545777.jpg",
       "banner": "https://static.tvmaze.com/uploads/images/original_untouched/618/1545777.jpg",
       "accent": "#0284c7",
-      "siteUrl": "https://www.tvmaze.com/shows/37096/invincible",
+      "siteUrl": "https://www.tvmaze.com/shows/37196/invincible",
       "bahaViews": "IMDb 8.7 高分",
       "ranks": {
         "baha": null,
@@ -4549,7 +4557,8 @@ window.ANIME_RADAR_DATA = {
           "key": "netflix",
           "note": "全球獨家全 2 季完結",
           "region": "tw",
-          "tentative": false
+          "tentative": false,
+          "url": "https://www.netflix.com/tw/title/81435684"
         }
       ],
       "genres": [
@@ -4566,7 +4575,7 @@ window.ANIME_RADAR_DATA = {
       "poster": "https://static.tvmaze.com/uploads/images/original_untouched/536/1340287.jpg",
       "banner": "https://static.tvmaze.com/uploads/images/original_untouched/536/1340287.jpg",
       "accent": "#0f766e",
-      "siteUrl": "https://www.tvmaze.com/shows/47564/arcane",
+      "siteUrl": "https://www.tvmaze.com/shows/55138/arcane-league-of-legends",
       "bahaViews": "IMDb 9.0 封神",
       "ranks": {
         "baha": null,
@@ -4604,13 +4613,15 @@ window.ANIME_RADAR_DATA = {
           "key": "max",
           "note": "HBO Max / Adult Swim 完整收錄",
           "region": "tw",
-          "tentative": false
+          "tentative": false,
+          "url": "https://www.hbomax.com/show/ab553cdc-e15d-4597-b65f-bec9201fd2dd"
         },
         {
           "key": "netflix",
           "note": "台灣多季上架",
           "region": "tw",
-          "tentative": false
+          "tentative": false,
+          "url": "https://www.netflix.com/tw/title/80014749"
         }
       ],
       "genres": [
@@ -4665,7 +4676,8 @@ window.ANIME_RADAR_DATA = {
           "key": "disney",
           "note": "4K 串流熱播中",
           "region": "tw",
-          "tentative": false
+          "tentative": false,
+          "url": "https://www.disneyplus.com/zh-tw/browse/entity-8f08a8df-8b2f-49e1-9130-1e842b90f185"
         }
       ],
       "genres": [
@@ -4720,7 +4732,8 @@ window.ANIME_RADAR_DATA = {
           "key": "disney",
           "note": "4K 串流上線",
           "region": "tw",
-          "tentative": false
+          "tentative": false,
+          "url": "https://www.disneyplus.com/zh-tw/browse/entity-f6174ebf-cb92-453c-a52b-62bb3576e402"
         }
       ],
       "genres": [
@@ -4775,13 +4788,15 @@ window.ANIME_RADAR_DATA = {
           "key": "youtube",
           "note": "GLITCH 官方頻道免費全 8 集",
           "region": "tw",
-          "tentative": false
+          "tentative": false,
+          "url": "https://www.youtube.com/@GLITCH/playlists"
         },
         {
           "key": "prime",
           "note": "Prime Video 同步上架",
           "region": "tw",
-          "tentative": false
+          "tentative": false,
+          "url": "https://www.primevideo.com/detail/0TRPRMJ9KRIKI3KWWIY11K17DL"
         }
       ],
       "genres": [
