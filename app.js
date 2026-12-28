@@ -5,10 +5,99 @@
   if (!DATA || !Array.isArray(DATA.items)) return;
 
   const STORAGE_WATCHLIST = "anime_radar_watchlist_v1";
-  const STORAGE_LIVE_CACHE = "anime_radar_live_cache_v4";
+  const STORAGE_LIVE_CACHE = "anime_radar_live_cache_v5";
   const STORAGE_THEME = "anime_radar_theme";
+  const STORAGE_STYLE = "anime_radar_style";
   const STORAGE_INCLUDE_JP = "anime_radar_include_jp";
   const REGION_LABEL = { tw: "台灣可看", intl: "依地區授權", jp: "日本限定" };
+
+  const STYLE_THEMES = [
+    {
+      key: "frieren",
+      name: "芙莉蓮",
+      sub: "蒼月草藍・精靈法杖金",
+      avatar: "./assets/avatar_frieren.jpg",
+      brandAvatar: "./assets/avatar_frieren.jpg",
+      c1: "#4a78d6",
+      c2: "#c6973f",
+      darkBg: "#0f121e",
+      greet: (next, name, airing) =>
+        next
+          ? `再等 ${next.d} 天《${name}》就開播了。對精靈來說只是彈指一瞬呢 ✦`
+          : `目前 ${airing} 部每週更新中，慢慢享受追番的旅程吧 ✦`,
+    },
+    {
+      key: "murderdrones",
+      name: "殺戮無人機",
+      sub: "J & V・警告霓虹黃機甲",
+      avatar: "./assets/avatar_md.jpg",
+      brandAvatar: "./assets/avatar_md.jpg",
+      c1: "#eab308",
+      c2: "#e11d48",
+      darkBg: "#0c0d11",
+      greet: (next, name, airing) =>
+        next
+          ? `[JCJenson] 掃描完成！距離《${name}》上線剩 ${next.d} 天，${airing} 部熱播中 ◈`
+          : `[JCJenson] 目前 ${airing} 部任務熱播中，隨時待命 ◈`,
+    },
+    {
+      key: "miku",
+      name: "初音未來",
+      sub: "經典青綠・雙馬尾粉",
+      avatar: "./assets/mascot_happy.jpg",
+      brandAvatar: "./assets/mascot.jpg",
+      c1: "#39c5bb",
+      c2: "#e4489a",
+      darkBg: "#0c1315",
+      greet: (next, name, airing) =>
+        next
+          ? `${next.d} 天後《${name}》開播！目前 ${airing} 部每週更新中 ♪`
+          : `目前 ${airing} 部每週更新中，今天也一起追番吧 ♪`,
+    },
+    {
+      key: "stickman",
+      name: "火柴人",
+      sub: "手繪筆記本・五色動作風",
+      avatar: "./assets/avatar_stickman.svg",
+      brandAvatar: "./assets/avatar_stickman.svg",
+      c1: "#f97316",
+      c2: "#2563eb",
+      darkBg: "#131418",
+      greet: (next, name, airing) =>
+        next
+          ? `衝啊！還有 ${next.d} 天《${name}》就開播，${airing} 部每週熱播中 ✎`
+          : `動畫開打！目前 ${airing} 部每週熱播中 ✎`,
+    },
+    {
+      key: "minecraft",
+      name: "麥塊",
+      sub: "草方塊綠・鑽石像素風",
+      avatar: "./assets/avatar_minecraft.svg",
+      brandAvatar: "./assets/avatar_minecraft.svg",
+      c1: "#4ea832",
+      c2: "#22d3ee",
+      darkBg: "#111513",
+      greet: (next, name, airing) =>
+        next
+          ? `挖到新番礦脈！${next.d} 天後《${name}》開播，${airing} 部更新中 ⛏`
+          : `裝備齊全！目前 ${airing} 部每週更新中 ⛏`,
+    },
+    {
+      key: "madoka",
+      name: "魔法少女小圓",
+      sub: "圓神櫻花粉・靈魂寶石紫",
+      avatar: "./assets/avatar_madoka.jpg",
+      brandAvatar: "./assets/avatar_madoka.jpg",
+      c1: "#ec4899",
+      c2: "#7c3aed",
+      darkBg: "#120c1a",
+      greet: (next, name, airing) =>
+        next
+          ? `和我一起期待吧！${next.d} 天後《${name}》開播，${airing} 部熱播中 ✧`
+          : `願這份追番清單帶來希望！目前 ${airing} 部熱播中 ✧`,
+    },
+  ];
+  const STYLE_MAP = Object.fromEntries(STYLE_THEMES.map((s) => [s.key, s]));
   const LIVE_CACHE_TTL_MS = 30 * 60 * 1000;
 
   const WEEKDAY_NAMES = ["", "週一", "週二", "週三", "週四", "週五", "週六", "週日"];
@@ -164,18 +253,73 @@
     return (item.platforms || []).some((p) => p.key === key && platformVisible(p));
   }
 
+  function getStyleMeta(key) {
+    return STYLE_MAP[key] || STYLE_MAP.frieren;
+  }
+
   function applyTheme(theme, persist) {
     document.documentElement.setAttribute("data-theme", theme);
     const label = $("#themeLabel");
     if (label) label.textContent = theme === "dark" ? "淺色" : "深色";
+    const style = getStyleMeta(document.documentElement.getAttribute("data-style") || "frieren");
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "dark" ? "#0c1315" : "#39c5bb");
+    if (meta) meta.setAttribute("content", theme === "dark" ? style.darkBg : style.c1);
     if (persist) {
       try { localStorage.setItem(STORAGE_THEME, theme); } catch {}
     }
   }
 
-  function renderMikuBubble() {
+  function renderStyleGrid() {
+    const activeKey = document.documentElement.getAttribute("data-style") || "frieren";
+    const grid = $("#styleGrid");
+    if (!grid) return;
+    grid.innerHTML = STYLE_THEMES.map((s) => `
+      <button type="button" class="style-opt ${s.key === activeKey ? "is-active" : ""}" data-style-pick="${s.key}" style="--opt-c1:${s.c1}" role="menuitemradio" aria-checked="${s.key === activeKey}">
+        <img class="style-opt-avatar" src="${s.avatar}" alt="${escapeHtml(s.name)}" />
+        <div class="style-opt-meta">
+          <div class="style-opt-name">${escapeHtml(s.name)}</div>
+          <div class="style-opt-sub">${escapeHtml(s.sub)}</div>
+          <div class="style-swatches">
+            <span style="background:${s.c1}"></span>
+            <span style="background:${s.c2}"></span>
+          </div>
+        </div>
+      </button>
+    `).join("");
+  }
+
+  function applyStyle(styleKey, persist) {
+    const style = getStyleMeta(styleKey);
+    document.documentElement.setAttribute("data-style", style.key);
+    const lbl = $("#styleLabel");
+    if (lbl) lbl.textContent = style.name;
+    const brandImg = $("#brandAvatarImg");
+    if (brandImg) brandImg.src = style.brandAvatar;
+    const mascotImg = $("#mascotAvatarImg");
+    if (mascotImg) {
+      mascotImg.src = style.avatar;
+      mascotImg.alt = `${style.name}小幫手`;
+    }
+    const mode = document.documentElement.getAttribute("data-theme") || "light";
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", mode === "dark" ? style.darkBg : style.c1);
+    if (persist) {
+      try { localStorage.setItem(STORAGE_STYLE, style.key); } catch {}
+    }
+    renderStyleGrid();
+    renderMascotBubble();
+  }
+
+  function toggleStyleMenu(forceOpen) {
+    const menu = $("#styleMenu");
+    const btn = $("#styleBtn");
+    if (!menu || !btn) return;
+    const open = typeof forceOpen === "boolean" ? forceOpen : menu.hidden;
+    menu.hidden = !open;
+    btn.setAttribute("aria-expanded", String(open));
+  }
+
+  function renderMascotBubble() {
     const next = state.items
       .filter((x) => x.category === "upcoming" && !x.dateApprox)
       .map((x) => ({ x, d: daysUntil(x.releaseDate) }))
@@ -183,9 +327,9 @@
       .sort((a, b) => a.d - b.d)[0];
     const airing = state.items.filter((x) => x.category === "onair" && x.subStatus === "airing").length;
     const name = next ? next.x.titleZh.replace(/（.*?）/g, "") : "";
-    $("#mikuBubble").textContent = next
-      ? `${next.d} 天後《${name}》開播！目前 ${airing} 部每週更新中 ♪`
-      : `目前 ${airing} 部每週更新中，一起追番吧 ♪`;
+    const style = getStyleMeta(document.documentElement.getAttribute("data-style") || "frieren");
+    const bubble = $("#mascotBubble");
+    if (bubble) bubble.textContent = style.greet(next, name, airing);
   }
 
   function getPlatformUrl(platformKey, item) {
@@ -307,8 +451,9 @@
           ? `<span class="pill-badge pill-movie-tw">${escapeHtml(cd.text)}台灣上映</span>`
           : `<span class="pill-badge pill-movie-jp">日本 ${escapeHtml(item.jpRelease.replace("日本 ", "").replace(" 上映", ""))}</span>`;
     } else if (item.category === "western") {
+      const favLabel = item.id === 900011 ? "★ 易軒＆喬喬最愛" : "★ 易軒最愛";
       topBadgeHtml = item.yixuanPick
-        ? `<span class="pill-badge pill-yixuan">★ 易軒最愛</span>`
+        ? `<span class="pill-badge pill-yixuan">${favLabel}</span>`
         : `<span class="pill-badge pill-western">${item.subStatus === "pixar_family" ? "皮克斯・院線" : "歐美獨立／影集"}</span>`;
     }
 
@@ -1113,8 +1258,8 @@
     $("#seasonBadge").textContent = DATA.seasonLabel;
     $("#dataNote").textContent = DATA.dataNote || "";
     $("#includeJpToggle").checked = state.includeJp;
+    applyStyle(document.documentElement.getAttribute("data-style") || "frieren", false);
     applyTheme(document.documentElement.getAttribute("data-theme") || "light", false);
-    renderMikuBubble();
 
     const d = new Date();
     const days = ["日", "一", "二", "三", "四", "五", "六"];
@@ -1124,6 +1269,19 @@
 
   function bindEvents() {
     document.addEventListener("click", (e) => {
+      const stylePick = e.target.closest("[data-style-pick]");
+      if (stylePick) {
+        const key = stylePick.dataset.stylePick;
+        applyStyle(key, true);
+        toggleStyleMenu(false);
+        showToast(`已切換「${getStyleMeta(key).name}」風格`);
+        return;
+      }
+
+      if (!e.target.closest("#styleMenu") && !e.target.closest("#styleBtn")) {
+        toggleStyleMenu(false);
+      }
+
       const starBtn = e.target.closest("[data-star]");
       if (starBtn) {
         toggleWatchlist(Number(starBtn.dataset.star), e);
@@ -1185,6 +1343,7 @@
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
+        toggleStyleMenu(false);
         closeModals();
         return;
       }
@@ -1313,6 +1472,11 @@
     });
 
     $("#syncBtn").addEventListener("click", () => syncLiveFromAniList(true));
+
+    $("#styleBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleStyleMenu();
+    });
 
     $("#themeBtn").addEventListener("click", () => {
       const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";

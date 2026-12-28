@@ -1,6 +1,6 @@
-// Anime Radar v4 (Miku Edition) — audited data snapshot 2026-12-28
+// Anime Radar v5 (6-Style Edition: Frieren Default, Murder Drones, Miku, Stickman, Minecraft, Madoka)
 window.ANIME_RADAR_DATA = {
-  "generatedAt": "2026-12-28T13:30:00+08:00",
+  "generatedAt": "2026-12-28T13:35:00+08:00",
   "seasonLabel": "2026 秋末 → 2027 1 月冬番交接期",
   "platforms": [
     {
@@ -4219,9 +4219,9 @@ window.ANIME_RADAR_DATA = {
       "bahaViews": "YouTube 破億現象級",
       "ranks": {
         "baha": null,
-        "bili": 3,
-        "ptt": 4,
-        "dcard": 3,
+        "bili": 4,
+        "ptt": 5,
+        "dcard": 4,
         "jp": null
       },
       "heat": 96.5,
@@ -4275,9 +4275,9 @@ window.ANIME_RADAR_DATA = {
       "bahaViews": "Prime 全球動畫冠軍",
       "ranks": {
         "baha": null,
-        "bili": 2,
-        "ptt": 3,
-        "dcard": 2,
+        "bili": 3,
+        "ptt": 4,
+        "dcard": 3,
         "jp": null
       },
       "heat": 95.8,
@@ -4338,9 +4338,9 @@ window.ANIME_RADAR_DATA = {
       "bahaViews": "IMDb 8.4 殿堂神作",
       "ranks": {
         "baha": null,
-        "bili": 1,
-        "ptt": 5,
-        "dcard": 1,
+        "bili": 2,
+        "ptt": 6,
+        "dcard": 2,
         "jp": null
       },
       "heat": 95.2,
@@ -4400,9 +4400,9 @@ window.ANIME_RADAR_DATA = {
       "bahaViews": "YouTube 單集破 3 億",
       "ranks": {
         "baha": null,
-        "bili": 4,
-        "ptt": 7,
-        "dcard": 5,
+        "bili": 5,
+        "ptt": 8,
+        "dcard": 6,
         "jp": null
       },
       "heat": 89.4,
@@ -4461,9 +4461,9 @@ window.ANIME_RADAR_DATA = {
       "bahaViews": "全球期待度冠軍",
       "ranks": {
         "baha": null,
-        "bili": 5,
-        "ptt": 2,
-        "dcard": 4,
+        "bili": 6,
+        "ptt": 3,
+        "dcard": 5,
         "jp": null
       },
       "heat": 91.2,
@@ -4516,9 +4516,9 @@ window.ANIME_RADAR_DATA = {
       "bahaViews": "IMDb 8.7 高分",
       "ranks": {
         "baha": null,
-        "bili": 8,
-        "ptt": 6,
-        "dcard": 9,
+        "bili": 9,
+        "ptt": 7,
+        "dcard": 10,
         "jp": null
       },
       "heat": 86.4,
@@ -4571,9 +4571,9 @@ window.ANIME_RADAR_DATA = {
       "bahaViews": "IMDb 9.0 封神",
       "ranks": {
         "baha": null,
-        "bili": 6,
+        "bili": 7,
         "ptt": 1,
-        "dcard": 6,
+        "dcard": 7,
         "jp": null
       },
       "heat": 90.8,
@@ -4632,9 +4632,9 @@ window.ANIME_RADAR_DATA = {
       "bahaViews": "IMDb 9.1 經典",
       "ranks": {
         "baha": null,
-        "bili": 7,
-        "ptt": 8,
-        "dcard": 8,
+        "bili": 8,
+        "ptt": 9,
+        "dcard": 9,
         "jp": null
       },
       "heat": 87.6,
@@ -4687,9 +4687,9 @@ window.ANIME_RADAR_DATA = {
       "bahaViews": "Disney+ 熱門榜前茅",
       "ranks": {
         "baha": null,
-        "bili": 9,
-        "ptt": 9,
-        "dcard": 7,
+        "bili": 10,
+        "ptt": 10,
+        "dcard": 8,
         "jp": null
       },
       "heat": 84.8,
@@ -4742,13 +4742,75 @@ window.ANIME_RADAR_DATA = {
       "bahaViews": "皮克斯話題新作",
       "ranks": {
         "baha": null,
-        "bili": 10,
-        "ptt": 10,
-        "dcard": 10,
+        "bili": 11,
+        "ptt": 11,
+        "dcard": 11,
         "jp": null
       },
       "heat": 82.0,
       "hero": false
+    },
+    {
+      "id": 900011,
+      "skipAniListSync": true,
+      "yixuanPick": true,
+      "titleZh": "殺戮無人機（Murder Drones）",
+      "titleNative": "Murder Drones",
+      "titleRomaji": "Murder Drones",
+      "category": "western",
+      "subStatus": "indie_adult",
+      "weekday": 0,
+      "releaseDate": "2024-08-23",
+      "releaseLabel": "全 8 集完結（YouTube / Prime Video 熱播）",
+      "twRelease": "YouTube 官方免費全集・Prime Video 同步上架",
+      "jpRelease": "Glitch Productions 獨立 3D 動畫代表作",
+      "epText": "全 8 集完結（J / V / N / Uzi）",
+      "episodes": 8,
+      "score": 86,
+      "popularity": 158000,
+      "trending": 94,
+      "studio": "Glitch Productions / Liam Vickers",
+      "agent": "YouTube / Amazon Prime Video",
+      "platforms": [
+        {
+          "key": "youtube",
+          "note": "GLITCH 官方頻道免費全 8 集",
+          "region": "tw",
+          "tentative": false
+        },
+        {
+          "key": "prime",
+          "note": "Prime Video 同步上架",
+          "region": "tw",
+          "tentative": false
+        }
+      ],
+      "genres": [
+        "科幻動作",
+        "黑色喜劇",
+        "末日懸疑"
+      ],
+      "tags": [
+        "★ 易軒＆喬喬最愛",
+        "Glitch 神作",
+        "J & V 人氣爆棚"
+      ],
+      "buzz": "易軒與喬喬同時超愛的 Glitch Productions 獨立 3D 動畫神作！在冰封外星銅九星上，工蜂機器人 Uzi 與解體無人機 N、V、J 展開超高速作畫戰鬥與黑色幽默冒險。",
+      "poster": "https://static.tvmaze.com/uploads/images/original_untouched/432/1080092.jpg",
+      "banner": "https://static.tvmaze.com/uploads/images/original_untouched/432/1080092.jpg",
+      "accent": "#eab308",
+      "siteUrl": "https://www.tvmaze.com/shows/65399/murder-drones",
+      "bahaViews": "YouTube 單集破 6000 萬",
+      "ranks": {
+        "baha": null,
+        "bili": 1,
+        "ptt": 2,
+        "dcard": 1,
+        "jp": null
+      },
+      "heat": 96.8,
+      "hero": false,
+      "heroBadge": "★ 易軒＆喬喬最愛 · Murder Drones"
     }
   ],
   "dataNote": "各社群名次為編輯整理之熱度指標（非官方即時數據）；串流片庫依平台授權可能異動，請以平台頁面為準。"

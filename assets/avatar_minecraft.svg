@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <!-- Sky backdrop -->
+  <rect width="16" height="16" fill="#7dd3fc"/>
+  <rect x="1" y="1" width="4" height="2" fill="#e0f2fe"/>
+  <rect x="11" y="2" width="3" height="1" fill="#e0f2fe"/>
+  <!-- Pixel Grass Block (iconic voxel block) -->
+  <rect x="2" y="4" width="12" height="10" fill="#7c5333"/>
+  <!-- Dirt speckles -->
+  <rect x="3" y="9" width="2" height="2" fill="#634026"/>
+  <rect x="8" y="11" width="2" height="2" fill="#634026"/>
+  <rect x="11" y="9" width="2" height="1" fill="#9a6b44"/>
+  <rect x="5" y="12" width="2" height="1" fill="#9a6b44"/>
+  <rect x="10" y="12" width="2" height="1" fill="#52351e"/>
+  <rect x="4" y="10" width="1" height="1" fill="#475569"/>
+  <!-- Grass top layer & overhang pixels -->
+  <rect x="2" y="4" width="12" height="3" fill="#4ea832"/>
+  <rect x="2" y="4" width="12" height="1" fill="#6fd14f"/>
+  <rect x="3" y="7" width="2" height="1" fill="#4ea832"/>
+  <rect x="6" y="7" width="3" height="2" fill="#4ea832"/>
+  <rect x="10" y="7" width="2" height="1" fill="#4ea832"/>
+  <rect x="12" y="7" width="2" height="2" fill="#3a8522"/>
+  <rect x="4" y="5" width="2" height="1" fill="#3a8522"/>
+  <rect x="9" y="5" width="2" height="1" fill="#6fd14f"/>
+  <!-- Glowing Diamond Ore gem embedded in center-right -->
+  <rect x="7" y="10" width="2" height="2" fill="#22d3ee"/>
+  <rect x="7" y="10" width="1" height="1" fill="#cffafe"/>
+  <!-- Crisp pixel border -->
+  <path d="M2 4h12v10H2z" fill="none" stroke="#1e293b" stroke-width="0.6"/>
+</svg>
