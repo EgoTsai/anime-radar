@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%230f766e'/><stop offset='1' stop-color='%230891b2'/></linearGradient></defs><rect width='64' height='64' rx='16' fill='url(%23g)'/><path d='M36 12L17 36h13l-2 16 19-24H34l2-16z' fill='%23ffffff'/></svg>" />
-  <link rel="stylesheet" href="./styles.css?v=2" />
+  <link rel="stylesheet" href="./styles.css?v=3" />
 </head>
 <body>
   <!-- Sticky Top Navigation (Nordic Frosted White) -->
@@ -33,6 +33,7 @@
         <button class="nav-tab" data-tab="onair">On 檔 <span class="tab-count" id="countOnair">0</span></button>
         <button class="nav-tab" data-tab="upcoming">準備上映 <span class="tab-count" id="countUpcoming">0</span></button>
         <button class="nav-tab" data-tab="movie">劇場版 <span class="tab-count" id="countMovie">0</span></button>
+        <button class="nav-tab" data-tab="western">歐美精選 <span class="tab-count" id="countWestern">0</span></button>
         <button class="nav-tab" data-tab="rankings">各平台熱榜</button>
       </nav>
 
@@ -67,9 +68,10 @@
       <div class="mobile-nav" id="mobileNav" aria-label="行動版導覽">
         <button class="nav-tab is-active" data-tab="overview">總覽</button>
         <button class="nav-tab" data-tab="onair">On 檔</button>
-        <button class="nav-tab" data-tab="upcoming">準備上映</button>
+        <button class="nav-tab" data-tab="upcoming">上映</button>
         <button class="nav-tab" data-tab="movie">劇場版</button>
-        <button class="nav-tab" data-tab="rankings">各平台熱榜</button>
+        <button class="nav-tab" data-tab="western">歐美精選</button>
+        <button class="nav-tab" data-tab="rankings">熱榜</button>
       </div>
     </div>
   </header>
@@ -193,6 +195,18 @@
           </div>
           <div class="poster-grid poster-grid-5" id="overviewOnairGrid"></div>
         </div>
+
+        <!-- Preview Strip 4: Western & Yixuan's Favorites -->
+        <div class="preview-block">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">歐美動畫精選 · 易軒最愛＆獨立／皮克斯強檔</h2>
+              <p class="section-sub">置頂收錄《極惡老大 S3》《地獄旅館 S3》《可可夜總會》與熱門歐美動畫</p>
+            </div>
+            <button type="button" class="link-btn" data-jump="western">查看全部歐美精選 →</button>
+          </div>
+          <div class="poster-grid poster-grid-5" id="overviewWesternGrid"></div>
+        </div>
       </div>
     </section>
 
@@ -288,7 +302,35 @@
       <div class="poster-grid" id="movieGrid"></div>
     </section>
 
-    <!-- VIEW 5: MULTI-PLATFORM RANKINGS -->
+    <!-- VIEW 5: WESTERN & YIXUAN'S FAVORITES -->
+    <section id="view-western" class="view-section" hidden>
+      <div class="view-banner">
+        <h1 class="view-title">歐美動畫精選 · 易軒最愛專區</h1>
+        <p class="view-sub">特別收錄易軒喜歡的《極惡老大 S3》《地獄旅館 S3》《可可夜總會》，以及同風格歐美獨立動畫與皮克斯／迪士尼強檔</p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-group" id="westernFilters">
+          <button class="filter-pill is-active" data-val="all">全部歐美精選</button>
+          <button class="filter-pill" data-val="yixuan">★ 易軒最愛</button>
+          <button class="filter-pill" data-val="indie_adult">獨立＆暗黑喜劇動畫</button>
+          <button class="filter-pill" data-val="pixar_family">皮克斯・迪士尼・院線</button>
+        </div>
+
+        <div class="sort-wrap">
+          <label for="westernSort">排序</label>
+          <select id="westernSort" class="select-input">
+            <option value="yixuan_first">易軒最愛置頂</option>
+            <option value="score">評價分數最高</option>
+            <option value="heat">全網綜合熱度</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="poster-grid" id="westernGrid"></div>
+    </section>
+
+    <!-- VIEW 6: MULTI-PLATFORM RANKINGS -->
     <section id="view-rankings" class="view-section" hidden>
       <div class="view-banner">
         <h1 class="view-title">各平台即時熱榜</h1>
@@ -303,6 +345,7 @@
           <button class="filter-pill" data-val="onair">On 檔</button>
           <button class="filter-pill" data-val="upcoming">即將開播</button>
           <button class="filter-pill" data-val="movie">劇場版</button>
+          <button class="filter-pill" data-val="western">歐美精選</button>
         </div>
         <div class="rank-note" id="rankingSourceNote">綜合跨台日中五平台熱度與口碑加權排序</div>
       </div>
@@ -348,7 +391,7 @@
   <!-- Toast notification -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="./data/anime_data.js?v=2"></script>
-  <script src="./app.js?v=2"></script>
+  <script src="./data/anime_data.js?v=3"></script>
+  <script src="./app.js?v=3"></script>
 </body>
 </html>

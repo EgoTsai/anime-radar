@@ -5,7 +5,7 @@
   if (!DATA || !Array.isArray(DATA.items)) return;
 
   const STORAGE_WATCHLIST = "anime_radar_watchlist_v1";
-  const STORAGE_LIVE_CACHE = "anime_radar_live_cache_v2";
+  const STORAGE_LIVE_CACHE = "anime_radar_live_cache_v3";
   const LIVE_CACHE_TTL_MS = 30 * 60 * 1000;
 
   const WEEKDAY_NAMES = ["", "週一", "週二", "週三", "週四", "週五", "週六", "週日"];
@@ -37,6 +37,8 @@
     upcomingSort: "date",
     movieStatus: "all",
     movieSort: "tw_first",
+    westernFilter: "all",
+    westernSort: "yixuan_first",
     rankingSource: "all",
     rankingScope: "all",
     watchlist: loadWatchlist(),
@@ -168,6 +170,8 @@
         return `https://www.iq.com/search?query=${qZh}`;
       case "bilibili":
         return `https://search.bilibili.com/all?keyword=${qZh}`;
+      case "youtube":
+        return `https://www.youtube.com/results?search_query=${qEn}+official`;
       case "theater":
         return `https://www.google.com/search?q=${qZh}+%E5%8F%B0%E7%81%A3%E4%B8%8A%E6%98%A0+%E6%99%82%E5%88%BB%E8%A1%A8`;
       default:
@@ -181,9 +185,9 @@
     return [
       { label: "PTT C_Chat 討論", url: `https://www.google.com/search?q=site:ptt.cc/bbs/C_Chat+${qZh}` },
       { label: "Dcard 動漫版", url: `https://www.dcard.tw/search?query=${qZh}&forum=acg` },
-      { label: "YouTube 官方 PV", url: `https://www.youtube.com/results?search_query=${qJp}+PV` },
+      { label: item.category === "western" ? "YouTube 官方頻道／預告" : "YouTube 官方 PV", url: `https://www.youtube.com/results?search_query=${qJp}+${item.category === "western" ? "trailer" : "PV"}` },
       { label: "Bilibili 評論區", url: `https://search.bilibili.com/all?keyword=${qZh}` },
-      { label: "AniList 資料頁", url: item.siteUrl },
+      { label: item.category === "western" ? "詳細資料頁" : "AniList 資料頁", url: item.siteUrl },
     ];
   }
 
@@ -207,7 +211,7 @@
   // ========================= STREAMING FILTER BAR =========================
   function renderStreamBar() {
     const baseItems =
-      state.tab === "onair" || state.tab === "upcoming" || state.tab === "movie"
+      state.tab === "onair" || state.tab === "upcoming" || state.tab === "movie" || state.tab === "western"
         ? state.items.filter((x) => x.category === state.tab)
         : state.items;
 
@@ -259,13 +263,19 @@
         : item.subStatus === "tw_soon"
           ? `<span class="pill-badge pill-movie-tw">${escapeHtml(cd.text)}台灣上映</span>`
           : `<span class="pill-badge pill-movie-jp">日本 ${escapeHtml(item.jpRelease.replace("日本 ", "").replace(" 上映", ""))}</span>`;
+    } else if (item.category === "western") {
+      topBadgeHtml = item.yixuanPick
+        ? `<span class="pill-badge pill-yixuan">★ 易軒最愛</span>`
+        : `<span class="pill-badge pill-western">${item.subStatus === "pixar_family" ? "皮克斯・院線" : "歐美獨立／影集"}</span>`;
     }
 
     const coverLeft = item.category === "onair"
       ? (item.bahaViews && !/獨佔|獨家|同步/.test(item.bahaViews) ? `巴哈 ${item.bahaViews}` : item.epText)
       : item.category === "upcoming"
         ? (item.releaseLabel || item.releaseDate)
-        : (item.twRelease || item.jpRelease);
+        : item.category === "western"
+          ? (item.epText || item.releaseLabel)
+          : (item.twRelease || item.jpRelease);
 
     const scoreHtml = item.score
       ? `<span class="cover-score">★ ${(item.score / 10).toFixed(1)}</span>`
@@ -505,6 +515,12 @@
       .sort((a, b) => b.heat - a.heat)
       .slice(0, 5);
     $("#overviewOnairGrid").innerHTML = topOnair.map((x) => createCardHtml(x)).join("");
+
+    const topWestern = state.items
+      .filter((x) => x.category === "western")
+      .sort((a, b) => (b.yixuanPick ? 1 : 0) - (a.yixuanPick ? 1 : 0) || b.heat - a.heat)
+      .slice(0, 5);
+    $("#overviewWesternGrid").innerHTML = topWestern.map((x) => createCardHtml(x)).join("");
   }
 
   // ========================= ON-AIR VIEW =========================
@@ -575,6 +591,27 @@
       : `<div class="empty-state" style="grid-column:1/-1">此串流平台目前沒有符合的劇場版電影，請切換「全部平台」瀏覽完整片單。</div>`;
   }
 
+  // ========================= WESTERN & YIXUAN VIEW =========================
+  function renderWestern() {
+    let list = state.items.filter((x) => x.category === "western" && hasPlatform(x, state.streamFilter));
+    if (state.westernFilter === "yixuan") {
+      list = list.filter((x) => x.yixuanPick);
+    } else if (state.westernFilter !== "all") {
+      list = list.filter((x) => x.subStatus === state.westernFilter);
+    }
+
+    list.sort((a, b) => {
+      if (state.westernSort === "score") return (b.score || 0) - (a.score || 0);
+      if (state.westernSort === "heat") return b.heat - a.heat;
+      const yp = (b.yixuanPick ? 1 : 0) - (a.yixuanPick ? 1 : 0);
+      return yp !== 0 ? yp : b.heat - a.heat;
+    });
+
+    $("#westernGrid").innerHTML = list.length
+      ? list.map((x) => createCardHtml(x)).join("")
+      : `<div class="empty-state" style="grid-column:1/-1">此串流平台目前沒有符合的歐美動畫，請切換「全部平台」查看全部。</div>`;
+  }
+
   // ========================= RANKINGS VIEW =========================
   function renderPlatformTabs() {
     $("#platformTabs").innerHTML = DATA.sources
@@ -615,7 +652,7 @@
     }
 
     const topList = list.slice(0, 20);
-    const catNames = { onair: "On 檔", upcoming: "即將開播", movie: "劇場版" };
+    const catNames = { onair: "On 檔", upcoming: "即將開播", movie: "劇場版", western: "歐美精選" };
 
     $("#leaderboardList").innerHTML = topList.length
       ? topList
@@ -723,11 +760,15 @@
 
     const scheduleLabel = item.category === "movie"
       ? `${item.twRelease}`
-      : (item.category === "upcoming" ? `${item.releaseLabel}（${cd.text}）` : item.epText);
+      : item.category === "western"
+        ? (item.releaseLabel || item.epText)
+        : (item.category === "upcoming" ? `${item.releaseLabel}（${cd.text}）` : item.epText);
 
     const subSchedule = item.category === "movie"
       ? item.jpRelease
-      : (item.weekday ? `每${WEEKDAY_NAMES[item.weekday]}更新` : "檔期追蹤中");
+      : item.category === "western"
+        ? (item.twRelease || item.jpRelease)
+        : (item.weekday ? `每${WEEKDAY_NAMES[item.weekday]}更新` : "檔期追蹤中");
 
     const watchCardsHtml = (item.platforms || [])
       .map((p) => {
@@ -909,6 +950,7 @@
     else if (state.tab === "onair") renderOnair();
     else if (state.tab === "upcoming") renderUpcoming();
     else if (state.tab === "movie") renderMovies();
+    else if (state.tab === "western") renderWestern();
     else if (state.tab === "rankings") renderRankings();
   }
 
@@ -955,7 +997,7 @@
     label.textContent = "同步中…";
 
     try {
-      const ids = state.items.map((x) => x.id);
+      const ids = state.items.filter((x) => !x.skipAniListSync).map((x) => x.id);
       const query = `
         query ($ids: [Int]) {
           p1: Page(page: 1, perPage: 50) {
@@ -1005,6 +1047,7 @@
     $("#countOnair").textContent = String(state.items.filter((x) => x.category === "onair").length);
     $("#countUpcoming").textContent = String(state.items.filter((x) => x.category === "upcoming").length);
     $("#countMovie").textContent = String(state.items.filter((x) => x.category === "movie").length);
+    $("#countWestern").textContent = String(state.items.filter((x) => x.category === "western").length);
     $("#seasonBadge").textContent = DATA.seasonLabel;
 
     const d = new Date();
@@ -1171,6 +1214,18 @@
     $("#movieSort").addEventListener("change", (e) => {
       state.movieSort = e.target.value;
       renderMovies();
+    });
+
+    $("#westernFilters").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-val]");
+      if (!b) return;
+      state.westernFilter = b.dataset.val;
+      $$("#westernFilters .filter-pill").forEach((x) => x.classList.toggle("is-active", x === b));
+      renderWestern();
+    });
+    $("#westernSort").addEventListener("change", (e) => {
+      state.westernSort = e.target.value;
+      renderWestern();
     });
 
     $("#rankingScopeFilters").addEventListener("click", (e) => {

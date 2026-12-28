@@ -1,6 +1,6 @@
-// Auto-generated verified snapshot for Anime Radar v2 (Nordic Edition, 2026-12-28)
+// Auto-generated verified snapshot for Anime Radar v2.1 (Nordic + Western/Yixuan Edition, 2026-12-28)
 window.ANIME_RADAR_DATA = {
-  "generatedAt": "2026-12-28T11:05:00+08:00",
+  "generatedAt": "2026-12-28T13:05:00+08:00",
   "seasonLabel": "2026 秋末 → 2027 1 月冬番交接期",
   "platforms": [
     {
@@ -36,6 +36,13 @@ window.ANIME_RADAR_DATA = {
       "name": "Disney+",
       "short": "Disney+",
       "color": "#0369a1",
+      "type": "global"
+    },
+    {
+      "key": "youtube",
+      "name": "YouTube",
+      "short": "YouTube",
+      "color": "#dc2626",
       "type": "global"
     },
     {
@@ -3874,6 +3881,559 @@ window.ANIME_RADAR_DATA = {
       "heat": 73.7,
       "hero": false,
       "heroBadge": ""
+    },
+    {
+      "id": 900001,
+      "skipAniListSync": true,
+      "yixuanPick": true,
+      "titleZh": "極惡老大 第三季（Helluva Boss S3）",
+      "titleNative": "Helluva Boss Season 3",
+      "titleRomaji": "Helluva Boss",
+      "category": "western",
+      "subStatus": "indie_adult",
+      "weekday": 6,
+      "releaseDate": "2026-10-14",
+      "releaseLabel": "S3 上半部熱播中・下半部 2027",
+      "twRelease": "Prime Video 上半部已上線・YouTube 週更中",
+      "jpRelease": "S3 Part 2 預定 2027 年首播",
+      "epText": "S3 Part 1（1-7 集）熱播中",
+      "episodes": 15,
+      "score": 87,
+      "popularity": 148000,
+      "trending": 95,
+      "studio": "SpindleHorse / Vivziepop",
+      "agent": "Amazon MGM / YouTube",
+      "platforms": [
+        {
+          "key": "prime",
+          "note": "S3 Part 1 搶先全集・Part 2 2027首播"
+        },
+        {
+          "key": "youtube",
+          "note": "Vivziepop 官方頻道每週免費更新"
+        }
+      ],
+      "genres": [
+        "暗黑喜劇",
+        "音樂劇",
+        "奇幻動作"
+      ],
+      "tags": [
+        "★ 易軒最愛",
+        "獨立動畫神作",
+        "Hellaverse"
+      ],
+      "buzz": "易軒最愛必追！S3 上半部（1–7 集）已於 Prime Video 搶先上線、YouTube 官方頻道 11/28 起每週免費釋出中，下半部（8–15 集）預定 2027 年登場！",
+      "poster": "https://static.tvmaze.com/uploads/images/original_untouched/515/1288260.jpg",
+      "banner": "https://static.tvmaze.com/uploads/images/original_untouched/515/1288260.jpg",
+      "accent": "#0f766e",
+      "siteUrl": "https://www.tvmaze.com/shows/52153/helluva-boss",
+      "bahaViews": "YouTube 破億現象級",
+      "ranks": {
+        "baha": null,
+        "bili": 4,
+        "ptt": 6,
+        "dcard": 3,
+        "jp": 9
+      },
+      "heat": 96.5,
+      "hero": false,
+      "heroBadge": "★ 易軒最愛 · 獨立動畫神作"
+    },
+    {
+      "id": 900002,
+      "skipAniListSync": true,
+      "yixuanPick": true,
+      "titleZh": "地獄旅館 第三季（Hazbin Hotel S3）",
+      "titleNative": "Hazbin Hotel Season 3",
+      "titleRomaji": "Hazbin Hotel",
+      "category": "western",
+      "subStatus": "indie_adult",
+      "weekday": 0,
+      "releaseDate": "2027-10-15",
+      "releaseLabel": "S1–S2 熱播中・S3 預定 2027 下半年",
+      "twRelease": "Prime Video 全球獨家（已續訂至 S5）",
+      "jpRelease": "S3 積極製作中・預計 2027 秋冬季",
+      "epText": "S1–S2 全集可看・S3 製作中",
+      "episodes": 8,
+      "score": 86,
+      "popularity": 165000,
+      "trending": 92,
+      "studio": "A24 / SpindleHorse / Bento Box",
+      "agent": "Amazon Prime Video 獨佔",
+      "platforms": [
+        {
+          "key": "prime",
+          "note": "全球獨家播映（S1–S2 熱播・S3 2027）"
+        }
+      ],
+      "genres": [
+        "音樂劇",
+        "暗黑奇幻",
+        "黑色幽默"
+      ],
+      "tags": [
+        "★ 易軒最愛",
+        "Prime Video 獨佔",
+        "神級歌舞"
+      ],
+      "buzz": "易軒最愛推薦！與《極惡老大》共享地獄世界觀的 A24×Prime Video 超人氣音樂動畫，官方已一口氣續訂至第 5 季最終季，S3 預計 2027 下半年回歸！",
+      "poster": "https://static.tvmaze.com/uploads/images/original_untouched/594/1487307.jpg",
+      "banner": "https://static.tvmaze.com/uploads/images/original_untouched/594/1487307.jpg",
+      "accent": "#0891b2",
+      "siteUrl": "https://www.tvmaze.com/shows/65258/hazbin-hotel",
+      "bahaViews": "Prime 全球動畫冠軍",
+      "ranks": {
+        "baha": null,
+        "bili": 3,
+        "ptt": 5,
+        "dcard": 2,
+        "jp": 7
+      },
+      "heat": 95.8,
+      "hero": false,
+      "heroBadge": "★ 易軒最愛 · Prime Video 獨佔"
+    },
+    {
+      "id": 900003,
+      "skipAniListSync": true,
+      "yixuanPick": true,
+      "titleZh": "可可夜總會（Coco）＋ 續集最新進度",
+      "titleNative": "Coco (2017) / Coco 2 (2029)",
+      "titleRomaji": "Coco Pixar",
+      "category": "western",
+      "subStatus": "pixar_family",
+      "weekday": 0,
+      "releaseDate": "2029-11-21",
+      "releaseLabel": "Disney+ 隨時重溫・《可可夜總會 2》定檔 2029/11",
+      "twRelease": "Disney+ 4K 熱播中・續集已官宣開發",
+      "jpRelease": "皮克斯奧斯卡最佳動畫＋原創歌曲雙冠",
+      "epText": "電影全片可看・續集 2029 上映",
+      "episodes": 1,
+      "score": 91,
+      "popularity": 220000,
+      "trending": 80,
+      "studio": "Pixar Animation Studios",
+      "agent": "Disney+",
+      "platforms": [
+        {
+          "key": "disney",
+          "note": "4K 隨時重溫（中文／原音雙配音）"
+        },
+        {
+          "key": "theater",
+          "note": "《可可夜總會 2》官方定檔 2029/11/21"
+        }
+      ],
+      "genres": [
+        "奇幻冒險",
+        "音樂",
+        "家庭溫馨"
+      ],
+      "tags": [
+        "★ 易軒最愛",
+        "皮克斯神作",
+        "續集開發中"
+      ],
+      "buzz": "易軒最愛的催淚神作！墨西哥亡靈節×吉他音樂交織的皮克斯巔峰之作，Disney+ 隨時可重溫；官方也已正式宣布原班導演回歸製作《可可夜總會 2》！",
+      "poster": "https://upload.wikimedia.org/wikipedia/en/9/98/Coco_%282017_film%29_poster.jpg",
+      "banner": "https://upload.wikimedia.org/wikipedia/en/9/98/Coco_%282017_film%29_poster.jpg",
+      "accent": "#059669",
+      "siteUrl": "https://en.wikipedia.org/wiki/Coco_(2017_film)",
+      "bahaViews": "IMDb 8.4 殿堂神作",
+      "ranks": {
+        "baha": null,
+        "bili": 2,
+        "ptt": 7,
+        "dcard": 1,
+        "jp": 6
+      },
+      "heat": 95.2,
+      "hero": false,
+      "heroBadge": "★ 易軒最愛 · 皮克斯經典神作"
+    },
+    {
+      "id": 900004,
+      "skipAniListSync": true,
+      "yixuanPick": false,
+      "titleZh": "神奇數位馬戲團（The Amazing Digital Circus）",
+      "titleNative": "The Amazing Digital Circus",
+      "titleRomaji": "The Amazing Digital Circus",
+      "category": "western",
+      "subStatus": "indie_adult",
+      "weekday": 0,
+      "releaseDate": "2026-12-15",
+      "releaseLabel": "連載熱播中（YouTube / Netflix）",
+      "twRelease": "YouTube 免費同步・Netflix 同步上架",
+      "jpRelease": "Glitch Productions 獨立動畫神作",
+      "epText": "最新集數熱播中",
+      "episodes": 9,
+      "score": 85,
+      "popularity": 135000,
+      "trending": 88,
+      "studio": "Glitch Productions / Gooseworx",
+      "agent": "YouTube / Netflix",
+      "platforms": [
+        {
+          "key": "youtube",
+          "note": "GLITCH 官方頻道免費同步"
+        },
+        {
+          "key": "netflix",
+          "note": "繁中字幕同步上架"
+        }
+      ],
+      "genres": [
+        "黑色喜劇",
+        "心理懸疑",
+        "獨立動畫"
+      ],
+      "tags": [
+        "同款獨立動畫",
+        "破億點擊",
+        "暗黑反差萌"
+      ],
+      "buzz": "喜歡《極惡老大》《地獄旅館》必看的同等級獨立動畫奇蹟！繽紛馬戲團表象下藏著超硬核存在主義黑色幽默。",
+      "poster": "https://static.tvmaze.com/uploads/images/original_untouched/483/1207540.jpg",
+      "banner": "https://static.tvmaze.com/uploads/images/original_untouched/483/1207540.jpg",
+      "accent": "#0891b2",
+      "siteUrl": "https://www.tvmaze.com/shows/72393/the-amazing-digital-circus",
+      "bahaViews": "YouTube 單集破 3 億",
+      "ranks": {
+        "baha": null,
+        "bili": 5,
+        "ptt": 9,
+        "dcard": 5,
+        "jp": 8
+      },
+      "heat": 89.4,
+      "hero": false
+    },
+    {
+      "id": 900005,
+      "skipAniListSync": true,
+      "yixuanPick": false,
+      "titleZh": "蜘蛛人：超越新宇宙",
+      "titleNative": "Spider-Man: Beyond the Spider-Verse",
+      "titleRomaji": "Spider-Man Beyond the Spider-Verse",
+      "category": "western",
+      "subStatus": "pixar_family",
+      "weekday": 0,
+      "releaseDate": "2027-06-25",
+      "releaseLabel": "2027/06/25 全球院線壓軸",
+      "twRelease": "台灣 2027 年 6 月院線大銀幕",
+      "jpRelease": "三部曲最終完結篇",
+      "epText": "2027 年度最期待動畫電影",
+      "episodes": 1,
+      "score": null,
+      "popularity": 195000,
+      "trending": 91,
+      "studio": "Sony Pictures Animation",
+      "agent": "索尼影業",
+      "platforms": [
+        {
+          "key": "theater",
+          "note": "2027/06 全球院線最終章"
+        },
+        {
+          "key": "netflix",
+          "note": "前作《穿越新宇宙》可補"
+        }
+      ],
+      "genres": [
+        "超級英雄",
+        "多重宇宙",
+        "視覺革命"
+      ],
+      "tags": [
+        "2027 院線核彈",
+        "視覺天花板",
+        "三部曲完結"
+      ],
+      "buzz": "改寫當代動畫美學的《蜘蛛宇宙》三部曲最終章！邁爾斯對決 42 號宇宙自己與斑點的史詩結局。",
+      "poster": "https://upload.wikimedia.org/wikipedia/en/0/0f/Spider-Man_Beyond_the_Spider-Verse_poster.jpg",
+      "banner": "https://upload.wikimedia.org/wikipedia/en/0/0f/Spider-Man_Beyond_the_Spider-Verse_poster.jpg",
+      "accent": "#0f766e",
+      "siteUrl": "https://en.wikipedia.org/wiki/Spider-Man:_Beyond_the_Spider-Verse",
+      "bahaViews": "全球期待度冠軍",
+      "ranks": {
+        "baha": null,
+        "bili": 6,
+        "ptt": 4,
+        "dcard": 4,
+        "jp": 10
+      },
+      "heat": 91.2,
+      "hero": false
+    },
+    {
+      "id": 900006,
+      "skipAniListSync": true,
+      "yixuanPick": false,
+      "titleZh": "無敵少俠 第四季（Invincible S4）",
+      "titleNative": "Invincible Season 4",
+      "titleRomaji": "Invincible",
+      "category": "western",
+      "subStatus": "indie_adult",
+      "weekday": 4,
+      "releaseDate": "2027-03-18",
+      "releaseLabel": "S1–S3 熱播中・S4 2027 回歸",
+      "twRelease": "Prime Video 全球獨家跟播",
+      "jpRelease": "歐美硬派超級英雄動畫王牌",
+      "epText": "S1–S3 全集可看・S4 2027",
+      "episodes": 8,
+      "score": 88,
+      "popularity": 152000,
+      "trending": 84,
+      "studio": "Skybound / Amazon MGM",
+      "agent": "Amazon Prime Video 獨佔",
+      "platforms": [
+        {
+          "key": "prime",
+          "note": "全球獨家（S1–S3 全集・S4 2027）"
+        }
+      ],
+      "genres": [
+        "超級英雄",
+        "動作",
+        "硬派劇情"
+      ],
+      "tags": [
+        "Prime Video 王牌",
+        "反轉超神",
+        "高分動作"
+      ],
+      "buzz": "Prime Video 另一大口碑王牌！從父子衝突到維特魯姆帝國全面戰爭，尺度與劇情張力雙雙封神。",
+      "poster": "https://static.tvmaze.com/uploads/images/original_untouched/618/1545777.jpg",
+      "banner": "https://static.tvmaze.com/uploads/images/original_untouched/618/1545777.jpg",
+      "accent": "#0284c7",
+      "siteUrl": "https://www.tvmaze.com/shows/37096/invincible",
+      "bahaViews": "IMDb 8.7 高分",
+      "ranks": {
+        "baha": null,
+        "bili": 9,
+        "ptt": 8,
+        "dcard": 9,
+        "jp": 13
+      },
+      "heat": 86.4,
+      "hero": false
+    },
+    {
+      "id": 900007,
+      "skipAniListSync": true,
+      "yixuanPick": false,
+      "titleZh": "奧術：英雄聯盟（Arcane）",
+      "titleNative": "Arcane: League of Legends",
+      "titleRomaji": "Arcane",
+      "category": "western",
+      "subStatus": "indie_adult",
+      "weekday": 6,
+      "releaseDate": "2024-11-23",
+      "releaseLabel": "全 2 季完結（Netflix 獨佔必補）",
+      "twRelease": "Netflix 4K 全集獨家上架",
+      "jpRelease": "艾美獎最佳動畫神作",
+      "epText": "全 2 季 18 集完結",
+      "episodes": 18,
+      "score": 90,
+      "popularity": 210000,
+      "trending": 78,
+      "studio": "Fortiche / Riot Games",
+      "agent": "Netflix 獨佔",
+      "platforms": [
+        {
+          "key": "netflix",
+          "note": "全球獨家全 2 季完結"
+        }
+      ],
+      "genres": [
+        "蒸氣龐克",
+        "悲劇史詩",
+        "頂級美術"
+      ],
+      "tags": [
+        "Netflix 獨佔",
+        "艾美獎神作",
+        "零負評完結"
+      ],
+      "buzz": "每一格都是油畫級藝術品！菲艾與吉茵珂絲的姐妹命運與雙城衝突，公認近年歐美影集動畫最高峰。",
+      "poster": "https://static.tvmaze.com/uploads/images/original_untouched/536/1340287.jpg",
+      "banner": "https://static.tvmaze.com/uploads/images/original_untouched/536/1340287.jpg",
+      "accent": "#0f766e",
+      "siteUrl": "https://www.tvmaze.com/shows/47564/arcane",
+      "bahaViews": "IMDb 9.0 封神",
+      "ranks": {
+        "baha": null,
+        "bili": 7,
+        "ptt": 3,
+        "dcard": 6,
+        "jp": 11
+      },
+      "heat": 90.8,
+      "hero": false
+    },
+    {
+      "id": 900008,
+      "skipAniListSync": true,
+      "yixuanPick": false,
+      "titleZh": "瑞克和莫蒂（Rick and Morty）",
+      "titleNative": "Rick and Morty",
+      "titleRomaji": "Rick and Morty",
+      "category": "western",
+      "subStatus": "indie_adult",
+      "weekday": 1,
+      "releaseDate": "2026-06-01",
+      "releaseLabel": "HBO Max / Netflix 多季熱播中",
+      "twRelease": "HBO Max / Netflix 同步收錄",
+      "jpRelease": "Adult Swim 科幻腦洞神劇",
+      "epText": "多季熱播・最新季跟播中",
+      "episodes": 80,
+      "score": 87,
+      "popularity": 185000,
+      "trending": 75,
+      "studio": "Adult Swim / Williams Street",
+      "agent": "Warner Bros. / HBO Max",
+      "platforms": [
+        {
+          "key": "max",
+          "note": "HBO Max / Adult Swim 完整收錄"
+        },
+        {
+          "key": "netflix",
+          "note": "台灣多季上架"
+        }
+      ],
+      "genres": [
+        "科幻",
+        "黑色幽默",
+        "多重宇宙"
+      ],
+      "tags": [
+        "HBO Max 招牌",
+        "腦洞天花板",
+        "經典神劇"
+      ],
+      "buzz": "瘋狂科學家外公帶孫子玩爆多重宇宙！喜歡《極惡老大》那種毒舌黑色幽默絕對不能錯過的經典。",
+      "poster": "https://static.tvmaze.com/uploads/images/original_untouched/626/1566363.jpg",
+      "banner": "https://static.tvmaze.com/uploads/images/original_untouched/626/1566363.jpg",
+      "accent": "#4f46e5",
+      "siteUrl": "https://www.tvmaze.com/shows/216/rick-and-morty",
+      "bahaViews": "IMDb 9.1 經典",
+      "ranks": {
+        "baha": null,
+        "bili": 8,
+        "ptt": 10,
+        "dcard": 8,
+        "jp": 14
+      },
+      "heat": 87.6,
+      "hero": false
+    },
+    {
+      "id": 900009,
+      "skipAniListSync": true,
+      "yixuanPick": false,
+      "titleZh": "動物方城市 2（Zootopia 2）",
+      "titleNative": "Zootopia 2",
+      "titleRomaji": "Zootopia 2",
+      "category": "western",
+      "subStatus": "pixar_family",
+      "weekday": 0,
+      "releaseDate": "2026-03-11",
+      "releaseLabel": "Disney+ 4K 熱播中",
+      "twRelease": "Disney+ 串流熱播中",
+      "jpRelease": "迪士尼動畫票房冠軍續作",
+      "epText": "電影全片已上架 Disney+",
+      "episodes": 1,
+      "score": 84,
+      "popularity": 160000,
+      "trending": 79,
+      "studio": "Walt Disney Animation Studios",
+      "agent": "Disney+",
+      "platforms": [
+        {
+          "key": "disney",
+          "note": "4K 串流熱播中"
+        }
+      ],
+      "genres": [
+        "推理喜劇",
+        "冒險",
+        "闔家觀賞"
+      ],
+      "tags": [
+        "Disney+ 熱播",
+        "茱蒂×尼克回歸",
+        "高口碑續集"
+      ],
+      "buzz": "哈茱蒂與胡尼克搭檔回歸辦案，深入爬蟲類新區域揭開都市謎團！Disney+ 隨時點開全家同樂。",
+      "poster": "https://upload.wikimedia.org/wikipedia/en/6/6a/Zootopia_2_%282025_film%29.jpg",
+      "banner": "https://upload.wikimedia.org/wikipedia/en/6/6a/Zootopia_2_%282025_film%29.jpg",
+      "accent": "#0369a1",
+      "siteUrl": "https://en.wikipedia.org/wiki/Zootopia_2",
+      "bahaViews": "Disney+ 熱門榜前茅",
+      "ranks": {
+        "baha": null,
+        "bili": 10,
+        "ptt": 12,
+        "dcard": 7,
+        "jp": 12
+      },
+      "heat": 84.8,
+      "hero": false
+    },
+    {
+      "id": 900010,
+      "skipAniListSync": true,
+      "yixuanPick": false,
+      "titleZh": "玩具總動員 5（Toy Story 5）",
+      "titleNative": "Toy Story 5",
+      "titleRomaji": "Toy Story 5",
+      "category": "western",
+      "subStatus": "pixar_family",
+      "weekday": 0,
+      "releaseDate": "2026-06-19",
+      "releaseLabel": "Disney+ 串流熱播中",
+      "twRelease": "Disney+ 4K 串流已上線",
+      "jpRelease": "皮克斯 2026 年度大作",
+      "epText": "電影全片已上線 Disney+",
+      "episodes": 1,
+      "score": 80,
+      "popularity": 140000,
+      "trending": 72,
+      "studio": "Pixar Animation Studios",
+      "agent": "Disney+",
+      "platforms": [
+        {
+          "key": "disney",
+          "note": "4K 串流上線"
+        }
+      ],
+      "genres": [
+        "家庭",
+        "冒險",
+        "皮克斯經典"
+      ],
+      "tags": [
+        "皮克斯 2026",
+        "胡迪×巴斯光年",
+        "玩具vs平板"
+      ],
+      "buzz": "胡迪與巴斯光年迎戰現代兒童最沉迷的新對手——3C 平板與電子裝置！皮克斯溫馨幽默再升級。",
+      "poster": "https://upload.wikimedia.org/wikipedia/en/0/08/Toy_Story_5_poster.jpg",
+      "banner": "https://upload.wikimedia.org/wikipedia/en/0/08/Toy_Story_5_poster.jpg",
+      "accent": "#0d9488",
+      "siteUrl": "https://en.wikipedia.org/wiki/Toy_Story_5",
+      "bahaViews": "皮克斯話題新作",
+      "ranks": {
+        "baha": null,
+        "bili": 11,
+        "ptt": 13,
+        "dcard": 10,
+        "jp": 15
+      },
+      "heat": 82.0,
+      "hero": false
     }
   ]
 };

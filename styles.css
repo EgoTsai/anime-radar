@@ -1115,6 +1115,17 @@ button {
   color: #ccfbf1;
 }
 
+.pill-yixuan {
+  background: linear-gradient(135deg, #0f766e, #0891b2);
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(15, 118, 110, 0.35);
+}
+
+.pill-western {
+  background: rgba(13, 148, 136, 0.9);
+  color: #ffffff;
+}
+
 .card-star-btn {
   position: absolute;
   top: 9px;
@@ -1983,11 +1994,11 @@ button {
   .mobile-nav {
     width: 100%;
     justify-content: space-between;
-    gap: 4px;
+    gap: 2px;
   }
   .mobile-nav .nav-tab {
-    padding: 6px 9px;
-    font-size: 0.78rem;
+    padding: 5px 7px;
+    font-size: 0.74rem;
   }
   .brand-text small {
     display: none;
