@@ -1,6 +1,6 @@
 // Anime Radar v8 (Auto-updated every 8h via GitHub Actions + Verified Links)
 window.ANIME_RADAR_DATA = {
-  "generatedAt": "2026-12-29T09:29:42+08:00",
+  "generatedAt": "2026-12-30T00:13:37+08:00",
   "seasonLabel": "2026 秋末 → 2027 1 月冬番交接期",
   "platforms": [
     {
@@ -130,8 +130,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": null,
       "nextEpisode": null,
       "score": 84,
-      "popularity": 128909,
-      "trending": 91,
+      "popularity": 129767,
+      "trending": 77,
       "studio": "OLM",
       "agent": "羚邦 Medialink",
       "platforms": [
@@ -187,7 +187,7 @@ window.ANIME_RADAR_DATA = {
         "bili": 1,
         "ptt": 2,
         "dcard": 1,
-        "jp": 4
+        "jp": 3
       },
       "heat": 110.0,
       "hero": true,
@@ -210,8 +210,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": 1798804800,
       "nextEpisode": 10,
       "score": 52,
-      "popularity": 16210,
-      "trending": 25,
+      "popularity": 16471,
+      "trending": 11,
       "studio": "Production I.G",
       "agent": "Amazon MGM / Production I.G",
       "platforms": [
@@ -264,10 +264,10 @@ window.ANIME_RADAR_DATA = {
       "jpRelease": "",
       "epText": "12/23 剛開播（熱播中）",
       "episodes": 8,
-      "nextAiringAt": 1798556400,
-      "nextEpisode": 2,
-      "score": 68,
-      "popularity": 4724,
+      "nextAiringAt": 1799161200,
+      "nextEpisode": 3,
+      "score": 69,
+      "popularity": 4909,
       "trending": 5,
       "studio": "Yumeta Company",
       "agent": "Disney+",
@@ -324,8 +324,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": 1799151900,
       "nextEpisode": 13,
       "score": 73,
-      "popularity": 39302,
-      "trending": 34,
+      "popularity": 39624,
+      "trending": 30,
       "studio": "KONAMI animation",
       "agent": "木棉花 Muse",
       "platforms": [
@@ -369,7 +369,7 @@ window.ANIME_RADAR_DATA = {
         "bili": 9,
         "ptt": 6,
         "dcard": 9,
-        "jp": 7
+        "jp": 12
       },
       "heat": 78.2,
       "hero": false,
@@ -392,8 +392,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": 1799590500,
       "nextEpisode": 13,
       "score": 79,
-      "popularity": 36027,
-      "trending": 70,
+      "popularity": 36287,
+      "trending": 53,
       "studio": "Toei Animation",
       "agent": "東映動畫",
       "platforms": [
@@ -444,7 +444,7 @@ window.ANIME_RADAR_DATA = {
         "bili": 6,
         "ptt": 8,
         "dcard": 13,
-        "jp": 9
+        "jp": 10
       },
       "heat": 79.3,
       "hero": false,
@@ -467,8 +467,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": null,
       "nextEpisode": null,
       "score": 82,
-      "popularity": 139160,
-      "trending": 37,
+      "popularity": 139860,
+      "trending": 39,
       "studio": "TRIGGER",
       "agent": "Netflix",
       "platforms": [
@@ -501,7 +501,7 @@ window.ANIME_RADAR_DATA = {
         "bili": 2,
         "ptt": 1,
         "dcard": 3,
-        "jp": 6
+        "jp": 5
       },
       "heat": 107.3,
       "hero": true,
@@ -524,7 +524,7 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": null,
       "nextEpisode": null,
       "score": 88,
-      "popularity": 124621,
+      "popularity": 125730,
       "trending": 192,
       "studio": "Studio Pierrot",
       "agent": "羚邦 Medialink",
@@ -598,8 +598,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": null,
       "nextEpisode": null,
       "score": 74,
-      "popularity": 67336,
-      "trending": 84,
+      "popularity": 68026,
+      "trending": 68,
       "studio": "P.A.WORKS",
       "agent": "木棉花 Muse",
       "platforms": [
@@ -668,8 +668,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": null,
       "nextEpisode": null,
       "score": 68,
-      "popularity": 22784,
-      "trending": 10,
+      "popularity": 22917,
+      "trending": 4,
       "studio": "Passione",
       "agent": "羚邦 Medialink",
       "platforms": [
@@ -736,8 +736,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": null,
       "nextEpisode": null,
       "score": 86,
-      "popularity": 59133,
-      "trending": 30,
+      "popularity": 59427,
+      "trending": 20,
       "studio": "david production",
       "agent": "Netflix / 華納日本",
       "platforms": [
@@ -794,8 +794,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": null,
       "nextEpisode": null,
       "score": 77,
-      "popularity": 59343,
-      "trending": 6,
+      "popularity": 59462,
+      "trending": 5,
       "studio": "Science SARU",
       "agent": "Amazon Prime Video",
       "platforms": [
@@ -851,9 +851,9 @@ window.ANIME_RADAR_DATA = {
       "episodes": 13,
       "nextAiringAt": null,
       "nextEpisode": null,
-      "score": 71,
-      "popularity": 118513,
-      "trending": 7,
+      "score": 70,
+      "popularity": 118611,
+      "trending": 4,
       "studio": "MAPPA",
       "agent": "Adult Swim / Warner Bros.",
       "platforms": [
@@ -910,8 +910,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": null,
       "nextEpisode": null,
       "score": 66,
-      "popularity": 23159,
-      "trending": 1,
+      "popularity": 23193,
+      "trending": 0,
       "studio": "SANZIGEN",
       "agent": "Adult Swim / Warner Bros.",
       "platforms": [
@@ -967,9 +967,9 @@ window.ANIME_RADAR_DATA = {
       "episodes": 13,
       "nextAiringAt": null,
       "nextEpisode": null,
-      "score": 76,
-      "popularity": 45167,
-      "trending": 42,
+      "score": 75,
+      "popularity": 45466,
+      "trending": 56,
       "studio": "LIDENFILMS",
       "agent": "Disney+",
       "platforms": [
@@ -1004,7 +1004,7 @@ window.ANIME_RADAR_DATA = {
         "bili": 12,
         "ptt": 18,
         "dcard": 8,
-        "jp": 10
+        "jp": 9
       },
       "heat": 69.4,
       "hero": false,
@@ -1026,9 +1026,9 @@ window.ANIME_RADAR_DATA = {
       "episodes": 12,
       "nextAiringAt": null,
       "nextEpisode": null,
-      "score": 73,
-      "popularity": 12558,
-      "trending": 24,
+      "score": 75,
+      "popularity": 12812,
+      "trending": 30,
       "studio": "SILVER LINK.",
       "agent": "木棉花 Muse",
       "platforms": [
@@ -1097,8 +1097,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": null,
       "nextEpisode": null,
       "score": 83,
-      "popularity": 59863,
-      "trending": 153,
+      "popularity": 60685,
+      "trending": 126,
       "studio": "Electric Circus",
       "agent": "Netflix",
       "platforms": [
@@ -1131,7 +1131,7 @@ window.ANIME_RADAR_DATA = {
         "bili": 4,
         "ptt": 10,
         "dcard": 2,
-        "jp": 3
+        "jp": 4
       },
       "heat": 88.5,
       "hero": false,
@@ -1153,9 +1153,9 @@ window.ANIME_RADAR_DATA = {
       "episodes": null,
       "nextAiringAt": 1806840000,
       "nextEpisode": 1181,
-      "score": 87,
-      "popularity": 780625,
-      "trending": 166,
+      "score": 86,
+      "popularity": 781153,
+      "trending": 195,
       "studio": "Toei Animation",
       "agent": "東映 / 愛奇藝",
       "platforms": [
@@ -1230,8 +1230,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": null,
       "nextEpisode": null,
       "score": 82,
-      "popularity": 66276,
-      "trending": 101,
+      "popularity": 67656,
+      "trending": 84,
       "studio": "Shaft",
       "agent": "羚邦 Medialink",
       "platforms": [
@@ -1277,7 +1277,7 @@ window.ANIME_RADAR_DATA = {
         "bili": 13,
         "ptt": 13,
         "dcard": 16,
-        "jp": 5
+        "jp": 6
       },
       "heat": 69.2,
       "hero": false,
@@ -1300,8 +1300,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": null,
       "nextEpisode": null,
       "score": 84,
-      "popularity": 32345,
-      "trending": 40,
+      "popularity": 32596,
+      "trending": 24,
       "studio": "TMS Entertainment",
       "agent": "木棉花 Muse",
       "platforms": [
@@ -1360,9 +1360,9 @@ window.ANIME_RADAR_DATA = {
       "episodes": null,
       "nextAiringAt": 1799246700,
       "nextEpisode": 11,
-      "score": 69,
-      "popularity": 13712,
-      "trending": 3,
+      "score": 68,
+      "popularity": 13753,
+      "trending": 2,
       "studio": "E&H Production",
       "agent": "羚邦 Medialink",
       "platforms": [
@@ -1431,8 +1431,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": null,
       "nextEpisode": null,
       "score": 78,
-      "popularity": 19759,
-      "trending": 19,
+      "popularity": 19901,
+      "trending": 21,
       "studio": "feel.",
       "agent": "羚邦 Medialink",
       "platforms": [
@@ -1499,8 +1499,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": null,
       "nextEpisode": null,
       "score": 63,
-      "popularity": 34998,
-      "trending": 30,
+      "popularity": 35261,
+      "trending": 31,
       "studio": "SynergySP",
       "agent": "木棉花 Muse",
       "platforms": [
@@ -1562,8 +1562,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": null,
       "nextEpisode": null,
       "score": 72,
-      "popularity": 29385,
-      "trending": 31,
+      "popularity": 29710,
+      "trending": 30,
       "studio": "Bridge",
       "agent": "木棉花 Muse",
       "platforms": [
@@ -1625,8 +1625,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": 1799486700,
       "nextEpisode": 13,
       "score": 72,
-      "popularity": 9079,
-      "trending": 9,
+      "popularity": 9200,
+      "trending": 5,
       "studio": "J.C.STAFF",
       "agent": "羚邦 Medialink",
       "platforms": [
@@ -1688,8 +1688,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": 1799506800,
       "nextEpisode": 1,
       "score": null,
-      "popularity": 52801,
-      "trending": 18,
+      "popularity": 53741,
+      "trending": 14,
       "studio": "A-1 Pictures",
       "agent": "羚邦 Medialink",
       "platforms": [
@@ -1740,7 +1740,7 @@ window.ANIME_RADAR_DATA = {
         "bili": 5,
         "ptt": 6,
         "dcard": 4,
-        "jp": 2
+        "jp": 1
       },
       "heat": 95.2,
       "hero": true,
@@ -1764,8 +1764,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": 1799419500,
       "nextEpisode": 1,
       "score": null,
-      "popularity": 48149,
-      "trending": 24,
+      "popularity": 49469,
+      "trending": 11,
       "studio": "CloverWorks",
       "agent": "木棉花 Muse",
       "platforms": [
@@ -1809,7 +1809,7 @@ window.ANIME_RADAR_DATA = {
         "bili": 6,
         "ptt": 8,
         "dcard": 2,
-        "jp": 1
+        "jp": 3
       },
       "heat": 93.4,
       "hero": true,
@@ -1833,8 +1833,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": 1800172800,
       "nextEpisode": 1,
       "score": null,
-      "popularity": 47332,
-      "trending": 12,
+      "popularity": 48013,
+      "trending": 7,
       "studio": "C2C",
       "agent": "木棉花 Muse",
       "platforms": [
@@ -1910,8 +1910,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": 1800284400,
       "nextEpisode": 1,
       "score": null,
-      "popularity": 37423,
-      "trending": 14,
+      "popularity": 38123,
+      "trending": 11,
       "studio": "TMS Entertainment",
       "agent": "Netflix",
       "platforms": [
@@ -1943,7 +1943,7 @@ window.ANIME_RADAR_DATA = {
         "bili": 9,
         "ptt": 12,
         "dcard": 6,
-        "jp": 7
+        "jp": 10
       },
       "heat": 86.5,
       "hero": false,
@@ -1967,8 +1967,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": 1799242200,
       "nextEpisode": 1,
       "score": null,
-      "popularity": 28303,
-      "trending": 16,
+      "popularity": 29217,
+      "trending": 10,
       "studio": "Qzil.la",
       "agent": "Crunchyroll / Prime",
       "platforms": [
@@ -2008,7 +2008,7 @@ window.ANIME_RADAR_DATA = {
         "bili": 12,
         "ptt": 3,
         "dcard": 12,
-        "jp": 11
+        "jp": 12
       },
       "heat": 82.8,
       "hero": false,
@@ -2032,8 +2032,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": 1799847000,
       "nextEpisode": 1,
       "score": null,
-      "popularity": 36523,
-      "trending": 7,
+      "popularity": 37350,
+      "trending": 13,
       "studio": "SILVER LINK.",
       "agent": "木棉花 Muse",
       "platforms": [
@@ -2079,7 +2079,7 @@ window.ANIME_RADAR_DATA = {
         "bili": 16,
         "ptt": 16,
         "dcard": 16,
-        "jp": 12
+        "jp": 9
       },
       "heat": 75.2,
       "hero": false,
@@ -2103,8 +2103,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": 1799503200,
       "nextEpisode": 1,
       "score": null,
-      "popularity": 23217,
-      "trending": 8,
+      "popularity": 23777,
+      "trending": 5,
       "studio": "J.C.STAFF",
       "agent": "木棉花 Muse",
       "platforms": [
@@ -2180,8 +2180,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": 1799852400,
       "nextEpisode": 1,
       "score": null,
-      "popularity": 21045,
-      "trending": 7,
+      "popularity": 21462,
+      "trending": 5,
       "studio": "Passione",
       "agent": "羚邦 Medialink",
       "platforms": [
@@ -2250,8 +2250,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": 1801728000,
       "nextEpisode": 1,
       "score": null,
-      "popularity": 36439,
-      "trending": 13,
+      "popularity": 37000,
+      "trending": 9,
       "studio": "WIT STUDIO",
       "agent": "Netflix 獨家",
       "platforms": [
@@ -2282,7 +2282,7 @@ window.ANIME_RADAR_DATA = {
         "bili": 2,
         "ptt": 15,
         "dcard": 7,
-        "jp": 8
+        "jp": 11
       },
       "heat": 84.6,
       "hero": false,
@@ -2306,8 +2306,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": 1800064800,
       "nextEpisode": 1,
       "score": null,
-      "popularity": 10984,
-      "trending": 13,
+      "popularity": 11543,
+      "trending": 5,
       "studio": "B.CMAY PICTURES",
       "agent": "騰訊 / B站 / Crunchyroll",
       "platforms": [
@@ -2371,8 +2371,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": 1799250300,
       "nextEpisode": 1,
       "score": null,
-      "popularity": 14718,
-      "trending": 13,
+      "popularity": 15014,
+      "trending": 4,
       "studio": "STUDIO fu",
       "agent": "Crunchyroll / 代理待公布",
       "platforms": [
@@ -2435,8 +2435,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": 1799418600,
       "nextEpisode": 1,
       "score": null,
-      "popularity": 10893,
-      "trending": 10,
+      "popularity": 11355,
+      "trending": 6,
       "studio": "A-1 Pictures",
       "agent": "羚邦 Medialink",
       "platforms": [
@@ -2503,8 +2503,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": 1799505000,
       "nextEpisode": 1,
       "score": null,
-      "popularity": 9567,
-      "trending": 5,
+      "popularity": 9796,
+      "trending": 1,
       "studio": "ZEXCS",
       "agent": "羚邦 Medialink",
       "platforms": [
@@ -2565,8 +2565,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": 1806759000,
       "nextEpisode": 1,
       "score": null,
-      "popularity": 40833,
-      "trending": 9,
+      "popularity": 41409,
+      "trending": 10,
       "studio": "Cypic",
       "agent": "2027 春季焦點",
       "platforms": [
@@ -2611,7 +2611,7 @@ window.ANIME_RADAR_DATA = {
         "bili": 8,
         "ptt": 7,
         "dcard": 9,
-        "jp": 9
+        "jp": 8
       },
       "heat": 88.1,
       "hero": false,
@@ -2635,7 +2635,7 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": null,
       "nextEpisode": null,
       "score": null,
-      "popularity": 794,
+      "popularity": 801,
       "trending": 0,
       "studio": "TMS Entertainment",
       "agent": "Amazon Prime Video",
@@ -2693,8 +2693,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": null,
       "nextEpisode": null,
       "score": null,
-      "popularity": 61058,
-      "trending": 10,
+      "popularity": 61428,
+      "trending": 7,
       "studio": "Science SARU",
       "agent": "木棉花 Muse",
       "platforms": [
@@ -2746,7 +2746,7 @@ window.ANIME_RADAR_DATA = {
         "bili": 1,
         "ptt": 1,
         "dcard": 1,
-        "jp": 3
+        "jp": 2
       },
       "heat": 99.3,
       "hero": false,
@@ -2770,8 +2770,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": null,
       "nextEpisode": null,
       "score": null,
-      "popularity": 34967,
-      "trending": 3,
+      "popularity": 35328,
+      "trending": 4,
       "studio": "MAPPA",
       "agent": "羚邦 Medialink",
       "platforms": [
@@ -2847,8 +2847,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": null,
       "nextEpisode": null,
       "score": null,
-      "popularity": 53624,
-      "trending": 7,
+      "popularity": 53989,
+      "trending": 2,
       "studio": "MADHOUSE",
       "agent": "木棉花 Muse",
       "platforms": [
@@ -2899,7 +2899,7 @@ window.ANIME_RADAR_DATA = {
         "bili": 4,
         "ptt": 2,
         "dcard": 3,
-        "jp": 4
+        "jp": 6
       },
       "heat": 95.9,
       "hero": false,
@@ -2923,8 +2923,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": null,
       "nextEpisode": null,
       "score": null,
-      "popularity": 50094,
-      "trending": 0,
+      "popularity": 50282,
+      "trending": 4,
       "studio": "TRIGGER",
       "agent": "Netflix",
       "platforms": [
@@ -2957,7 +2957,7 @@ window.ANIME_RADAR_DATA = {
         "bili": 11,
         "ptt": 9,
         "dcard": 11,
-        "jp": 10
+        "jp": 7
       },
       "heat": 85.6,
       "hero": false,
@@ -2981,8 +2981,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": null,
       "nextEpisode": null,
       "score": null,
-      "popularity": 31557,
-      "trending": 9,
+      "popularity": 31921,
+      "trending": 3,
       "studio": "MAPPA",
       "agent": "羚邦 Medialink",
       "platforms": [
@@ -3057,8 +3057,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": null,
       "nextEpisode": null,
       "score": null,
-      "popularity": 55129,
-      "trending": 2,
+      "popularity": 55336,
+      "trending": 3,
       "studio": "Doga Kobo",
       "agent": "羚邦 Medialink",
       "platforms": [
@@ -3103,7 +3103,7 @@ window.ANIME_RADAR_DATA = {
         "bili": 15,
         "ptt": 13,
         "dcard": 14,
-        "jp": 6
+        "jp": 4
       },
       "heat": 80.0,
       "hero": false,
@@ -3127,8 +3127,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": null,
       "nextEpisode": null,
       "score": 76,
-      "popularity": 3715,
-      "trending": 1,
+      "popularity": 3730,
+      "trending": 0,
       "studio": "Kyoto Animation",
       "agent": "采昌國際",
       "platforms": [
@@ -3184,8 +3184,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": null,
       "nextEpisode": null,
       "score": 88,
-      "popularity": 744463,
-      "trending": 17,
+      "popularity": 745101,
+      "trending": 9,
       "studio": "Kyoto Animation",
       "agent": "采昌國際",
       "platforms": [
@@ -3253,8 +3253,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": null,
       "nextEpisode": null,
       "score": 80,
-      "popularity": 47828,
-      "trending": 2,
+      "popularity": 47916,
+      "trending": 3,
       "studio": "Kinema Citrus",
       "agent": "木棉花 Muse",
       "platforms": [
@@ -3311,8 +3311,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": null,
       "nextEpisode": null,
       "score": 86,
-      "popularity": 215896,
-      "trending": 13,
+      "popularity": 216321,
+      "trending": 5,
       "studio": "ufotable",
       "agent": "木棉花 Muse",
       "platforms": [
@@ -3369,7 +3369,7 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": null,
       "nextEpisode": null,
       "score": 68,
-      "popularity": 5318,
+      "popularity": 5320,
       "trending": 0,
       "studio": "Kamikaze Douga",
       "agent": "Warner Bros. Japan",
@@ -3426,8 +3426,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": null,
       "nextEpisode": null,
       "score": 77,
-      "popularity": 36852,
-      "trending": 7,
+      "popularity": 37053,
+      "trending": 3,
       "studio": "TOHO animation STUDIO",
       "agent": "羚邦 Medialink",
       "platforms": [
@@ -3459,7 +3459,7 @@ window.ANIME_RADAR_DATA = {
         "bili": 2,
         "ptt": 9,
         "dcard": 5,
-        "jp": 6
+        "jp": 7
       },
       "heat": 88.6,
       "hero": false,
@@ -3482,8 +3482,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": null,
       "nextEpisode": null,
       "score": 78,
-      "popularity": 46602,
-      "trending": 3,
+      "popularity": 46728,
+      "trending": 1,
       "studio": "ufotable",
       "agent": "ufotable × TYPE-MOON",
       "platforms": [
@@ -3539,8 +3539,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": null,
       "nextEpisode": null,
       "score": 85,
-      "popularity": 38259,
-      "trending": 2,
+      "popularity": 38394,
+      "trending": 5,
       "studio": "CloverWorks",
       "agent": "木棉花 Muse",
       "platforms": [
@@ -3574,7 +3574,7 @@ window.ANIME_RADAR_DATA = {
         "bili": 13,
         "ptt": 13,
         "dcard": 11,
-        "jp": 7
+        "jp": 6
       },
       "heat": 79.8,
       "hero": false,
@@ -3604,8 +3604,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": 1802962800,
       "nextEpisode": 1,
       "score": null,
-      "popularity": 7390,
-      "trending": 4,
+      "popularity": 7480,
+      "trending": 0,
       "studio": "ENGI",
       "agent": "Disney+ / 羚邦",
       "platforms": [
@@ -3669,7 +3669,7 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": 1805986800,
       "nextEpisode": 1,
       "score": null,
-      "popularity": 10343,
+      "popularity": 10503,
       "trending": 5,
       "studio": "Fugaku",
       "agent": "角川 / 代理待定",
@@ -3734,8 +3734,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": 1807801200,
       "nextEpisode": 1,
       "score": null,
-      "popularity": 751,
-      "trending": 1,
+      "popularity": 765,
+      "trending": 0,
       "studio": "TMS Entertainment",
       "agent": "普威爾國際",
       "platforms": [
@@ -3789,8 +3789,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": null,
       "nextEpisode": null,
       "score": null,
-      "popularity": 56991,
-      "trending": 7,
+      "popularity": 57387,
+      "trending": 9,
       "studio": "Nexus",
       "agent": "木棉花 Muse",
       "platforms": [
@@ -3859,8 +3859,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": 1810825200,
       "nextEpisode": 1,
       "score": null,
-      "popularity": 7560,
-      "trending": 1,
+      "popularity": 7611,
+      "trending": 0,
       "studio": "Toei Animation",
       "agent": "東映動畫",
       "platforms": [
@@ -3923,8 +3923,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": 1812034800,
       "nextEpisode": 1,
       "score": null,
-      "popularity": 23981,
-      "trending": 3,
+      "popularity": 24244,
+      "trending": 5,
       "studio": "Production I.G",
       "agent": "羚邦 Medialink",
       "platforms": [
@@ -3998,8 +3998,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": 1817478000,
       "nextEpisode": 1,
       "score": null,
-      "popularity": 8537,
-      "trending": 2,
+      "popularity": 8651,
+      "trending": 1,
       "studio": "製作委員會",
       "agent": "双喜 / 東映",
       "platforms": [
@@ -4032,7 +4032,7 @@ window.ANIME_RADAR_DATA = {
         "bili": 8,
         "ptt": 4,
         "dcard": 9,
-        "jp": 6
+        "jp": 12
       },
       "heat": 81.0,
       "hero": false,
@@ -4055,7 +4055,7 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": null,
       "nextEpisode": null,
       "score": null,
-      "popularity": 21482,
+      "popularity": 21553,
       "trending": 2,
       "studio": "CloverWorks",
       "agent": "曼迪傳播",
@@ -4124,8 +4124,8 @@ window.ANIME_RADAR_DATA = {
       "nextAiringAt": null,
       "nextEpisode": null,
       "score": null,
-      "popularity": 10294,
-      "trending": 7,
+      "popularity": 10520,
+      "trending": 8,
       "studio": "CloverWorks",
       "agent": "木棉花 Muse",
       "platforms": [
@@ -4846,7 +4846,7 @@ window.ANIME_RADAR_DATA = {
   "autoUpdate": {
     "intervalHours": 8,
     "scheduleTaipei": "00:00 / 08:00 / 16:00 (UTC+8)",
-    "lastRunTaipei": "2026-12-29 09:29:42 +08:00",
+    "lastRunTaipei": "2026-12-30 00:13:37 +08:00",
     "anilistUpdated": 62,
     "tvmazeUpdated": 7,
     "promotedCount": 0
