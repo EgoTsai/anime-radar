@@ -1,6 +1,6 @@
 // Anime Radar v8 (Auto-updated every 8h via GitHub Actions + Verified Links)
 window.ANIME_RADAR_DATA = {
-  "generatedAt": "2026-12-29T09:27:11+08:00",
+  "generatedAt": "2026-12-29T09:29:42+08:00",
   "seasonLabel": "2026 秋末 → 2027 1 月冬番交接期",
   "platforms": [
     {
@@ -4846,7 +4846,7 @@ window.ANIME_RADAR_DATA = {
   "autoUpdate": {
     "intervalHours": 8,
     "scheduleTaipei": "00:00 / 08:00 / 16:00 (UTC+8)",
-    "lastRunTaipei": "2026-12-29 09:27:11 +08:00",
+    "lastRunTaipei": "2026-12-29 09:29:42 +08:00",
     "anilistUpdated": 62,
     "tvmazeUpdated": 7,
     "promotedCount": 0
