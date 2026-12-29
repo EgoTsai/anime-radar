@@ -5,7 +5,9 @@
   if (!DATA || !Array.isArray(DATA.items)) return;
 
   const STORAGE_WATCHLIST = "anime_radar_watchlist_v1";
-  const STORAGE_LIVE_CACHE = "anime_radar_live_cache_v7";
+  const STORAGE_LIVE_CACHE = "anime_radar_live_cache_v8";
+  const VALID_TABS = new Set(["overview", "onair", "upcoming", "movie", "western", "rankings"]);
+  const POSTER_FALLBACK_SVG = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><rect width="200" height="300" fill="#1e2230"/><text x="100" y="150" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="14">ANIME RADAR</text></svg>');
   const STORAGE_THEME = "anime_radar_theme";
   const STORAGE_STYLE = "anime_radar_style_v2";
   const DEFAULT_STYLE = "murderdrones";
@@ -200,6 +202,10 @@
   function formatCountdownBadge(item) {
     if (item.category === "movie" && item.subStatus === "tw_now") return { text: "台灣熱映中", cls: "is-live" };
     if (item.category === "movie" && item.subStatus === "stream_now") return { text: "串流上線中", cls: "is-live" };
+    if (item.category === "movie" && item.subStatus === "tw_soon") {
+      const dm = daysUntil(item.releaseDate);
+      if (dm !== null && dm <= 0) return { text: "台灣熱映中", cls: "is-live" };
+    }
 
     if (item.category === "onair") {
       if (item.subStatus !== "airing") return { text: "本季完結可補", cls: "is-soon" };
@@ -598,7 +604,7 @@
     return `
       <article class="anime-card" data-id="${item.id}" tabindex="0" role="button" aria-label="查看 ${escapeHtml(item.titleZh)} 詳情">
         <div class="card-cover">
-          <img src="${escapeHtml(item.poster)}" alt="${escapeHtml(item.titleZh)}" loading="lazy" referrerpolicy="no-referrer" />
+          <img src="${escapeHtml(item.poster)}" alt="${escapeHtml(item.titleZh)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${POSTER_FALLBACK_SVG}'" />
           <div class="card-top-badges">${topBadgeHtml}</div>
           <button type="button" class="card-star-btn ${saved ? "is-saved" : ""}" data-star="${item.id}" aria-label="加入或移除追番清單" title="${saved ? "已在追番清單" : "加入追番清單"}">
             ${saved ? "★" : "☆"}
@@ -1251,7 +1257,8 @@
   }
 
   // ========================= TAB NAVIGATION =========================
-  function switchTab(tabName) {
+  function switchTab(tabName, updateHash = true) {
+    if (!VALID_TABS.has(tabName)) tabName = "overview";
     state.tab = tabName;
     state.search = "";
     $("#searchInput").value = "";
@@ -1264,6 +1271,10 @@
     $$(".view-section[id^='view-']").forEach((sec) => {
       sec.hidden = sec.id !== `view-${tabName}`;
     });
+
+    if (updateHash && window.location.hash !== `#${tabName}`) {
+      try { history.replaceState(null, "", `#${tabName}`); } catch {}
+    }
 
     if (state.streamFilter !== "all" && (tabName === "onair" || tabName === "upcoming" || tabName === "movie" || tabName === "western")) {
       const hasAny = state.items.some((x) => x.category === tabName && hasPlatform(x, state.streamFilter));
@@ -1307,10 +1318,13 @@
       if (typeof live.averageScore === "number") item.score = live.averageScore;
       if (typeof live.popularity === "number") item.popularity = live.popularity;
       if (typeof live.trending === "number") item.trending = live.trending;
-      // Keep On-Air status truthful using AniList's live status
+      // Keep On-Air & Upcoming status truthful using AniList's live status
       if (item.category === "onair" && live.status) {
         if (live.status === "FINISHED" && item.subStatus === "airing") item.subStatus = "season_done";
         if (live.status === "RELEASING" && live.nextAiringEpisode && item.subStatus === "season_done") item.subStatus = "airing";
+      } else if (item.category === "upcoming" && live.status === "RELEASING") {
+        item.category = "onair";
+        item.subStatus = "airing";
       }
       if (live.nextAiringEpisode) {
         item.nextAiringAt = live.nextAiringEpisode.airingAt;
@@ -1322,7 +1336,9 @@
     const t = new Date(syncedAtMs);
     const hh = String(t.getHours()).padStart(2, "0");
     const mm = String(t.getMinutes()).padStart(2, "0");
-    $("#syncStatusText").textContent = `已即時同步 ${updated} 部作品最新評分與集數倒數（${hh}:${mm}）`;
+    $("#syncStatusText").textContent = `即時同步 ${updated} 部評分與集數（${hh}:${mm}）`;
+    $("#countOnair").textContent = String(state.items.filter((x) => x.category === "onair").length);
+    $("#countUpcoming").textContent = String(state.items.filter((x) => x.category === "upcoming").length);
     renderMascotBubble();
     renderCurrentView();
   }
@@ -1391,6 +1407,17 @@
     }
   }
 
+  function formatCloudUpdated(iso) {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return "";
+    const mm = String(d.getMonth() + 1).padStart(2, "0");
+    const dd = String(d.getDate()).padStart(2, "0");
+    const hh = String(d.getHours()).padStart(2, "0");
+    const mi = String(d.getMinutes()).padStart(2, "0");
+    return `${mm}/${dd} ${hh}:${mi}`;
+  }
+
   // ========================= INIT & EVENTS =========================
   function initCountsAndMeta() {
     $("#countOnair").textContent = String(state.items.filter((x) => x.category === "onair").length);
@@ -1398,7 +1425,16 @@
     $("#countMovie").textContent = String(state.items.filter((x) => x.category === "movie").length);
     $("#countWestern").textContent = String(state.items.filter((x) => x.category === "western").length);
     $("#seasonBadge").textContent = DATA.seasonLabel;
-    $("#dataNote").textContent = DATA.dataNote || "";
+    const cloudTime = formatCloudUpdated(DATA.generatedAt);
+    const autoBadge = $("#autoUpdateBadge");
+    if (autoBadge) {
+      autoBadge.textContent = cloudTime ? `☁️ 每 8h 自動更新 · ${cloudTime}` : "☁️ 每 8 小時自動更新";
+      autoBadge.title = `雲端 GitHub Actions 每 8 小時（00:00 / 08:00 / 16:00 台北時間）自動抓取最新評分、集數與檔期；上次更新：${DATA.generatedAt || "—"}`;
+    }
+    const baseNote = DATA.dataNote || "";
+    $("#dataNote").textContent = cloudTime
+      ? `${baseNote}｜雲端每 8 小時自動更新（上次更新：${cloudTime}）`
+      : baseNote;
     $("#includeJpToggle").checked = state.includeJp;
     applyStyle(document.documentElement.getAttribute("data-style") || DEFAULT_STYLE, false);
     applyTheme(document.documentElement.getAttribute("data-theme") || "light", false);
@@ -1635,6 +1671,23 @@
       renderStreamBar();
       renderCurrentView();
     });
+
+    const backTopBtn = $("#backTopBtn");
+    if (backTopBtn) {
+      window.addEventListener("scroll", () => {
+        backTopBtn.hidden = window.scrollY < 560;
+      }, { passive: true });
+      backTopBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    window.addEventListener("hashchange", () => {
+      const h = window.location.hash.replace(/^#/, "");
+      if (VALID_TABS.has(h) && h !== state.tab) {
+        switchTab(h, false);
+      }
+    });
   }
 
   // Boot
@@ -1642,7 +1695,12 @@
   renderStreamBar();
   renderQuickSourcePills();
   bindEvents();
-  renderOverview();
+  const initialHash = window.location.hash.replace(/^#/, "");
+  if (VALID_TABS.has(initialHash) && initialHash !== "overview") {
+    switchTab(initialHash, false);
+  } else {
+    renderOverview();
+  }
   startHeroAutoplay();
   syncLiveFromAniList(false);
 })();

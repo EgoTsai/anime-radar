@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23181a20'/><path d='M32 10l18 22-18 22-18-22z' fill='%23facc15'/><circle cx='32' cy='32' r='6' fill='%23181a20'/></svg>" />
-  <link rel="stylesheet" href="./styles.css?v=7" />
+  <link rel="stylesheet" href="./styles.css?v=8" />
 </head>
 <body>
   <!-- Sticky Top Navigation (Nordic Frosted White) -->
@@ -58,7 +58,7 @@
             <circle cx="11" cy="11" r="7"></circle>
             <path d="M20 20l-3.5-3.5"></path>
           </svg>
-          <input type="search" id="searchInput" placeholder="搜尋動畫、Netflix、Prime…" autocomplete="off" />
+          <input type="search" id="searchInput" placeholder="搜尋動畫、平台…" autocomplete="off" />
           <button type="button" class="search-clear" id="searchClear" aria-label="清除搜尋" hidden>×</button>
         </label>
 
@@ -121,10 +121,11 @@
           <img class="mascot-avatar" id="mascotAvatarImg" src="./assets/avatar_md.jpg" alt="主題小幫手" />
           <span class="mascot-bubble" id="mascotBubble">[JCJenson] 追番系統啟動中 ◈</span>
         </div>
-        <span class="live-dot" aria-hidden="true"></span>
-        <span id="seasonBadge">2026 秋末 → 2027 1 月冬番交接期</span>
-        <span class="divider">·</span>
-        <span id="syncStatusText">整合 巴哈・Netflix・Prime Video・HBO Max・Disney+・PTT・低卡・日本榜</span>
+        <div class="status-meta-row">
+          <span class="status-pill-inline"><span class="live-dot" aria-hidden="true"></span><span id="seasonBadge">2026 秋末 → 2027 1 月冬番交接期</span></span>
+          <span class="status-pill-inline status-auto" id="autoUpdateBadge">☁️ 每 8 小時自動更新</span>
+          <span class="status-sync-text" id="syncStatusText">整合 巴哈・Netflix・Prime Video・HBO Max・Disney+・PTT・低卡・日本榜</span>
+        </div>
       </div>
       <div class="status-right" id="todayDateText"></div>
     </div>
@@ -436,10 +437,13 @@
     </div>
   </div>
 
+  <!-- Back to top button -->
+  <button type="button" class="back-top-btn" id="backTopBtn" hidden aria-label="回到頂部" title="回到頂部">↑</button>
+
   <!-- Toast notification -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="./data/anime_data.js?v=7"></script>
-  <script src="./app.js?v=7"></script>
+  <script src="./data/anime_data.js?v=8"></script>
+  <script src="./app.js?v=8"></script>
 </body>
 </html>

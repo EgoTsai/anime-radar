@@ -773,18 +773,37 @@ button { cursor: pointer; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 8px 14px 8px 8px;
+  gap: 10px 14px;
+  padding: 8px 14px 8px 10px;
   border-radius: var(--radius-md);
   background: var(--surface);
   border: var(--card-border-w) solid var(--border);
-  font-size: 0.8rem;
+  font-size: 0.79rem;
   color: var(--ink-soft);
   margin-bottom: 12px;
   flex-wrap: wrap;
   box-shadow: var(--shadow-sm);
 }
-.status-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.status-left { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; min-width: 0; flex: 1; }
+.status-meta-row { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; min-width: 0; }
+.status-pill-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-weight: 600;
+}
+.status-auto {
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--chip-bg);
+  border: 1px solid var(--border);
+  color: var(--ink-soft);
+}
+.status-sync-text { font-size: 0.76rem; color: var(--ink-muted); }
 
 .mascot-greet { display: flex; align-items: center; gap: 9px; min-width: 0; }
 .mascot-avatar {
@@ -1567,6 +1586,31 @@ button { cursor: pointer; }
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
 }
 
+.back-top-btn {
+  position: fixed;
+  right: 18px;
+  bottom: 22px;
+  z-index: 42;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent-border);
+  background: var(--surface);
+  color: var(--accent-ink);
+  font-size: 1.1rem;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease;
+}
+.back-top-btn:hover {
+  transform: translateY(-2px);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-btn-ink);
+}
+
 /* ========================= Responsive ========================= */
 @media (max-width: 1260px) {
   .search-box { width: 148px; }
@@ -1628,9 +1672,19 @@ button { cursor: pointer; }
   .mobile-nav { width: 100%; justify-content: space-between; gap: 2px; }
   .mobile-nav .nav-tab { padding: 5px 7px; font-size: 0.74rem; }
   .mascot-bubble { font-size: 0.74rem; }
-  #syncStatusText, .status-left > .divider, .status-right { display: none; }
-  .stream-pills { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+  .status-sync-text, .status-right { display: none; }
+  .status-meta-row { gap: 5px 8px; }
+  .stream-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    padding-right: 22px;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 88%, transparent 100%);
+  }
   .stream-pills::-webkit-scrollbar { display: none; }
+  .back-top-btn { right: 12px; bottom: 16px; width: 38px; height: 38px; }
   .platform-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .modal-content { padding: 0 16px 20px; }
   .watch-grid { grid-template-columns: 1fr; }
